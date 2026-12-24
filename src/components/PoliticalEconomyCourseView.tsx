@@ -1,0 +1,979 @@
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  ArrowRight,
+  BookOpen,
+  Check,
+  ChevronDown,
+  ClipboardCheck,
+  Copy,
+  Download,
+  Globe,
+  Headphones,
+  Layers,
+  Pause,
+  Play,
+  RotateCcw,
+  RotateCw,
+  SkipBack,
+  SkipForward,
+  Volume2,
+} from 'lucide-react';
+import {
+  POL_ECON_AUDIO_PATH,
+  POL_ECON_HERO_IMAGE,
+  POL_ECON_PRESS_TEMPLATES,
+  POL_ECON_TERMS,
+  POL_ECON_TOTAL_DURATION,
+  type PoliticalTerm,
+} from '../data/politicalEconomyData';
+import { downloadAudioAtSpeed } from '../lib/audioSpeedExport';
+import { computeWordRanges, findActiveLineIndex } from '../lib/scriptSync';
+import { PanoramicTermViewer } from './PanoramicTermViewer';
+
+interface PoliticalEconomyCourseViewProps {
+  activeTermSlug: string | null;
+  onNavigateHome: () => void;
+  onNavigateCourses: () => void;
+  onSelectTermSlug: (termId: string | null) => void;
+  onOpenQuiz: (quizKey: string) => void;
+  quizBestScore?: { score: number; total: number };
+  onTrackClick?: (itemId: string) => void;
+}
+
+const SPEED_OPTIONS = [0.65, 0.75, 0.85, 0.95, 1, 1.15];
+
+function formatTime(sec: number): string {
+  if (!Number.isFinite(sec) || sec < 0) return '0:00';
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${m}:${s < 10 ? '0' : ''}${s}`;
+}
+
+export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProps> = ({
+  activeTermSlug,
+  onNavigateHome,
+  onNavigateCourses,
+  onSelectTermSlug,
+  onOpenQuiz,
+  quizBestScore,
+  onTrackClick,
+}) => {
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const scriptBoxRef = useRef<HTMLDivElement | null>(null);
+  const lineRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const menuRef = useRef<HTMLDivElement | null>(null);
+  const stopAtRef = useRef<number | null>(null);
+
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(POL_ECON_TOTAL_DURATION || 0);
+  const [playbackRate, setPlaybackRate] = useState(1);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [isExporting, setIsExporting] = useState(false);
+  const [exportError, setExportError] = useState<string | null>(null);
+  const [playingSliceTermId, setPlayingSliceTermId] = useState<string | null>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  // Fullscreen 3D Panoramic Viewer state
+  const [panoramaState, setPanoramaState] = useState<{
+    open: boolean;
+    termId: string | null;
+    singleMode: boolean;
+  }>({ open: false, termId: null, singleMode: false });
+
+  // Scroll softly to anchor term if URL opened directly on /courses/political-economy/:termId
+  useEffect(() => {
+    if (!activeTermSlug) return;
+    const el = document.getElementById(`term-${activeTermSlug}`);
+    if (!el) return;
+    const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 88);
+    window.scrollTo({ top, behavior: 'smooth' });
+  }, [activeTermSlug]);
+
+  // Flatten all timed lines from the unified MP3 for seamless 2.5cm synced script strip
+  const allLines = useMemo(() => {
+    return POL_ECON_TERMS.flatMap((t) =>
+      t.lines.map((l) => ({
+        ...l,
+        termTitle: t.term,
+      }))
+    );
+  }, []);
+
+  const activeLineIdx = useMemo(() => {
+    if (!isPlaying || allLines.length === 0) return -1;
+    return findActiveLineIndex(allLines, currentTime, 0.08);
+  }, [allLines, currentTime, isPlaying]);
+
+  const activeTermForTime = useMemo(() => {
+    return (
+      POL_ECON_TERMS.find((t) => currentTime >= t.startSec - 0.2 && currentTime <= t.endSec + 0.5) ||
+      POL_ECON_TERMS[0]
+    );
+  }, [currentTime]);
+
+  const centerLineInBox = useCallback((idx: number) => {
+    const box = scriptBoxRef.current;
+    const lineEl = lineRefs.current[idx];
+    if (!box || !lineEl || box.clientHeight < 10) return;
+    const boxRect = box.getBoundingClientRect();
+    const lineRect = lineEl.getBoundingClientRect();
+    const delta = lineRect.top - boxRect.top - (boxRect.height - lineRect.height) / 2;
+    box.scrollTo({
+      top: Math.max(0, box.scrollTop + delta),
+      behavior: 'smooth',
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!isPlaying || activeLineIdx < 0) return;
+    centerLineInBox(activeLineIdx);
+    const timer = window.setTimeout(() => centerLineInBox(activeLineIdx), 330);
+    return () => window.clearTimeout(timer);
+  }, [activeLineIdx, centerLineInBox, isPlaying]);
+
+  // Smooth 60fps audio clock for tight script illumination sync
+  useEffect(() => {
+    if (!isPlaying) return;
+    let rafId = 0;
+    const syncClock = () => {
+      const audio = audioRef.current;
+      if (audio && !audio.paused) {
+        const t = audio.currentTime || 0;
+        setCurrentTime(t);
+        if (stopAtRef.current !== null && t >= stopAtRef.current) {
+          audio.pause();
+          stopAtRef.current = null;
+          setIsPlaying(false);
+          setPlayingSliceTermId(null);
+          return;
+        }
+      }
+      rafId = requestAnimationFrame(syncClock);
+    };
+    rafId = requestAnimationFrame(syncClock);
+    return () => cancelAnimationFrame(rafId);
+  }, [isPlaying]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setMenuOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [menuOpen]);
+
+  const handleToggleMainPlay = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    stopAtRef.current = null;
+    setPlayingSliceTermId(null);
+    if (isPlaying) {
+      audio.pause();
+      setIsPlaying(false);
+    } else {
+      audio.defaultPlaybackRate = playbackRate;
+      audio.playbackRate = playbackRate;
+      audio.play().catch(() => {});
+      onTrackClick?.('pol-econ-play-full');
+    }
+  };
+
+  const handlePlayTermSlice = (term: PoliticalTerm) => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (isPlaying && playingSliceTermId === term.id) {
+      audio.pause();
+      setIsPlaying(false);
+      setPlayingSliceTermId(null);
+      stopAtRef.current = null;
+      return;
+    }
+    stopAtRef.current = term.endSec;
+    setPlayingSliceTermId(term.id);
+    audio.currentTime = Math.max(0, term.startSec);
+    setCurrentTime(term.startSec);
+    audio.defaultPlaybackRate = playbackRate;
+    audio.playbackRate = playbackRate;
+    audio.play().catch(() => {});
+    onTrackClick?.(`pol-econ-play-term-${term.id}`);
+  };
+
+  const handleSeekBy = (deltaSec: number) => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    stopAtRef.current = null;
+    setPlayingSliceTermId(null);
+    const maxTime = duration || audio.duration || 0;
+    const next = Math.max(0, Math.min(maxTime || Infinity, audio.currentTime + deltaSec));
+    audio.currentTime = next;
+    setCurrentTime(next);
+  };
+
+  const handleJumpTerm = (direction: -1 | 1) => {
+    const idx = POL_ECON_TERMS.findIndex((t) => t.id === activeTermForTime.id);
+    const targetIdx = Math.max(0, Math.min(POL_ECON_TERMS.length - 1, idx + direction));
+    const target = POL_ECON_TERMS[targetIdx];
+    const audio = audioRef.current;
+    if (!audio || !target) return;
+    stopAtRef.current = null;
+    setPlayingSliceTermId(null);
+    audio.currentTime = target.startSec;
+    setCurrentTime(target.startSec);
+    audio.playbackRate = playbackRate;
+    audio.play().catch(() => {});
+  };
+
+  const handleOpenPanorama = (termId: string | null, singleMode: boolean) => {
+    // Pause main audio player before launching fullscreen 3D panorama
+    if (audioRef.current && !audioRef.current.paused) {
+      audioRef.current.pause();
+    }
+    setIsPlaying(false);
+    setPlayingSliceTermId(null);
+    stopAtRef.current = null;
+    setPanoramaState({ open: true, termId, singleMode });
+    onTrackClick?.(singleMode && termId ? `pol-econ-panorama-${termId}` : 'pol-econ-panorama-all');
+  };
+
+  const handleCopy = (id: string, text: string) => {
+    navigator.clipboard?.writeText(text).catch(() => {});
+    setCopiedId(id);
+    window.setTimeout(() => setCopiedId((prev) => (prev === id ? null : prev)), 1800);
+  };
+
+  const handleDownloadMp3 = async () => {
+    if (isExporting) return;
+    setExportError(null);
+    setIsExporting(true);
+    try {
+      await downloadAudioAtSpeed(POL_ECON_AUDIO_PATH, playbackRate, 'political-economy-unit1');
+      onTrackClick?.('download-pol-econ-unit1');
+      setMenuOpen(false);
+    } catch {
+      setExportError('تعذر تجهيز ملف MP3 بالسرعة المختارة.');
+    } finally {
+      setIsExporting(false);
+    }
+  };
+
+  const speedPct = Math.round(playbackRate * 100);
+  const effectiveDuration = duration || POL_ECON_TOTAL_DURATION || 1;
+  const progressPct = Math.min(100, (currentTime / effectiveDuration) * 100);
+
+  return (
+    <div className="max-w-6xl mx-auto px-6 lg:px-10 py-10 lg:py-14">
+      {/* Hidden unified pre-generated MP3 element */}
+      <audio
+        ref={audioRef}
+        src={POL_ECON_AUDIO_PATH}
+        preload="metadata"
+        onLoadedMetadata={(e) => {
+          setDuration(e.currentTarget.duration || POL_ECON_TOTAL_DURATION || 0);
+          e.currentTarget.defaultPlaybackRate = playbackRate;
+          e.currentTarget.playbackRate = playbackRate;
+        }}
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+        onSeeked={(e) => setCurrentTime(e.currentTarget.currentTime || 0)}
+        onTimeUpdate={(e) => {
+          const t = e.currentTarget.currentTime || 0;
+          setCurrentTime(t);
+          if (stopAtRef.current !== null && t >= stopAtRef.current) {
+            e.currentTarget.pause();
+            stopAtRef.current = null;
+            setIsPlaying(false);
+            setPlayingSliceTermId(null);
+          }
+        }}
+        onEnded={() => {
+          setIsPlaying(false);
+          setPlayingSliceTermId(null);
+          stopAtRef.current = null;
+        }}
+      />
+
+      {/* Breadcrumb */}
+      <nav aria-label="مسار التنقل" className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-6">
+        <button
+          type="button"
+          onClick={onNavigateHome}
+          className="hover:text-teal-800 cursor-pointer transition-colors"
+        >
+          الرئيسية
+        </button>
+        <span aria-hidden="true">/</span>
+        <button
+          type="button"
+          onClick={onNavigateCourses}
+          className="hover:text-teal-800 cursor-pointer transition-colors"
+        >
+          الكورسات
+        </button>
+        <span aria-hidden="true">/</span>
+        <span className="font-semibold text-slate-800">المصطلحات السياسية والاقتصادية</span>
+      </nav>
+
+      {/* Course Hero Card */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch bg-white border border-slate-200 rounded-2xl overflow-hidden mb-8">
+        <div className="lg:col-span-5 min-h-[240px] bg-slate-900 relative">
+          <img
+            src={POL_ECON_HERO_IMAGE}
+            alt="قاعة مؤتمرات دولية لدورة المصطلحات السياسية والاقتصادية"
+            referrerPolicy="no-referrer"
+            className="w-full h-full object-cover"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/15 to-transparent"
+          />
+          <div className="absolute bottom-4 right-4 left-4 text-white">
+            <p className="font-display-en text-lg font-bold" dir="ltr">
+              Political &amp; Economic Terminology
+            </p>
+            <p className="text-xs text-slate-200">الوحدة الأولى · 5 مصطلحات تأسيسية</p>
+          </div>
+        </div>
+
+        <div className="lg:col-span-7 p-6 lg:p-9 flex flex-col justify-between">
+          <div>
+            <div className="text-xs text-slate-500 mb-2 flex flex-wrap items-center gap-2">
+              <span className="font-bold text-teal-800">كورس متخصص · صوت محفوظ أوفلاين</span>
+              <span aria-hidden="true">·</span>
+              <span>A2 – B2 المهنية</span>
+              <span aria-hidden="true">·</span>
+              <span className="font-mono-num">
+                {formatTime(effectiveDuration)} دقيقة
+              </span>
+            </div>
+            <h1 className="text-2xl lg:text-3xl font-extrabold text-slate-900 leading-snug mb-3 [text-wrap:balance]">
+              دورة المصطلحات السياسية والاقتصادية لطلبة السياسة والاقتصاد
+            </h1>
+            <p className="text-sm lg:text-base text-slate-600 leading-relaxed">
+              قراءة حيوية متأنية للمصطلح وتعريفه باللغة الإنجليزية، يليها حوار تفاعلي بين شاب وفتاة
+              بالعامية المصرية وإنجليزية مهنية بسيطة يشرح المعنى والمشتقات المتكررة في الصحف والتقارير
+              الدولية، مع ترك مساحات حقيقية للترديد والتكرار ونصائح الاستريس وربط الأصوات.
+            </p>
+          </div>
+
+          <div className="mt-6 pt-4 border-t border-slate-200 flex flex-wrap items-center gap-4 text-xs text-slate-600">
+            <span className="inline-flex items-center gap-1.5 font-semibold text-slate-800">
+              <Headphones className="w-4 h-4 text-teal-700" />
+              مقطع صوتي واحد مجمّع
+            </span>
+            <span className="inline-flex items-center gap-1.5 font-semibold text-slate-800">
+              <Layers className="w-4 h-4 text-teal-700" />
+              عرض بانورامي ثلاثي الأبعاد
+            </span>
+            <span className="inline-flex items-center gap-1.5 font-semibold text-slate-800">
+              <BookOpen className="w-4 h-4 text-teal-700" />
+              مشتقات الكلمات الصحفية
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Unified Master Audio Player + Panoramic Launch Button */}
+      <section className="bg-white border border-teal-200 rounded-2xl p-4 sm:p-5 mb-10">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+          {/* Compact Single-Row Audio Player */}
+          <div className="flex-1 min-w-0 flex items-center gap-2.5 sm:gap-3">
+            <button
+              type="button"
+              onClick={handleToggleMainPlay}
+              aria-label={isPlaying && !playingSliceTermId ? 'إيقاف مؤقت' : 'تشغيل المقطع المجمّع'}
+              className="w-10 h-10 rounded-full bg-teal-700 hover:bg-teal-800 text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+            >
+              {isPlaying && !playingSliceTermId ? (
+                <Pause className="w-4 h-4" />
+              ) : (
+                <Play className="w-4 h-4 mr-[-2px]" />
+              )}
+            </button>
+
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center justify-between gap-2 mb-1">
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <Volume2 className="w-3.5 h-3.5 text-teal-700 shrink-0" />
+                  <p className="text-xs font-bold text-slate-900 truncate">
+                    {playingSliceTermId
+                      ? `مقطع المصطلح: ${activeTermForTime.term}`
+                      : 'المقطع الرئيسي المجمّع — الخمسة مصطلحات كاملة'}
+                  </p>
+                </div>
+                {speedPct !== 100 && (
+                  <span className="text-[11px] font-mono-num font-bold text-teal-800 shrink-0">
+                    {speedPct}%
+                  </span>
+                )}
+              </div>
+
+              <div className="flex items-center gap-2" dir="ltr">
+                <span className="text-[11px] font-mono-num text-slate-500 w-9 text-right shrink-0">
+                  {formatTime(currentTime)}
+                </span>
+                <input
+                  type="range"
+                  min={0}
+                  max={effectiveDuration}
+                  step={0.1}
+                  value={Math.min(currentTime, effectiveDuration)}
+                  aria-label="تقدم المقطع الصوتي الرئيسي"
+                  onChange={(e) => {
+                    const t = Number(e.target.value);
+                    stopAtRef.current = null;
+                    setPlayingSliceTermId(null);
+                    if (audioRef.current) {
+                      audioRef.current.currentTime = t;
+                      setCurrentTime(t);
+                    }
+                  }}
+                  style={{
+                    background: `linear-gradient(to right, #0f766e ${progressPct}%, #cbd5e1 ${progressPct}%)`,
+                  }}
+                  className="flex-1 min-w-0 h-1.5 rounded-full appearance-none cursor-pointer accent-teal-700"
+                />
+                <span className="text-[11px] font-mono-num text-slate-500 w-9 shrink-0">
+                  {formatTime(effectiveDuration)}
+                </span>
+              </div>
+            </div>
+
+            {/* Small arrow options popover */}
+            <div ref={menuRef} className="relative shrink-0">
+              <button
+                type="button"
+                onClick={() => setMenuOpen((prev) => !prev)}
+                aria-expanded={menuOpen}
+                aria-label="خيارات المشغل"
+                className={`w-9 h-9 rounded-lg border flex items-center justify-center transition-colors cursor-pointer ${
+                  menuOpen
+                    ? 'bg-teal-50 border-teal-300 text-teal-800'
+                    : 'bg-white border-slate-300 text-slate-600 hover:bg-slate-100'
+                }`}
+              >
+                <ChevronDown
+                  className={`w-4 h-4 transition-transform duration-200 ${menuOpen ? 'rotate-180' : ''}`}
+                />
+              </button>
+
+              {menuOpen && (
+                <div className="absolute left-0 top-full mt-2 z-30 w-64 max-w-[calc(100vw-2.5rem)] bg-white border border-slate-200 rounded-xl shadow-xl p-3 space-y-3 text-xs">
+                  <div>
+                    <p className="text-[11px] font-bold text-slate-500 mb-1.5">التنقل والتحكم</p>
+                    <div className="grid grid-cols-4 gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => handleJumpTerm(-1)}
+                        className="flex flex-col items-center justify-center gap-0.5 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 cursor-pointer"
+                      >
+                        <SkipForward className="w-3.5 h-3.5" />
+                        <span className="text-[10px] font-bold">السابق</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleSeekBy(-5)}
+                        className="flex flex-col items-center justify-center gap-0.5 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 cursor-pointer"
+                      >
+                        <RotateCcw className="w-3.5 h-3.5" />
+                        <span className="text-[10px] font-mono-num font-bold">-5ث</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleSeekBy(5)}
+                        className="flex flex-col items-center justify-center gap-0.5 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 cursor-pointer"
+                      >
+                        <RotateCw className="w-3.5 h-3.5" />
+                        <span className="text-[10px] font-mono-num font-bold">+5ث</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleJumpTerm(1)}
+                        className="flex flex-col items-center justify-center gap-0.5 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 cursor-pointer"
+                      >
+                        <SkipBack className="w-3.5 h-3.5" />
+                        <span className="text-[10px] font-bold">التالي</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <p className="text-[11px] font-bold text-slate-500 mb-1.5">سرعة التشغيل</p>
+                    <div className="grid grid-cols-3 gap-1.5" dir="ltr">
+                      {SPEED_OPTIONS.map((rate) => {
+                        const selected = Math.abs(playbackRate - rate) < 0.005;
+                        return (
+                          <button
+                            key={rate}
+                            type="button"
+                            onClick={() => {
+                              setPlaybackRate(rate);
+                              if (audioRef.current) {
+                                audioRef.current.defaultPlaybackRate = rate;
+                                audioRef.current.playbackRate = rate;
+                              }
+                            }}
+                            className={`py-1.5 text-xs font-mono-num rounded-lg border transition-colors cursor-pointer ${
+                              selected
+                                ? 'bg-teal-700 border-teal-700 text-white font-bold'
+                                : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+                            }`}
+                          >
+                            {Math.round(rate * 100)}%
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={handleDownloadMp3}
+                    disabled={isExporting}
+                    className="w-full inline-flex items-center justify-center gap-1.5 h-9 px-3 text-xs font-bold text-teal-900 bg-teal-50 hover:bg-teal-100 border border-teal-200 rounded-lg transition-colors cursor-pointer disabled:opacity-60"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    {isExporting ? 'جارٍ التجهيز...' : `تنزيل MP3 (${speedPct}%)`}
+                  </button>
+
+                  {exportError && <p className="text-[11px] text-red-700">{exportError}</p>}
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Panoramic 3D Button right beside the unified player */}
+          <button
+            type="button"
+            onClick={() => handleOpenPanorama(null, false)}
+            className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-lg text-sm font-bold text-amber-50 bg-slate-900 hover:bg-slate-800 border border-amber-500/40 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+          >
+            <Globe className="w-4 h-4 text-amber-400" />
+            عرض بانورامي
+          </button>
+        </div>
+
+        {/* Auto-appearing synced script box (~2.5cm height) ONLY while playing — glowing centered line */}
+        <div
+          aria-hidden={!isPlaying}
+          className={`relative transition-all duration-300 ease-out overflow-hidden ${
+            isPlaying ? 'h-[2.5cm] mt-3 opacity-100' : 'h-0 mt-0 opacity-0 pointer-events-none'
+          }`}
+        >
+          {/* Subtle top & bottom edge scrims so the centered illuminated line stands out vividly */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-5 z-10 rounded-t-xl"
+            style={{ background: 'linear-gradient(to bottom, rgba(10,19,31,0.92), rgba(10,19,31,0))' }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-5 z-10 rounded-b-xl"
+            style={{ background: 'linear-gradient(to top, rgba(10,19,31,0.92), rgba(10,19,31,0))' }}
+          />
+          <div
+            ref={scriptBoxRef}
+            className="relative h-full overflow-y-auto bg-[#0a1421] border border-amber-400/35 rounded-xl px-3 py-10 space-y-2 scroll-smooth"
+          >
+            {allLines.map((line, idx) => {
+              const isCurrent = idx === activeLineIdx;
+              const words = line.text.split(/\s+/).filter(Boolean);
+              const lineSpan = Math.max(0.2, line.endSec - line.startSec);
+              const lineProg = isCurrent
+                ? Math.min(1, Math.max(0, (currentTime - line.startSec) / lineSpan))
+                : 0;
+              return (
+                <button
+                  key={idx}
+                  ref={(el) => {
+                    lineRefs.current[idx] = el;
+                  }}
+                  type="button"
+                  onClick={() => {
+                    const audio = audioRef.current;
+                    if (!audio) return;
+                    stopAtRef.current = null;
+                    setPlayingSliceTermId(null);
+                    audio.currentTime = line.startSec;
+                    setCurrentTime(line.startSec);
+                    audio.play().catch(() => {});
+                  }}
+                  className={`w-full text-center block px-3 py-2 rounded-lg text-xs sm:text-[13px] leading-relaxed transition-all duration-200 cursor-pointer ${
+                    isCurrent
+                      ? 'bg-[#12263b] border border-amber-300/65 text-amber-50 font-semibold shadow-[0_0_18px_rgba(245,158,11,0.22)]'
+                      : 'bg-transparent border border-transparent text-slate-400/70 hover:text-slate-200'
+                  }`}
+                >
+                  <span className="font-bold text-amber-300 ml-1.5">
+                    {line.speaker}:
+                  </span>
+                  {isCurrent ? (
+                    <span dir={line.phase === 'reading' ? 'ltr' : 'rtl'}>
+                      {(() => {
+                        const ranges = computeWordRanges(words);
+                        return words.map((w, wi) => {
+                          const range = ranges[wi] || { start: 0, end: 1 };
+                          const isActive = lineProg >= range.start && lineProg < range.end;
+                          const isPast = lineProg >= range.end;
+                          return (
+                            <span
+                              key={wi}
+                              className="transition-colors duration-100"
+                              style={{
+                                color: isActive
+                                  ? '#fef08a'
+                                  : isPast
+                                    ? '#fef3c7'
+                                    : 'rgba(226, 232, 240, 0.42)',
+                                textShadow: isActive
+                                  ? '0 0 14px rgba(250, 204, 21, 0.9)'
+                                  : isPast
+                                    ? '0 0 8px rgba(251, 191, 36, 0.45)'
+                                    : 'none',
+                              }}
+                            >
+                              {w}{' '}
+                            </span>
+                          );
+                        });
+                      })()}
+                    </span>
+                  ) : (
+                    <span>{line.text}</span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Quick Term Index */}
+      <div className="mb-8">
+        <p className="text-xs font-bold text-slate-500 mb-3">فهرس المصطلحات (الوحدة الأولى · 5 مصطلحات)</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          {POL_ECON_TERMS.map((term) => (
+            <button
+              key={term.id}
+              type="button"
+              onClick={() => {
+                onSelectTermSlug(term.id);
+                const el = document.getElementById(`term-${term.id}`);
+                if (el) {
+                  const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 88);
+                  window.scrollTo({ top, behavior: 'smooth' });
+                }
+              }}
+              className="text-right bg-white border border-slate-200 hover:border-teal-400 rounded-xl p-3.5 transition-colors cursor-pointer"
+            >
+              <span className="block text-[11px] font-mono-num text-teal-800 font-bold mb-1">
+                {term.number} · {formatTime(term.startSec)}
+              </span>
+              <span className="block text-sm font-bold text-slate-900 truncate" dir="ltr">
+                {term.term}
+              </span>
+              <span className="block text-xs text-slate-500 mt-0.5 truncate">{term.arabic}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Individual Term Cards */}
+      <div className="space-y-8">
+        {POL_ECON_TERMS.map((term) => {
+          const isThisPlaying = isPlaying && playingSliceTermId === term.id;
+          return (
+            <article
+              key={term.id}
+              id={`term-${term.id}`}
+              className="bg-white border border-slate-200 rounded-2xl overflow-hidden"
+            >
+              {/* Term Top Split: Parchment Image + Definition + Action Buttons */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 border-b border-slate-200">
+                <div className="lg:col-span-4 bg-slate-900 min-h-[220px] relative">
+                  <img
+                    src={term.image}
+                    alt={`${term.term} — ${term.arabic}`}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent"
+                  />
+                  <span className="absolute bottom-3 right-3 text-xs font-mono-num font-bold text-amber-200">
+                    {term.number} · {formatTime(term.startSec)} – {formatTime(term.endSec)}
+                  </span>
+                </div>
+
+                <div className="lg:col-span-8 p-6 flex flex-col justify-between">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-2">
+                      <span className="font-bold text-teal-800">{term.arabic}</span>
+                      <span aria-hidden="true">·</span>
+                      <span className="font-mono-num" dir="ltr">
+                        {term.ipa}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span className="font-mono-num text-slate-700 font-semibold" dir="ltr">
+                        {term.stressMap}
+                      </span>
+                    </div>
+
+                    <h2 className="font-display-en text-2xl sm:text-3xl font-bold text-slate-900 mb-3" dir="ltr">
+                      {term.term}
+                    </h2>
+
+                    <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-3">
+                      <p className="text-sm sm:text-base text-slate-800 leading-relaxed font-body-en" dir="ltr">
+                        {term.definitionEn}
+                      </p>
+                      <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                        {term.definitionAr}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Two Term Actions: Play Slice from Unified MP3 + Launch Single-Term 3D Panorama */}
+                  <div className="flex flex-wrap items-center gap-2.5 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => handlePlayTermSlice(term)}
+                      className={`inline-flex items-center gap-2 h-10 px-4 rounded-lg text-xs sm:text-sm font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                        isThisPlaying
+                          ? 'bg-teal-900 text-white'
+                          : 'bg-teal-700 hover:bg-teal-800 text-white'
+                      }`}
+                    >
+                      {isThisPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+                      {isThisPlaying ? 'إيقاف مقطع المصطلح' : 'تشغيل صوت المصطلح'}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => handleOpenPanorama(term.id, true)}
+                      className="inline-flex items-center gap-2 h-10 px-4 rounded-lg text-xs sm:text-sm font-bold text-amber-50 bg-slate-900 hover:bg-slate-800 border border-amber-500/40 transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      <Globe className="w-4 h-4 text-amber-400" />
+                      عرض بانورامي للمصطلح
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Term Body: Key Phrases + Word Families (Derivatives) + Connected Speech + Press Tip */}
+              <div className="p-6 lg:p-7 space-y-6">
+                {/* Key Phrases in Definition */}
+                <div>
+                  <h3 className="text-sm font-extrabold text-slate-900 mb-3">
+                    شرح عبارات التعريف بالعربية والإنجليزية البسيطة
+                  </h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {term.keyPhrases.map((kp, i) => (
+                      <div key={i} className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-sm">
+                        <p className="font-bold text-slate-900 font-body-en" dir="ltr">
+                          {kp.phrase}
+                        </p>
+                        <p className="text-xs font-bold text-teal-800 mt-1">{kp.arabic}</p>
+                        <p className="text-xs text-slate-600 mt-1 leading-relaxed">{kp.simpleNote}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Word Families / Derivatives Table */}
+                <div>
+                  <h3 className="text-sm font-extrabold text-slate-900 mb-3">
+                    مفردات ومشتقات التقارير الدولية
+                  </h3>
+                  <div className="overflow-x-auto border border-slate-200 rounded-xl">
+                    <table className="w-full text-right text-xs sm:text-sm">
+                      <thead className="bg-slate-50 border-b border-slate-200 text-slate-600">
+                        <tr>
+                          <th className="py-2.5 px-3 font-bold">المشتق</th>
+                          <th className="py-2.5 px-3 font-bold">التصنيف</th>
+                          <th className="py-2.5 px-3 font-bold">المعنى العربي</th>
+                          <th className="py-2.5 px-3 font-bold">مثال صحفي أو اقتصادي</th>
+                          <th className="py-2.5 px-2 font-bold w-10">نسخ</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-200">
+                        {term.derivatives.map((d, idx) => {
+                          const cid = `${term.id}-drv-${idx}`;
+                          return (
+                            <tr key={idx} className="hover:bg-slate-50/70">
+                              <td className="py-2.5 px-3 font-bold text-slate-900 font-body-en" dir="ltr">
+                                {d.word}
+                              </td>
+                              <td className="py-2.5 px-3 text-slate-500">{d.partOfSpeech}</td>
+                              <td className="py-2.5 px-3 text-slate-800">{d.meaningAr}</td>
+                              <td className="py-2.5 px-3 text-slate-600 font-body-en" dir="ltr">
+                                {d.example}
+                              </td>
+                              <td className="py-2.5 px-2 text-center">
+                                <button
+                                  type="button"
+                                  onClick={() => handleCopy(cid, `${d.word} — ${d.example}`)}
+                                  aria-label={`نسخ ${d.word}`}
+                                  className="inline-flex items-center justify-center w-7 h-7 rounded-md border border-slate-200 bg-white hover:bg-slate-100 text-slate-600 cursor-pointer"
+                                >
+                                  {copiedId === cid ? (
+                                    <Check className="w-3.5 h-3.5 text-teal-700" />
+                                  ) : (
+                                    <Copy className="w-3.5 h-3.5" />
+                                  )}
+                                </button>
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                {/* Connected Speech + Professional Press Note */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
+                  <div>
+                    <h3 className="text-sm font-extrabold text-slate-900 mb-2">
+                      النطق وربط الأصوات (Connected Speech)
+                    </h3>
+                    <ul className="space-y-1.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                      {term.connectedSpeech.map((cs, i) => (
+                        <li key={i}>• {cs}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h3 className="text-sm font-extrabold text-slate-900 mb-2">
+                      ملاحظة التقارير الرسمية والحديث الصحفي
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-700 leading-relaxed mb-3">
+                      {term.pressTip}
+                    </p>
+                    <div className="bg-teal-50/70 border border-teal-200 rounded-xl p-3 flex items-center justify-between gap-3">
+                      <p className="text-xs font-bold text-teal-950 font-body-en" dir="ltr">
+                        {term.repeatPhrase}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => handleCopy(`${term.id}-rep`, term.repeatPhrase)}
+                        className="inline-flex items-center gap-1 h-8 px-2.5 rounded-lg border border-teal-300 bg-white text-[11px] font-bold text-teal-900 hover:bg-teal-50 shrink-0 cursor-pointer"
+                      >
+                        {copiedId === `${term.id}-rep` ? (
+                          <Check className="w-3.5 h-3.5" />
+                        ) : (
+                          <Copy className="w-3.5 h-3.5" />
+                        )}
+                        نسخ
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      {/* End-of-Unit Ready Press Templates */}
+      <section className="mt-10 bg-white border border-slate-200 rounded-2xl p-6 lg:p-8">
+        <h2 className="text-lg font-extrabold text-slate-900 mb-1">
+          قوالب صحفية جاهزة للاستخدام المباشر
+        </h2>
+        <p className="text-xs text-slate-500 mb-4">
+          جمل موجزة بمستوى A2–B2 للاستدعاء الفوري في التقارير والمناقشات والبيانات الرسمية
+        </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {POL_ECON_PRESS_TEMPLATES.map((tpl) => (
+            <div
+              key={tpl.id}
+              className="bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-start justify-between gap-3"
+            >
+              <div>
+                <p className="text-xs font-bold text-teal-800 mb-1">{tpl.labelAr}</p>
+                <p className="text-sm font-semibold text-slate-900 font-body-en" dir="ltr">
+                  {tpl.en}
+                </p>
+                <p className="text-xs text-slate-600 mt-1">{tpl.ar}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => handleCopy(tpl.id, tpl.en)}
+                className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-600 shrink-0 cursor-pointer"
+                aria-label={`نسخ ${tpl.labelAr}`}
+              >
+                {copiedId === tpl.id ? (
+                  <Check className="w-4 h-4 text-teal-700" />
+                ) : (
+                  <Copy className="w-4 h-4" />
+                )}
+              </button>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Unit Quiz CTA */}
+      <div className="mt-8 bg-teal-50 border border-teal-200 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h3 className="text-base font-extrabold text-teal-950">
+            اختبر استيعابك وراجع معلوماتك
+          </h3>
+          <p className="text-xs sm:text-sm text-teal-900/80 mt-1">
+            اختبار سريع بـ 5 نماذج متجددة حول المصطلحات الخمسة والمشتقات وحروف الجر المهنية.
+          </p>
+          {quizBestScore && (
+            <p className="text-xs font-mono-num font-bold text-teal-800 mt-1.5">
+              أفضل نتيجة مسجّلة: {quizBestScore.score} / {quizBestScore.total}
+            </p>
+          )}
+        </div>
+        <button
+          type="button"
+          onClick={() => onOpenQuiz('political-economy-unit1')}
+          className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl text-sm font-bold text-white bg-teal-700 hover:bg-teal-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+        >
+          <ClipboardCheck className="w-4 h-4" />
+          ابدأ الاختبار السريع
+        </button>
+      </div>
+
+      {/* Upcoming Units Note */}
+      <div className="mt-8 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
+        <p>قريباً: الوحدة الثانية (خفض التصعيد، إعادة الإعمار، التمويل الميسر) والوحدة الثالثة (الحوكمة، العقوبات، شبكات الحماية الاجتماعية).</p>
+        <button
+          type="button"
+          onClick={onNavigateCourses}
+          className="inline-flex items-center gap-1 font-bold text-teal-800 hover:text-teal-950 cursor-pointer"
+        >
+          <ArrowRight className="w-3.5 h-3.5" />
+          العودة لصفحة الكورسات
+        </button>
+      </div>
+
+      {/* Fullscreen 3D Panoramic Experience */}
+      {panoramaState.open && (
+        <PanoramicTermViewer
+          terms={POL_ECON_TERMS}
+          audioPath={POL_ECON_AUDIO_PATH}
+          initialTermId={panoramaState.termId}
+          singleTermMode={panoramaState.singleMode}
+          onClose={() => setPanoramaState({ open: false, termId: null, singleMode: false })}
+          onTrackClick={onTrackClick}
+        />
+      )}
+    </div>
+  );
+};

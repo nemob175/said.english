@@ -1,0 +1,254 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Global Hardened Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'said.anwer.said@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidEmail(email) {
+      return email is string &&
+        email.size() >= 5 &&
+        email.size() <= 120 &&
+        email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+    }
+
+    // 3. Entity Validation Blueprints
+    function isValidSiteStats(data) {
+      return data.keys().hasAll(['totalVisits', 'updatedAt']) &&
+        data.keys().hasOnly(['totalVisits', 'updatedAt']) &&
+        data.totalVisits is int &&
+        data.totalVisits >= 1 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidItemStat(data, itemId) {
+      return data.keys().hasAll(['itemId', 'category', 'clickCount', 'updatedAt']) &&
+        data.keys().hasOnly(['itemId', 'category', 'clickCount', 'updatedAt']) &&
+        data.itemId is string &&
+        data.itemId == itemId &&
+        data.itemId.size() >= 2 &&
+        data.itemId.size() <= 120 &&
+        data.category in ['module', 'podcast', 'phrase', 'download', 'copy', 'checklist', 'conversation', 'quiz'] &&
+        data.clickCount is int &&
+        data.clickCount >= 1 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidContribution(data) {
+      return data.keys().hasAll([
+          'authorName', 'authorRole', 'courseId', 'message', 'status', 'likesCount', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'authorName', 'authorRole', 'courseId', 'message', 'status', 'likesCount', 'authorUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.authorName is string &&
+        data.authorName.size() >= 2 &&
+        data.authorName.size() <= 60 &&
+        data.authorRole is string &&
+        data.authorRole.size() >= 2 &&
+        data.authorRole.size() <= 50 &&
+        data.courseId in ['quran', 'camp', 'general'] &&
+        data.message is string &&
+        data.message.size() >= 4 &&
+        data.message.size() <= 800 &&
+        data.status in ['published', 'archived'] &&
+        data.likesCount is int &&
+        data.likesCount >= 0 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        (!('authorUid' in data) || data.authorUid == null || (data.authorUid is string && data.authorUid.size() <= 128));
+    }
+
+    function isValidRegistration(data) {
+      return data.keys().hasAll([
+          'fullName', 'email', 'role', 'targetCourse', 'currentLevel', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'fullName', 'email', 'phone', 'role', 'targetCourse', 'currentLevel', 'goalNote', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.fullName is string &&
+        data.fullName.size() >= 2 &&
+        data.fullName.size() <= 80 &&
+        isValidEmail(data.email) &&
+        (!('phone' in data) || (data.phone is string && data.phone.size() <= 30)) &&
+        data.role is string &&
+        data.role.size() >= 2 &&
+        data.role.size() <= 50 &&
+        data.targetCourse in ['camp', 'quran', 'both'] &&
+        data.currentLevel in ['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'unsure'] &&
+        (!('goalNote' in data) || (data.goalNote is string && data.goalNote.size() <= 600)) &&
+        data.status in ['new', 'contacted', 'enrolled'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidContactMessage(data) {
+      return data.keys().hasAll([
+          'senderName', 'email', 'subject', 'message', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'senderName', 'email', 'phone', 'subject', 'message', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.senderName is string &&
+        data.senderName.size() >= 2 &&
+        data.senderName.size() <= 80 &&
+        isValidEmail(data.email) &&
+        (!('phone' in data) || (data.phone is string && data.phone.size() <= 30)) &&
+        data.subject is string &&
+        data.subject.size() >= 2 &&
+        data.subject.size() <= 120 &&
+        data.message is string &&
+        data.message.size() >= 5 &&
+        data.message.size() <= 1200 &&
+        data.status in ['new', 'replied', 'archived'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // 4. Admins (lookup only)
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && isSignedIn() && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+
+    // 5. Global Site Stats (Visitors Counter)
+    match /site_stats/{statId} {
+      allow get: if isValidId(statId) && statId == 'global';
+      allow list: if false;
+      allow create: if isValidId(statId) &&
+        statId == 'global' &&
+        isValidSiteStats(incoming()) &&
+        incoming().totalVisits == 1 &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(statId) &&
+        statId == 'global' &&
+        isValidSiteStats(incoming()) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['totalVisits', 'updatedAt']) &&
+        incoming().totalVisits == existing().totalVisits + 1 &&
+        incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    // 6. Per-Item Click / Interaction Counters
+    match /item_stats/{itemId} {
+      allow get: if isValidId(itemId);
+      allow list: if existing().clickCount >= 1;
+      allow create: if isValidId(itemId) &&
+        isValidItemStat(incoming(), itemId) &&
+        incoming().clickCount == 1 &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(itemId) &&
+        isValidItemStat(incoming(), itemId) &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['clickCount', 'updatedAt']) &&
+        incoming().itemId == existing().itemId &&
+        incoming().category == existing().category &&
+        incoming().clickCount == existing().clickCount + 1 &&
+        incoming().updatedAt == request.time;
+      allow delete: if isAdmin();
+    }
+
+    // 7. Visitor & Teacher Contributions
+    match /contributions/{contributionId} {
+      allow get: if isValidId(contributionId) && (existing().status == 'published' || isAdmin());
+      allow list: if existing().status == 'published' || isAdmin();
+      allow create: if isValidId(contributionId) &&
+        isValidContribution(incoming()) &&
+        incoming().status == 'published' &&
+        incoming().likesCount == 0 &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        (
+          !('authorUid' in incoming()) ||
+          incoming().authorUid == null ||
+          (isVerifiedUser() && incoming().authorUid == request.auth.uid)
+        );
+      allow update: if isValidId(contributionId) &&
+        isValidContribution(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        (
+          (!('authorUid' in incoming()) && !('authorUid' in existing())) ||
+          (('authorUid' in incoming()) && ('authorUid' in existing()) && incoming().authorUid == existing().authorUid)
+        ) &&
+        (
+          (
+            existing().status == 'published' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['likesCount', 'updatedAt']) &&
+            incoming().likesCount == existing().likesCount + 1 &&
+            incoming().updatedAt == request.time
+          ) ||
+          (
+            isAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) &&
+            incoming().updatedAt == request.time
+          )
+        );
+      allow delete: if isValidId(contributionId) && (
+        isAdmin() ||
+        (isVerifiedUser() && 'authorUid' in existing() && existing().authorUid != null && existing().authorUid == request.auth.uid)
+      );
+    }
+
+    // 8. Private Visitor Registrations (Public Create, Admin Read/Manage ONLY)
+    match /registrations/{registrationId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(registrationId) &&
+        isValidRegistration(incoming()) &&
+        incoming().status == 'new' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(registrationId) &&
+        isAdmin() &&
+        isValidRegistration(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) &&
+        incoming().updatedAt == request.time;
+      allow delete: if isValidId(registrationId) && isAdmin();
+    }
+
+    // 9. Private Contact Messages (Public Create, Admin Read/Manage ONLY)
+    match /contact_messages/{messageId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(messageId) &&
+        isValidContactMessage(incoming()) &&
+        incoming().status == 'new' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(messageId) &&
+        isAdmin() &&
+        isValidContactMessage(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) &&
+        incoming().updatedAt == request.time;
+      allow delete: if isValidId(messageId) && isAdmin();
+    }
+  }
+}

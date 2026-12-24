@@ -1,0 +1,242 @@
+{
+  "entities": {
+    "SiteStats": {
+      "title": "SiteStats",
+      "description": "Global platform counters including total visitors.",
+      "type": "object",
+      "properties": {
+        "totalVisits": {
+          "type": "integer",
+          "description": "Total number of recorded site visits."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last increment."
+        }
+      },
+      "required": ["totalVisits", "updatedAt"]
+    },
+    "ItemStat": {
+      "title": "ItemStat",
+      "description": "Click and interaction counters for each course module, podcast, quiz, or audio phrase.",
+      "type": "object",
+      "properties": {
+        "itemId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique identifier matching the document ID."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["module", "podcast", "phrase", "download", "copy", "checklist", "conversation", "quiz"],
+          "description": "Type of tracked curriculum element."
+        },
+        "clickCount": {
+          "type": "integer",
+          "description": "Total number of clicks/plays/downloads/completions on this item."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest interaction."
+        }
+      },
+      "required": ["itemId", "category", "clickCount", "updatedAt"]
+    },
+    "VisitorContribution": {
+      "title": "VisitorContribution",
+      "description": "Comments, teaching tips, reflections, and questions shared by visitors and teachers.",
+      "type": "object",
+      "properties": {
+        "authorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Display name of the visitor or teacher."
+        },
+        "authorRole": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 50,
+          "description": "Role label such as معلم قرآن، متعلم، أو زائر."
+        },
+        "courseId": {
+          "type": "string",
+          "enum": ["quran", "camp", "general"],
+          "description": "Target course or general platform scope."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 800,
+          "description": "Contribution text content."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["published", "archived"],
+          "description": "Moderation status."
+        },
+        "likesCount": {
+          "type": "integer",
+          "description": "Helpful votes counter."
+        },
+        "authorUid": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Optional Firebase Auth UID if posted while signed in."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp at creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest update."
+        }
+      },
+      "required": ["authorName", "authorRole", "courseId", "message", "status", "likesCount", "createdAt", "updatedAt"]
+    },
+    "VisitorRegistration": {
+      "title": "VisitorRegistration",
+      "description": "Private registration submissions from visitors enrolling or joining the platform. Admin-read only.",
+      "type": "object",
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Full name of the registering visitor."
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+          "description": "Email address for follow-up."
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30,
+          "description": "Optional phone or WhatsApp number."
+        },
+        "role": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 50,
+          "description": "Visitor role label."
+        },
+        "targetCourse": {
+          "type": "string",
+          "enum": ["camp", "quran", "both"],
+          "description": "Selected course interest."
+        },
+        "currentLevel": {
+          "type": "string",
+          "enum": ["A1", "A2", "B1", "B2", "C1", "C2", "unsure"],
+          "description": "Self-assessed English proficiency level."
+        },
+        "goalNote": {
+          "type": "string",
+          "maxLength": 600,
+          "description": "Optional learning goal or note."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "contacted", "enrolled"],
+          "description": "Admin follow-up status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of registration."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest update."
+        }
+      },
+      "required": ["fullName", "email", "role", "targetCourse", "currentLevel", "status", "createdAt", "updatedAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Private inquiries and messages sent via the Contact Us page. Admin-read only.",
+      "type": "object",
+      "properties": {
+        "senderName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Sender display name."
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+          "description": "Sender email for reply."
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30,
+          "description": "Optional phone or WhatsApp number."
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Inquiry topic or subject."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1200,
+          "description": "Message body."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "replied", "archived"],
+          "description": "Admin handling status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when submitted."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest update."
+        }
+      },
+      "required": ["senderName", "email", "subject", "message", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/site_stats/{statId}": {
+      "schema": { "$ref": "#/entities/SiteStats" },
+      "description": "Singleton platform analytics counters (e.g., global)."
+    },
+    "/item_stats/{itemId}": {
+      "schema": { "$ref": "#/entities/ItemStat" },
+      "description": "Per-element click, play, copy, download, and quiz counters."
+    },
+    "/contributions/{contributionId}": {
+      "schema": { "$ref": "#/entities/VisitorContribution" },
+      "description": "Visitor and teacher contributions, feedback, and discussions."
+    },
+    "/registrations/{registrationId}": {
+      "schema": { "$ref": "#/entities/VisitorRegistration" },
+      "description": "Private visitor registration requests (public create, admin read/manage)."
+    },
+    "/contact_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Private contact inquiries (public create, admin read/manage)."
+    }
+  }
+}

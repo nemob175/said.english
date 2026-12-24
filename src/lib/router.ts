@@ -1,0 +1,166 @@
+import type { CefrLevel } from '../data/kitchenModuleData';
+import type { QuranModuleId } from '../data/quranTeachersCourseData';
+
+export type PageRoute =
+  | { view: 'home' }
+  | { view: 'about' }
+  | { view: 'methodology' }
+  | { view: 'courses' }
+  | { view: 'course-camp' }
+  | { view: 'module-kitchen' }
+  | { view: 'level'; level: CefrLevel }
+  | { view: 'course-quran'; moduleId: QuranModuleId | null }
+  | { view: 'course-political-economy'; termId: string | null }
+  | { view: 'register' }
+  | { view: 'contact' };
+
+const VALID_LEVELS = new Set<CefrLevel>(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']);
+const VALID_QURAN_MODULES = new Set<QuranModuleId>([
+  'outcomes',
+  'strategies',
+  'guidance',
+  'instant',
+  'linguistic',
+  'pedagogical',
+  'technical',
+]);
+const VALID_POL_ECON_TERMS = new Set<string>([
+  'ceasefire',
+  'peace-summit',
+  'mediation',
+  'cbms',
+  'verification-mechanism',
+]);
+
+export function routeToPath(route: PageRoute, hash?: string): string {
+  let pathname = '/';
+  switch (route.view) {
+    case 'home':
+      pathname = '/';
+      break;
+    case 'about':
+      pathname = '/about';
+      break;
+    case 'methodology':
+      pathname = '/methodology';
+      break;
+    case 'courses':
+      pathname = '/courses';
+      break;
+    case 'course-camp':
+      pathname = '/courses/camp';
+      break;
+    case 'module-kitchen':
+      pathname = '/courses/camp/kitchen';
+      break;
+    case 'level':
+      pathname = `/courses/camp/kitchen/${route.level}`;
+      break;
+    case 'course-quran':
+      pathname = route.moduleId ? `/courses/quran/${route.moduleId}` : '/courses/quran';
+      break;
+    case 'course-political-economy':
+      pathname = route.termId
+        ? `/courses/political-economy/${route.termId}`
+        : '/courses/political-economy';
+      break;
+    case 'register':
+      pathname = '/register';
+      break;
+    case 'contact':
+      pathname = '/contact';
+      break;
+  }
+
+  if (hash) {
+    const cleanHash = hash.replace(/^#/, '');
+    return cleanHash ? `${pathname}#${cleanHash}` : pathname;
+  }
+  return pathname;
+}
+
+export function parseLocation(pathname: string): PageRoute {
+  const clean = pathname.replace(/\/+$/, '') || '/';
+  const parts = clean.split('/').filter(Boolean);
+
+  if (parts.length === 0) return { view: 'home' };
+
+  const head = parts[0].toLowerCase();
+  if (head === 'about') return { view: 'about' };
+  if (head === 'methodology') return { view: 'methodology' };
+  if (head === 'register') return { view: 'register' };
+  if (head === 'contact') return { view: 'contact' };
+
+  if (head === 'courses') {
+    if (parts.length === 1) return { view: 'courses' };
+    const courseSlug = parts[1].toLowerCase();
+
+    if (courseSlug === 'camp') {
+      if (parts.length === 2) return { view: 'course-camp' };
+      const modSlug = parts[2].toLowerCase();
+      if (modSlug === 'kitchen') {
+        if (parts.length === 3) return { view: 'module-kitchen' };
+        const lvl = parts[3].toUpperCase() as CefrLevel;
+        if (VALID_LEVELS.has(lvl)) return { view: 'level', level: lvl };
+        return { view: 'module-kitchen' };
+      }
+      return { view: 'course-camp' };
+    }
+
+    if (courseSlug === 'quran') {
+      if (parts.length === 2) return { view: 'course-quran', moduleId: null };
+      const qMod = parts[2].toLowerCase() as QuranModuleId;
+      if (VALID_QURAN_MODULES.has(qMod)) return { view: 'course-quran', moduleId: qMod };
+      return { view: 'course-quran', moduleId: null };
+    }
+
+    if (courseSlug === 'political-economy') {
+      if (parts.length === 2) return { view: 'course-political-economy', termId: null };
+      const termSlug = parts[2].toLowerCase();
+      if (VALID_POL_ECON_TERMS.has(termSlug)) {
+        return { view: 'course-political-economy', termId: termSlug };
+      }
+      return { view: 'course-political-economy', termId: null };
+    }
+
+    return { view: 'courses' };
+  }
+
+  return { view: 'home' };
+}
+
+export function getRouteDocumentTitle(route: PageRoute): string {
+  const base = 'منصة الأستاذ لتطوير مهارات اللغة الإنجليزية';
+  switch (route.view) {
+    case 'home':
+      return `${base} — الكورسات والتدريب الصوتي`;
+    case 'about':
+      return `عن المنصة | ${base}`;
+    case 'methodology':
+      return `منهجنا في التدريس | ${base}`;
+    case 'courses':
+      return `الكورسات التدريبية | ${base}`;
+    case 'course-camp':
+      return `كورس الحياة اليومية في المعسكرات | ${base}`;
+    case 'module-kitchen':
+      return `محور المطبخ (A1–C2) | ${base}`;
+    case 'level':
+      return `المستوى ${route.level} — محور المطبخ | ${base}`;
+    case 'course-quran':
+      return route.moduleId
+        ? `حقيبة معلمي القرآن (${route.moduleId}) | ${base}`
+        : `حقيبة الدعم الفني والمهني لمعلمي القرآن | ${base}`;
+    case 'course-political-economy':
+      return route.termId
+        ? `المصطلحات السياسية والاقتصادية (${route.termId}) | ${base}`
+        : `دورة المصطلحات السياسية والاقتصادية | ${base}`;
+    case 'register':
+      return `سجل معانا | ${base}`;
+    case 'contact':
+      return `اتصل بنا | ${base}`;
+  }
+}
+
+export function isSameRoute(a: PageRoute, b: PageRoute): boolean {
+  return routeToPath(a) === routeToPath(b);
+}

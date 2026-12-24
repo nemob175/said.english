@@ -1,0 +1,723 @@
+{
+  "audioPath": "/media/political-economy/unit1-full.mp3",
+  "totalDurationSec": 358.58,
+  "terms": {
+    "ceasefire": {
+      "startSec": 0,
+      "endSec": 135.55,
+      "readingStartSec": 0,
+      "readingEndSec": 25.11,
+      "dialogueStartSec": 29.56,
+      "dialogueEndSec": 132.55,
+      "questionTriggerSec": 135.55,
+      "lines": [
+        {
+          "speaker": "القراءة",
+          "text": "Ceasefire.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 0,
+          "endSec": 2.44,
+          "termId": "ceasefire",
+          "phase": "reading"
+        },
+        {
+          "speaker": "القراءة",
+          "text": "A temporary suspension of fighting agreed upon by conflicting parties, usually to allow negotiations or humanitarian aid.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 3.61,
+          "endSec": 13.34,
+          "termId": "ceasefire",
+          "phase": "reading"
+        },
+        {
+          "speaker": "القراءة",
+          "text": "Not necessarily a permanent peace.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 14.33,
+          "endSec": 16.9,
+          "termId": "ceasefire",
+          "phase": "reading"
+        },
+        {
+          "speaker": "القراءة",
+          "text": "ردّد معي: Ceasefire — A temporary suspension of fighting.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.8,
+          "startSec": 18.15,
+          "endSec": 25.11,
+          "termId": "ceasefire",
+          "phase": "reading"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "أهلاً بيكم في أول مصطلح من قاموس السياسة والاقتصاد: Ceasefire — وقف إطلاق النار. الفكرة الأساسية إنه تعليق مؤقت للقتال، مش نهاية دائمة للحرب. قولها ورايا بصوت واضح: temporary suspension of fighting!",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 29.56,
+          "endSec": 45.84,
+          "termId": "ceasefire",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "ممتازين! In simple English, a ceasefire is a short pause in fighting so both sides can talk or let aid in. وخدوا بالكم من العبارات المهمة في التعريف: agreed upon يعني متفق عليه بين، conflicting parties الأطراف المتصارعة، وhumanitarian aid المساعدات الإنسانية، وكلمة negotiations يعني المفاوضات.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 46.46,
+          "endSec": 67.8,
+          "termId": "ceasefire",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "خلونا نقف عند مشتقات كلمة negotiation لأنها يومياً في الأخبار: negotiate فعل بمعنى يتفاوض، negotiations مفاوضات، negotiator مفاوض، وnegotiable قابل للتفاوض وعكسها non-negotiable غير قابل للتفاوض.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 68.39,
+          "endSec": 85.12,
+          "termId": "ceasefire",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "وكمان suspension جاية من الفعل suspend يعلّق مؤقتاً، وhumanitarian للإغاثة الإنسانية غير human بشري. في التقارير بتشوفوا كتير humanitarian crisis أزمة إنسانية وhumanitarian corridor ممر إنساني.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 85.86,
+          "endSec": 100.2,
+          "termId": "ceasefire",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "دلوقتي للنطق والاستريس! الضغط على أول مقطع: CEASE-fire، والـ s حادة مش z. وفي التعريف: sus-PEN-sion، ne-go-ti-A-tions، hu-man-i-TAR-i-an. وفي الكلام المتصل بنربط: agreed upon، وsuspension of fighting بخفة، وhumanitarian aid.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 100.57,
+          "endSec": 117.94,
+          "termId": "ceasefire",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "ونصيحة للمؤتمرات والتقارير الصحفية: استخدم الأفعال المعتمدة زي call for a ceasefire أو declare a ceasefire. يلا ردّد الجملة الصحفية دي: They called for an immediate ceasefire.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 118.39,
+          "endSec": 132.55,
+          "termId": "ceasefire",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "تدريب الترديد",
+          "text": "ردّد: They called for an immediate ceasefire.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 3,
+          "startSec": 132.55,
+          "endSec": 135.55,
+          "termId": "ceasefire",
+          "phase": "repeat"
+        }
+      ]
+    },
+    "peace-summit": {
+      "startSec": 137.75,
+      "endSec": 281.98,
+      "readingStartSec": 137.75,
+      "readingEndSec": 161.66,
+      "dialogueStartSec": 166.11,
+      "dialogueEndSec": 278.98,
+      "questionTriggerSec": 281.98,
+      "lines": [
+        {
+          "speaker": "القراءة",
+          "text": "Peace summit.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 137.75,
+          "endSec": 140.7,
+          "termId": "peace-summit",
+          "phase": "reading"
+        },
+        {
+          "speaker": "القراءة",
+          "text": "A high-level international meeting of leaders or officials aimed at negotiating or consolidating agreements to end conflict and build long-term stability.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 141.98,
+          "endSec": 156.02,
+          "termId": "peace-summit",
+          "phase": "reading"
+        },
+        {
+          "speaker": "القراءة",
+          "text": "ردّد معي: Peace summit — consolidating agreements.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.8,
+          "startSec": 157.35,
+          "endSec": 161.66,
+          "termId": "peace-summit",
+          "phase": "reading"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "تاني مصطلح معانا هو Peace summit — قمة للسلام. لاحظوا وصفها بـ high-level international meeting، يعني اجتماع دولي رفيع المستوى بيحضره leaders قادة ورؤساء، أو officials مسؤولون رسميون.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 166.11,
+          "endSec": 182.65,
+          "termId": "peace-summit",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "Yes, it is a top-level meeting to negotiate new deals, or to strengthen existing ones. وعبارة aimed at يعني يهدف إلى، وconsolidating agreements ترسيخ أو تثبيت الاتفاقات، وlong-term stability استقرار طويل الأمد.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 183.08,
+          "endSec": 199.94,
+          "termId": "peace-summit",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "تعالوا نفصّل مشتقات كلمتين مهمين جداً في الصحافة الدولية: official رسمي كصفة، officials مسؤولون رسميون كاسم زي senior officials كبار المسؤولين، officially رسمياً، وعكسها unofficial غير رسمي.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 200.54,
+          "endSec": 218.83,
+          "termId": "peace-summit",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "أما consolidate فهي كنز لطلبة السياسة والاقتصاد: consolidate يرسّخ أو يوحّد، consolidation ترسيخ أو ضبط — وفي الاقتصاد هتسمعوا fiscal consolidation الضبط المالي — وconsolidated report يعني تقرير موحّد. وكمان stability من stable مستقر، stabilize يثبّت الأسعار أو الاستقرار، وعكسها instability.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 219.41,
+          "endSec": 243.51,
+          "termId": "peace-summit",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "في النطق والاستريس: PEACE SUM-mit من غير ما نكسر بين حرفَي الـ s بحرف متحرك، قولها متصلة: pea-ssummit. وخدوا بالكم من خدعة الاستريس في conflict: لو اسم يبقى CON-flict، ولو فعل يبقى con-FLICT! وفي الكلام المتصل: aimed at، وleaders or officials.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 243.89,
+          "endSec": 265.04,
+          "termId": "peace-summit",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "ومهنياً في أي بيان رسمي، انزل بنبرة صوتك بهدوء عند عبارة long-term stability. ردّد ورايا الجملة كاملة: Leaders met to build long-term stability.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 265.43,
+          "endSec": 278.98,
+          "termId": "peace-summit",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "تدريب الترديد",
+          "text": "ردّد: Leaders met to build long-term stability.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 3,
+          "startSec": 278.98,
+          "endSec": 281.98,
+          "termId": "peace-summit",
+          "phase": "repeat"
+        }
+      ]
+    },
+    "mediation": {
+      "startSec": 284.18,
+      "endSec": 307.08,
+      "readingStartSec": 284.18,
+      "readingEndSec": 304.08,
+      "dialogueStartSec": 307.08,
+      "dialogueEndSec": 307.08,
+      "questionTriggerSec": 307.08,
+      "lines": [
+        {
+          "speaker": "القراءة",
+          "text": "Mediation.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 284.18,
+          "endSec": 286.53,
+          "termId": "mediation",
+          "phase": "reading"
+        },
+        {
+          "speaker": "القراءة",
+          "text": "A process where a neutral third party facilitates talks between conflicting sides, helping them communicate and reach compromise without imposing a solution.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 287.59,
+          "endSec": 299.36,
+          "termId": "mediation",
+          "phase": "reading"
+        },
+        {
+          "speaker": "القراءة",
+          "text": "ردّد معي: Mediation — reach a compromise.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.8,
+          "startSec": 300.07,
+          "endSec": 304.08,
+          "termId": "mediation",
+          "phase": "reading"
+        },
+        {
+          "speaker": "تدريب الترديد",
+          "text": "ردّد: The neutral mediator facilitated talks to reach a compromise.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 3,
+          "startSec": 304.08,
+          "endSec": 307.08,
+          "termId": "mediation",
+          "phase": "repeat"
+        }
+      ]
+    },
+    "cbms": {
+      "startSec": 309.28,
+      "endSec": 334.33,
+      "readingStartSec": 309.28,
+      "readingEndSec": 331.33,
+      "dialogueStartSec": 334.33,
+      "dialogueEndSec": 334.33,
+      "questionTriggerSec": 334.33,
+      "lines": [
+        {
+          "speaker": "القراءة",
+          "text": "Confidence-building measures (CBMs).",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 309.28,
+          "endSec": 313.31,
+          "termId": "cbms",
+          "phase": "reading"
+        },
+        {
+          "speaker": "القراءة",
+          "text": "Specific actions by conflicting sides to reduce mistrust, such as troop withdrawal, sharing information, or establishing hotlines.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 313.79,
+          "endSec": 324.12,
+          "termId": "cbms",
+          "phase": "reading"
+        },
+        {
+          "speaker": "القراءة",
+          "text": "ردّد معي: Confidence-building measures — troop withdrawal.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.8,
+          "startSec": 325.45,
+          "endSec": 331.33,
+          "termId": "cbms",
+          "phase": "reading"
+        },
+        {
+          "speaker": "تدريب الترديد",
+          "text": "ردّد: Confidence-building measures, including establishing hotlines.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 3,
+          "startSec": 331.33,
+          "endSec": 334.33,
+          "termId": "cbms",
+          "phase": "repeat"
+        }
+      ]
+    },
+    "verification-mechanism": {
+      "startSec": 336.53,
+      "endSec": 358.53,
+      "readingStartSec": 336.53,
+      "readingEndSec": 355.53,
+      "dialogueStartSec": 358.53,
+      "dialogueEndSec": 358.53,
+      "questionTriggerSec": 358.53,
+      "lines": [
+        {
+          "speaker": "القراءة",
+          "text": "Verification mechanism.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 336.53,
+          "endSec": 339.81,
+          "termId": "verification-mechanism",
+          "phase": "reading"
+        },
+        {
+          "speaker": "القراءة",
+          "text": "A formal system, often international, for monitoring compliance with peace deals or ceasefires, such as UN observers.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 340.63,
+          "endSec": 348.5,
+          "termId": "verification-mechanism",
+          "phase": "reading"
+        },
+        {
+          "speaker": "القراءة",
+          "text": "ردّد معي: Verification mechanism — monitoring compliance with.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.8,
+          "startSec": 349.81,
+          "endSec": 355.53,
+          "termId": "verification-mechanism",
+          "phase": "reading"
+        },
+        {
+          "speaker": "تدريب الترديد",
+          "text": "ردّد: An independent verification mechanism will monitor compliance with the ceasefire.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 3,
+          "startSec": 355.53,
+          "endSec": 358.53,
+          "termId": "verification-mechanism",
+          "phase": "repeat"
+        }
+      ]
+    }
+  },
+  "allLines": [
+    {
+      "speaker": "القراءة",
+      "text": "Ceasefire.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 0,
+      "endSec": 2.44,
+      "termId": "ceasefire",
+      "phase": "reading"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "A temporary suspension of fighting agreed upon by conflicting parties, usually to allow negotiations or humanitarian aid.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 3.61,
+      "endSec": 13.34,
+      "termId": "ceasefire",
+      "phase": "reading"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "Not necessarily a permanent peace.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 14.33,
+      "endSec": 16.9,
+      "termId": "ceasefire",
+      "phase": "reading"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "ردّد معي: Ceasefire — A temporary suspension of fighting.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.8,
+      "startSec": 18.15,
+      "endSec": 25.11,
+      "termId": "ceasefire",
+      "phase": "reading"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "أهلاً بيكم في أول مصطلح من قاموس السياسة والاقتصاد: Ceasefire — وقف إطلاق النار. الفكرة الأساسية إنه تعليق مؤقت للقتال، مش نهاية دائمة للحرب. قولها ورايا بصوت واضح: temporary suspension of fighting!",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 29.56,
+      "endSec": 45.84,
+      "termId": "ceasefire",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "ممتازين! In simple English, a ceasefire is a short pause in fighting so both sides can talk or let aid in. وخدوا بالكم من العبارات المهمة في التعريف: agreed upon يعني متفق عليه بين، conflicting parties الأطراف المتصارعة، وhumanitarian aid المساعدات الإنسانية، وكلمة negotiations يعني المفاوضات.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 46.46,
+      "endSec": 67.8,
+      "termId": "ceasefire",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "خلونا نقف عند مشتقات كلمة negotiation لأنها يومياً في الأخبار: negotiate فعل بمعنى يتفاوض، negotiations مفاوضات، negotiator مفاوض، وnegotiable قابل للتفاوض وعكسها non-negotiable غير قابل للتفاوض.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 68.39,
+      "endSec": 85.12,
+      "termId": "ceasefire",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "وكمان suspension جاية من الفعل suspend يعلّق مؤقتاً، وhumanitarian للإغاثة الإنسانية غير human بشري. في التقارير بتشوفوا كتير humanitarian crisis أزمة إنسانية وhumanitarian corridor ممر إنساني.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 85.86,
+      "endSec": 100.2,
+      "termId": "ceasefire",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "دلوقتي للنطق والاستريس! الضغط على أول مقطع: CEASE-fire، والـ s حادة مش z. وفي التعريف: sus-PEN-sion، ne-go-ti-A-tions، hu-man-i-TAR-i-an. وفي الكلام المتصل بنربط: agreed upon، وsuspension of fighting بخفة، وhumanitarian aid.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 100.57,
+      "endSec": 117.94,
+      "termId": "ceasefire",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "ونصيحة للمؤتمرات والتقارير الصحفية: استخدم الأفعال المعتمدة زي call for a ceasefire أو declare a ceasefire. يلا ردّد الجملة الصحفية دي: They called for an immediate ceasefire.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 118.39,
+      "endSec": 132.55,
+      "termId": "ceasefire",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "تدريب الترديد",
+      "text": "ردّد: They called for an immediate ceasefire.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 3,
+      "startSec": 132.55,
+      "endSec": 135.55,
+      "termId": "ceasefire",
+      "phase": "repeat"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "Peace summit.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 137.75,
+      "endSec": 140.7,
+      "termId": "peace-summit",
+      "phase": "reading"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "A high-level international meeting of leaders or officials aimed at negotiating or consolidating agreements to end conflict and build long-term stability.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 141.98,
+      "endSec": 156.02,
+      "termId": "peace-summit",
+      "phase": "reading"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "ردّد معي: Peace summit — consolidating agreements.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.8,
+      "startSec": 157.35,
+      "endSec": 161.66,
+      "termId": "peace-summit",
+      "phase": "reading"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "تاني مصطلح معانا هو Peace summit — قمة للسلام. لاحظوا وصفها بـ high-level international meeting، يعني اجتماع دولي رفيع المستوى بيحضره leaders قادة ورؤساء، أو officials مسؤولون رسميون.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 166.11,
+      "endSec": 182.65,
+      "termId": "peace-summit",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "Yes, it is a top-level meeting to negotiate new deals, or to strengthen existing ones. وعبارة aimed at يعني يهدف إلى، وconsolidating agreements ترسيخ أو تثبيت الاتفاقات، وlong-term stability استقرار طويل الأمد.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 183.08,
+      "endSec": 199.94,
+      "termId": "peace-summit",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "تعالوا نفصّل مشتقات كلمتين مهمين جداً في الصحافة الدولية: official رسمي كصفة، officials مسؤولون رسميون كاسم زي senior officials كبار المسؤولين، officially رسمياً، وعكسها unofficial غير رسمي.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 200.54,
+      "endSec": 218.83,
+      "termId": "peace-summit",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "أما consolidate فهي كنز لطلبة السياسة والاقتصاد: consolidate يرسّخ أو يوحّد، consolidation ترسيخ أو ضبط — وفي الاقتصاد هتسمعوا fiscal consolidation الضبط المالي — وconsolidated report يعني تقرير موحّد. وكمان stability من stable مستقر، stabilize يثبّت الأسعار أو الاستقرار، وعكسها instability.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 219.41,
+      "endSec": 243.51,
+      "termId": "peace-summit",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "في النطق والاستريس: PEACE SUM-mit من غير ما نكسر بين حرفَي الـ s بحرف متحرك، قولها متصلة: pea-ssummit. وخدوا بالكم من خدعة الاستريس في conflict: لو اسم يبقى CON-flict، ولو فعل يبقى con-FLICT! وفي الكلام المتصل: aimed at، وleaders or officials.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 243.89,
+      "endSec": 265.04,
+      "termId": "peace-summit",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "ومهنياً في أي بيان رسمي، انزل بنبرة صوتك بهدوء عند عبارة long-term stability. ردّد ورايا الجملة كاملة: Leaders met to build long-term stability.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 265.43,
+      "endSec": 278.98,
+      "termId": "peace-summit",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "تدريب الترديد",
+      "text": "ردّد: Leaders met to build long-term stability.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 3,
+      "startSec": 278.98,
+      "endSec": 281.98,
+      "termId": "peace-summit",
+      "phase": "repeat"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "Mediation.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 284.18,
+      "endSec": 286.53,
+      "termId": "mediation",
+      "phase": "reading"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "A process where a neutral third party facilitates talks between conflicting sides, helping them communicate and reach compromise without imposing a solution.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 287.59,
+      "endSec": 299.36,
+      "termId": "mediation",
+      "phase": "reading"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "ردّد معي: Mediation — reach a compromise.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.8,
+      "startSec": 300.07,
+      "endSec": 304.08,
+      "termId": "mediation",
+      "phase": "reading"
+    },
+    {
+      "speaker": "تدريب الترديد",
+      "text": "ردّد: The neutral mediator facilitated talks to reach a compromise.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 3,
+      "startSec": 304.08,
+      "endSec": 307.08,
+      "termId": "mediation",
+      "phase": "repeat"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "Confidence-building measures (CBMs).",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 309.28,
+      "endSec": 313.31,
+      "termId": "cbms",
+      "phase": "reading"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "Specific actions by conflicting sides to reduce mistrust, such as troop withdrawal, sharing information, or establishing hotlines.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 313.79,
+      "endSec": 324.12,
+      "termId": "cbms",
+      "phase": "reading"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "ردّد معي: Confidence-building measures — troop withdrawal.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.8,
+      "startSec": 325.45,
+      "endSec": 331.33,
+      "termId": "cbms",
+      "phase": "reading"
+    },
+    {
+      "speaker": "تدريب الترديد",
+      "text": "ردّد: Confidence-building measures, including establishing hotlines.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 3,
+      "startSec": 331.33,
+      "endSec": 334.33,
+      "termId": "cbms",
+      "phase": "repeat"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "Verification mechanism.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 336.53,
+      "endSec": 339.81,
+      "termId": "verification-mechanism",
+      "phase": "reading"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "A formal system, often international, for monitoring compliance with peace deals or ceasefires, such as UN observers.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 340.63,
+      "endSec": 348.5,
+      "termId": "verification-mechanism",
+      "phase": "reading"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "ردّد معي: Verification mechanism — monitoring compliance with.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.8,
+      "startSec": 349.81,
+      "endSec": 355.53,
+      "termId": "verification-mechanism",
+      "phase": "reading"
+    },
+    {
+      "speaker": "تدريب الترديد",
+      "text": "ردّد: An independent verification mechanism will monitor compliance with the ceasefire.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 3,
+      "startSec": 355.53,
+      "endSec": 358.53,
+      "termId": "verification-mechanism",
+      "phase": "repeat"
+    }
+  ]
+}

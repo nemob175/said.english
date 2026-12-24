@@ -1,0 +1,6 @@
+{
+  "name": "استوديو تعديل ومعاينة منهج المطبخ — Kitchen Duty",
+  "description": "أداة تعديل واختصار كود HTML لمنهج الإنجليزية الأمريكية (A1–C2) مع ضبط سرعات الصوت ومزامنة تظليل السكريبت والمعاينة الحية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

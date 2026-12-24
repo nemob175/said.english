@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, system-ui, sans-serif;
+    background-color: #f8fafc;
+    color: #111827;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    overflow-x: clip;
+    margin: 0;
+  }
+
+  .font-display-en {
+    font-family: 'Fraunces', Georgia, serif;
+  }
+
+  .font-body-en {
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+  }
+
+  .font-mono-num {
+    font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes panoFloatUp {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.96);
+  }
+  18% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  82% {
+    opacity: 0.92;
+    transform: translateY(-18px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-42px) scale(0.96);
+  }
+}
+
+@keyframes panoFloatDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-28px) scale(0.96);
+  }
+  18% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  82% {
+    opacity: 0.92;
+    transform: translateY(18px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(42px) scale(0.96);
+  }
+}
+
+@keyframes panoBreathCard {
+  0%,
+  100% {
+    opacity: 0.16;
+    transform: scale(1.02) rotate(-1deg);
+  }
+  50% {
+    opacity: 0.34;
+    transform: scale(1.07) rotate(1deg);
+  }
+}
+
+.pano-float-up {
+  animation: panoFloatUp 6.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.pano-float-down {
+  animation: panoFloatDown 6.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.pano-breath-echo {
+  animation: panoBreathCard 10s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pano-float-up,
+  .pano-float-down,
+  .pano-breath-echo {
+    animation: none;
+    opacity: 0.9;
+  }
+}
+
