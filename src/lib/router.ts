@@ -30,6 +30,11 @@ const VALID_POL_ECON_TERMS = new Set<string>([
   'mediation',
   'cbms',
   'verification-mechanism',
+  'de-escalation',
+  'humanitarian-corridor',
+  'reconstruction',
+  'concessional-financing',
+  'debt-relief',
 ]);
 
 export function routeToPath(route: PageRoute, hash?: string): string {

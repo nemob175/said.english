@@ -1,6 +1,6 @@
 {
   "audioPath": "/media/political-economy/unit1-full.mp3",
-  "totalDurationSec": 358.58,
+  "totalDurationSec": 736.37,
   "terms": {
     "ceasefire": {
       "startSec": 0,
@@ -17,7 +17,7 @@
           "isRepeatCue": false,
           "repeatPauseSec": 0,
           "startSec": 0,
-          "endSec": 2.44,
+          "endSec": 2.99,
           "termId": "ceasefire",
           "phase": "reading"
         },
@@ -26,8 +26,8 @@
           "text": "A temporary suspension of fighting agreed upon by conflicting parties, usually to allow negotiations or humanitarian aid.",
           "isRepeatCue": false,
           "repeatPauseSec": 0,
-          "startSec": 3.61,
-          "endSec": 13.34,
+          "startSec": 2.99,
+          "endSec": 14.55,
           "termId": "ceasefire",
           "phase": "reading"
         },
@@ -36,8 +36,8 @@
           "text": "Not necessarily a permanent peace.",
           "isRepeatCue": false,
           "repeatPauseSec": 0,
-          "startSec": 14.33,
-          "endSec": 16.9,
+          "startSec": 14.55,
+          "endSec": 18.87,
           "termId": "ceasefire",
           "phase": "reading"
         },
@@ -46,7 +46,7 @@
           "text": "ردّد معي: Ceasefire — A temporary suspension of fighting.",
           "isRepeatCue": true,
           "repeatPauseSec": 2.8,
-          "startSec": 18.15,
+          "startSec": 18.87,
           "endSec": 25.11,
           "termId": "ceasefire",
           "phase": "reading"
@@ -57,7 +57,7 @@
           "isRepeatCue": false,
           "repeatPauseSec": 0,
           "startSec": 29.56,
-          "endSec": 45.84,
+          "endSec": 45.6,
           "termId": "ceasefire",
           "phase": "dialogue"
         },
@@ -66,8 +66,8 @@
           "text": "ممتازين! In simple English, a ceasefire is a short pause in fighting so both sides can talk or let aid in. وخدوا بالكم من العبارات المهمة في التعريف: agreed upon يعني متفق عليه بين، conflicting parties الأطراف المتصارعة، وhumanitarian aid المساعدات الإنسانية، وكلمة negotiations يعني المفاوضات.",
           "isRepeatCue": false,
           "repeatPauseSec": 0,
-          "startSec": 46.46,
-          "endSec": 67.8,
+          "startSec": 45.6,
+          "endSec": 68.77,
           "termId": "ceasefire",
           "phase": "dialogue"
         },
@@ -76,8 +76,8 @@
           "text": "خلونا نقف عند مشتقات كلمة negotiation لأنها يومياً في الأخبار: negotiate فعل بمعنى يتفاوض، negotiations مفاوضات، negotiator مفاوض، وnegotiable قابل للتفاوض وعكسها non-negotiable غير قابل للتفاوض.",
           "isRepeatCue": false,
           "repeatPauseSec": 0,
-          "startSec": 68.39,
-          "endSec": 85.12,
+          "startSec": 68.77,
+          "endSec": 84.58,
           "termId": "ceasefire",
           "phase": "dialogue"
         },
@@ -86,8 +86,8 @@
           "text": "وكمان suspension جاية من الفعل suspend يعلّق مؤقتاً، وhumanitarian للإغاثة الإنسانية غير human بشري. في التقارير بتشوفوا كتير humanitarian crisis أزمة إنسانية وhumanitarian corridor ممر إنساني.",
           "isRepeatCue": false,
           "repeatPauseSec": 0,
-          "startSec": 85.86,
-          "endSec": 100.2,
+          "startSec": 84.58,
+          "endSec": 100.25,
           "termId": "ceasefire",
           "phase": "dialogue"
         },
@@ -96,8 +96,8 @@
           "text": "دلوقتي للنطق والاستريس! الضغط على أول مقطع: CEASE-fire، والـ s حادة مش z. وفي التعريف: sus-PEN-sion، ne-go-ti-A-tions، hu-man-i-TAR-i-an. وفي الكلام المتصل بنربط: agreed upon، وsuspension of fighting بخفة، وhumanitarian aid.",
           "isRepeatCue": false,
           "repeatPauseSec": 0,
-          "startSec": 100.57,
-          "endSec": 117.94,
+          "startSec": 100.25,
+          "endSec": 118.22,
           "termId": "ceasefire",
           "phase": "dialogue"
         },
@@ -106,7 +106,7 @@
           "text": "ونصيحة للمؤتمرات والتقارير الصحفية: استخدم الأفعال المعتمدة زي call for a ceasefire أو declare a ceasefire. يلا ردّد الجملة الصحفية دي: They called for an immediate ceasefire.",
           "isRepeatCue": false,
           "repeatPauseSec": 0,
-          "startSec": 118.39,
+          "startSec": 118.22,
           "endSec": 132.55,
           "termId": "ceasefire",
           "phase": "dialogue"
@@ -138,7 +138,7 @@
           "isRepeatCue": false,
           "repeatPauseSec": 0,
           "startSec": 137.75,
-          "endSec": 140.7,
+          "endSec": 140.87,
           "termId": "peace-summit",
           "phase": "reading"
         },
@@ -147,8 +147,8 @@
           "text": "A high-level international meeting of leaders or officials aimed at negotiating or consolidating agreements to end conflict and build long-term stability.",
           "isRepeatCue": false,
           "repeatPauseSec": 0,
-          "startSec": 141.98,
-          "endSec": 156.02,
+          "startSec": 140.87,
+          "endSec": 155.77,
           "termId": "peace-summit",
           "phase": "reading"
         },
@@ -157,7 +157,7 @@
           "text": "ردّد معي: Peace summit — consolidating agreements.",
           "isRepeatCue": true,
           "repeatPauseSec": 2.8,
-          "startSec": 157.35,
+          "startSec": 155.77,
           "endSec": 161.66,
           "termId": "peace-summit",
           "phase": "reading"
@@ -168,7 +168,7 @@
           "isRepeatCue": false,
           "repeatPauseSec": 0,
           "startSec": 166.11,
-          "endSec": 182.65,
+          "endSec": 182.67,
           "termId": "peace-summit",
           "phase": "dialogue"
         },
@@ -177,8 +177,8 @@
           "text": "Yes, it is a top-level meeting to negotiate new deals, or to strengthen existing ones. وعبارة aimed at يعني يهدف إلى، وconsolidating agreements ترسيخ أو تثبيت الاتفاقات، وlong-term stability استقرار طويل الأمد.",
           "isRepeatCue": false,
           "repeatPauseSec": 0,
-          "startSec": 183.08,
-          "endSec": 199.94,
+          "startSec": 182.67,
+          "endSec": 201.45,
           "termId": "peace-summit",
           "phase": "dialogue"
         },
@@ -187,8 +187,8 @@
           "text": "تعالوا نفصّل مشتقات كلمتين مهمين جداً في الصحافة الدولية: official رسمي كصفة، officials مسؤولون رسميون كاسم زي senior officials كبار المسؤولين، officially رسمياً، وعكسها unofficial غير رسمي.",
           "isRepeatCue": false,
           "repeatPauseSec": 0,
-          "startSec": 200.54,
-          "endSec": 218.83,
+          "startSec": 201.45,
+          "endSec": 218.59,
           "termId": "peace-summit",
           "phase": "dialogue"
         },
@@ -197,8 +197,8 @@
           "text": "أما consolidate فهي كنز لطلبة السياسة والاقتصاد: consolidate يرسّخ أو يوحّد، consolidation ترسيخ أو ضبط — وفي الاقتصاد هتسمعوا fiscal consolidation الضبط المالي — وconsolidated report يعني تقرير موحّد. وكمان stability من stable مستقر، stabilize يثبّت الأسعار أو الاستقرار، وعكسها instability.",
           "isRepeatCue": false,
           "repeatPauseSec": 0,
-          "startSec": 219.41,
-          "endSec": 243.51,
+          "startSec": 218.59,
+          "endSec": 244.13,
           "termId": "peace-summit",
           "phase": "dialogue"
         },
@@ -207,8 +207,8 @@
           "text": "في النطق والاستريس: PEACE SUM-mit من غير ما نكسر بين حرفَي الـ s بحرف متحرك، قولها متصلة: pea-ssummit. وخدوا بالكم من خدعة الاستريس في conflict: لو اسم يبقى CON-flict، ولو فعل يبقى con-FLICT! وفي الكلام المتصل: aimed at، وleaders or officials.",
           "isRepeatCue": false,
           "repeatPauseSec": 0,
-          "startSec": 243.89,
-          "endSec": 265.04,
+          "startSec": 244.13,
+          "endSec": 265.63,
           "termId": "peace-summit",
           "phase": "dialogue"
         },
@@ -217,7 +217,7 @@
           "text": "ومهنياً في أي بيان رسمي، انزل بنبرة صوتك بهدوء عند عبارة long-term stability. ردّد ورايا الجملة كاملة: Leaders met to build long-term stability.",
           "isRepeatCue": false,
           "repeatPauseSec": 0,
-          "startSec": 265.43,
+          "startSec": 265.63,
           "endSec": 278.98,
           "termId": "peace-summit",
           "phase": "dialogue"
@@ -236,12 +236,12 @@
     },
     "mediation": {
       "startSec": 284.18,
-      "endSec": 307.08,
+      "endSec": 421.94,
       "readingStartSec": 284.18,
       "readingEndSec": 304.08,
-      "dialogueStartSec": 307.08,
-      "dialogueEndSec": 307.08,
-      "questionTriggerSec": 307.08,
+      "dialogueStartSec": 308.53,
+      "dialogueEndSec": 418.94,
+      "questionTriggerSec": 421.94,
       "lines": [
         {
           "speaker": "القراءة",
@@ -249,7 +249,7 @@
           "isRepeatCue": false,
           "repeatPauseSec": 0,
           "startSec": 284.18,
-          "endSec": 286.53,
+          "endSec": 286.83,
           "termId": "mediation",
           "phase": "reading"
         },
@@ -258,8 +258,8 @@
           "text": "A process where a neutral third party facilitates talks between conflicting sides, helping them communicate and reach compromise without imposing a solution.",
           "isRepeatCue": false,
           "repeatPauseSec": 0,
-          "startSec": 287.59,
-          "endSec": 299.36,
+          "startSec": 286.83,
+          "endSec": 299.73,
           "termId": "mediation",
           "phase": "reading"
         },
@@ -268,39 +268,99 @@
           "text": "ردّد معي: Mediation — reach a compromise.",
           "isRepeatCue": true,
           "repeatPauseSec": 2.8,
-          "startSec": 300.07,
+          "startSec": 299.73,
           "endSec": 304.08,
           "termId": "mediation",
           "phase": "reading"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "المصطلح التالت أساسي في حل النزاعات: Mediation — الوساطة. يعني طرف ثالث محايد a neutral third party بيسهّل المحادثات facilitates talks بين الأطراف المتصارعة، عشان يوصلوا لحل وسط compromise من غير ما يفرض عليهم حل without imposing a solution.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 308.53,
+          "endSec": 329.1,
+          "termId": "mediation",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "In simple English, a mediator opens the door for dialogue, but does not force the decision. وده الفرق المهني بين mediation الوساطة غير الملزمة، وarbitration التحكيم اللي بيصدر قرار ملزم.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 329.1,
+          "endSec": 345.31,
+          "termId": "mediation",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "نقف بقى عند مشتقات compromise لأن لها معنيين في التقارير الدولية! كاسم تعني حل وسط أو تسوية: reach a compromise. وكفعل قد تعني يقدم تنازلات متبادلة، لكن انتبه للمعنى التاني في الصحافة: أحياناً تعني يعرّض للخطر أو يُضعف، زي compromise national security! وuncompromising يعني متشدّد لا يقبل المساومة.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 345.31,
+          "endSec": 370.41,
+          "termId": "mediation",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "ومشتقات mediation نفسها: mediate يتوسط، mediator وسيط. وكمان facilitate ييسّر، facilitator ميسّر، facilitation تيسير — غير facility منشأة. وimpose يفرض، ومشتقها imposition زي imposition of tariffs فرض رسوم جمركية.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 370.41,
+          "endSec": 388.76,
+          "termId": "mediation",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "واحذروا لخبطة النطق الشهيرة! mee-di-AY-shun هي الوساطة، غير med-i-TAY-shun اللي معناها التأمل! والقاعدة الذهبية: الاستريس دايماً قبل tion. كمان COM-pro-mise آخرها صوت z مش s، وim-POS-ing بالـ z.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 388.76,
+          "endSec": 405.6,
+          "termId": "mediation",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "في الكلام المتصل نهدّي الـ d في third party، ونربط imposing a solution. قولها بصوت واثق: The neutral mediator facilitated talks to reach a compromise.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 405.6,
+          "endSec": 418.94,
+          "termId": "mediation",
+          "phase": "dialogue"
         },
         {
           "speaker": "تدريب الترديد",
           "text": "ردّد: The neutral mediator facilitated talks to reach a compromise.",
           "isRepeatCue": true,
           "repeatPauseSec": 3,
-          "startSec": 304.08,
-          "endSec": 307.08,
+          "startSec": 418.94,
+          "endSec": 421.94,
           "termId": "mediation",
           "phase": "repeat"
         }
       ]
     },
     "cbms": {
-      "startSec": 309.28,
-      "endSec": 334.33,
-      "readingStartSec": 309.28,
-      "readingEndSec": 331.33,
-      "dialogueStartSec": 334.33,
-      "dialogueEndSec": 334.33,
-      "questionTriggerSec": 334.33,
+      "startSec": 424.14,
+      "endSec": 577.13,
+      "readingStartSec": 424.14,
+      "readingEndSec": 446.19,
+      "dialogueStartSec": 450.64,
+      "dialogueEndSec": 574.13,
+      "questionTriggerSec": 577.13,
       "lines": [
         {
           "speaker": "القراءة",
           "text": "Confidence-building measures (CBMs).",
           "isRepeatCue": false,
           "repeatPauseSec": 0,
-          "startSec": 309.28,
-          "endSec": 313.31,
+          "startSec": 424.14,
+          "endSec": 428.42,
           "termId": "cbms",
           "phase": "reading"
         },
@@ -309,8 +369,8 @@
           "text": "Specific actions by conflicting sides to reduce mistrust, such as troop withdrawal, sharing information, or establishing hotlines.",
           "isRepeatCue": false,
           "repeatPauseSec": 0,
-          "startSec": 313.79,
-          "endSec": 324.12,
+          "startSec": 428.42,
+          "endSec": 440.16,
           "termId": "cbms",
           "phase": "reading"
         },
@@ -319,39 +379,99 @@
           "text": "ردّد معي: Confidence-building measures — troop withdrawal.",
           "isRepeatCue": true,
           "repeatPauseSec": 2.8,
-          "startSec": 325.45,
-          "endSec": 331.33,
+          "startSec": 440.16,
+          "endSec": 446.19,
           "termId": "cbms",
           "phase": "reading"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "لما الطرفين يكونوا فاقدين الثقة، الدبلوماسيين بيبدأوا بـ Confidence-building measures واختصارها CBMs — إجراءات لبناء الثقة. يعني specific actions خطوات محددة لتقليل عدم الثقة والريبة reduce mistrust.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 450.64,
+          "endSec": 466.95,
+          "termId": "cbms",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "والتعريف بيدينا تلات أمثلة عملية ومهمة جداً بالعربي: أولاً troop withdrawal يعني انسحاب القوات من مناطق التماس. ثانياً sharing information يعني تبادل ومشاركة المعلومات للشفافية. وتالتاً establishing hotlines يعني إنشاء خطوط ساخنة للاتصال المباشر والسريع لمنع سوء الفهم والتصعيد!",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 466.95,
+          "endSec": 489.2,
+          "termId": "cbms",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "In plain English, these are practical steps that lower fear and stop misunderstandings from becoming a crisis. دلوقتي نركز على مشتقات withdrawal: الفعل withdraw يعني يسحب أو ينسحب — في السياسة withdraw troops أو withdraw an ambassador سحب سفير، وفي الاقتصاد withdraw funds سحب أموال. والاسم withdrawal انسحاب أو سحب زي cash withdrawal.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 489.2,
+          "endSec": 515.73,
+          "termId": "cbms",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "ومشتقات confidence وmistrust: confident واثق، وconfidence ثقة — هتلاقوها في الاقتصاد consumer confidence ثقة المستهلك، وفي البرلمان vote of confidence تصويت بالثقة. ومتلخبطوهاش مع confidential يعني سرّي! وعكس الثقة mistrust ارتياب، أو distrust شك أقوى. كمان establish يؤسس أو ينشئ، وthe political establishment النخبة أو المؤسسة الحاكمة.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 515.73,
+          "endSec": 542.41,
+          "termId": "cbms",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "في النطق والاستريس: CON-fidence BIL-ding ME-zhurs. الـ s في measures ناعمة زي vision مش j جامدة! والاختصار بنقوله حروف منفصلة: C - B - Ms بتشديد خفيف على M. وفي الكلام المتصل: such as بتتقال متصلة وخفيفة.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 542.41,
+          "endSec": 559.1,
+          "termId": "cbms",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "مهنياً في أي تقرير أو مؤتمر، أول مرة تذكر المصطلح قوله كامل وبعدين الاختصار. ردّد معايا المثال ده: Both sides agreed on confidence-building measures, including establishing hotlines.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 559.1,
+          "endSec": 574.13,
+          "termId": "cbms",
+          "phase": "dialogue"
         },
         {
           "speaker": "تدريب الترديد",
           "text": "ردّد: Confidence-building measures, including establishing hotlines.",
           "isRepeatCue": true,
           "repeatPauseSec": 3,
-          "startSec": 331.33,
-          "endSec": 334.33,
+          "startSec": 574.13,
+          "endSec": 577.13,
           "termId": "cbms",
           "phase": "repeat"
         }
       ]
     },
     "verification-mechanism": {
-      "startSec": 336.53,
-      "endSec": 358.53,
-      "readingStartSec": 336.53,
-      "readingEndSec": 355.53,
-      "dialogueStartSec": 358.53,
-      "dialogueEndSec": 358.53,
-      "questionTriggerSec": 358.53,
+      "startSec": 579.33,
+      "endSec": 736.31,
+      "readingStartSec": 579.33,
+      "readingEndSec": 598.33,
+      "dialogueStartSec": 602.78,
+      "dialogueEndSec": 733.31,
+      "questionTriggerSec": 736.31,
       "lines": [
         {
           "speaker": "القراءة",
           "text": "Verification mechanism.",
           "isRepeatCue": false,
           "repeatPauseSec": 0,
-          "startSec": 336.53,
-          "endSec": 339.81,
+          "startSec": 579.33,
+          "endSec": 582.37,
           "termId": "verification-mechanism",
           "phase": "reading"
         },
@@ -360,8 +480,8 @@
           "text": "A formal system, often international, for monitoring compliance with peace deals or ceasefires, such as UN observers.",
           "isRepeatCue": false,
           "repeatPauseSec": 0,
-          "startSec": 340.63,
-          "endSec": 348.5,
+          "startSec": 582.37,
+          "endSec": 592.39,
           "termId": "verification-mechanism",
           "phase": "reading"
         },
@@ -370,18 +490,78 @@
           "text": "ردّد معي: Verification mechanism — monitoring compliance with.",
           "isRepeatCue": true,
           "repeatPauseSec": 2.8,
-          "startSec": 349.81,
-          "endSec": 355.53,
+          "startSec": 592.39,
+          "endSec": 598.33,
           "termId": "verification-mechanism",
           "phase": "reading"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "بعد الاتفاق وبناء الثقة، لازم نظام يتأكد إن الكل ملتزم. ده اسمه Verification mechanism — آلية للتحقق. يعني a formal system نظام رسمي، often international غالباً دولي، for monitoring compliance لمراقبة الالتزام بالاتفاقيات، زي UN observers مراقبي الأمم المتحدة.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 602.78,
+          "endSec": 625.89,
+          "termId": "verification-mechanism",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "In simple English, it is an official system that checks if both sides are really keeping their promises. خلونا نراجع مشتقات verification: الفعل verify يتحقق أو يتثبت من، verification تحقق، verifiable قابل للتحقق زي verifiable data، وunverified غير مُتحقق منه زي unverified reports في الأخبار العاجلة.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 625.89,
+          "endSec": 652.33,
+          "termId": "verification-mechanism",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "أما عائلة compliance فدي أساسية سياسياً واقتصادياً وقانونياً: comply with فعل بمعنى يمتثل لـ أو يلتزم بـ، compliance امتثال أو التزام — زي regulatory compliance الامتثال التنظيمي في الاقتصاد — compliant ملتزم، وnon-compliance عدم الامتثال، وهي صيغة دبلوماسية وأهدى من كلمة violation انتهاك.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 652.33,
+          "endSec": 677.94,
+          "termId": "verification-mechanism",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "وكمان monitoring جاية من monitor يراقب أو يرصد زي monitor inflation رصد التضخم أو monitor elections مراقبة الانتخابات، وobservers مراقبون من الفعل observe يراقب.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 677.94,
+          "endSec": 692.82,
+          "termId": "verification-mechanism",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "في النطق والاستريس انتبهوا جيداً: ver-i-fi-CA-tion الضغط قبل tion، أما mechanism فالضغط على أول مقطع MEK-a-ni-zm وحرفَي ch بيتنطقوا k مش tsh! وكمان MON-i-tor-ing، com-PLI-ance، وob-ZER-vers بالـ z. وفي الكلام المتصل الـ t في often غالباً صامتة!",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 692.82,
+          "endSec": 714.6,
+          "termId": "verification-mechanism",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "والملاحظة المهنية الذهبية: compliance دايماً معاها حرف الجر with مش to! يلا اختموا الوحدة بترديد الجملة الصحفية دي بصوت واثق: An independent verification mechanism will monitor compliance with the ceasefire.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 714.6,
+          "endSec": 733.31,
+          "termId": "verification-mechanism",
+          "phase": "dialogue"
         },
         {
           "speaker": "تدريب الترديد",
           "text": "ردّد: An independent verification mechanism will monitor compliance with the ceasefire.",
           "isRepeatCue": true,
           "repeatPauseSec": 3,
-          "startSec": 355.53,
-          "endSec": 358.53,
+          "startSec": 733.31,
+          "endSec": 736.31,
           "termId": "verification-mechanism",
           "phase": "repeat"
         }
@@ -395,7 +575,7 @@
       "isRepeatCue": false,
       "repeatPauseSec": 0,
       "startSec": 0,
-      "endSec": 2.44,
+      "endSec": 2.99,
       "termId": "ceasefire",
       "phase": "reading"
     },
@@ -404,8 +584,8 @@
       "text": "A temporary suspension of fighting agreed upon by conflicting parties, usually to allow negotiations or humanitarian aid.",
       "isRepeatCue": false,
       "repeatPauseSec": 0,
-      "startSec": 3.61,
-      "endSec": 13.34,
+      "startSec": 2.99,
+      "endSec": 14.55,
       "termId": "ceasefire",
       "phase": "reading"
     },
@@ -414,8 +594,8 @@
       "text": "Not necessarily a permanent peace.",
       "isRepeatCue": false,
       "repeatPauseSec": 0,
-      "startSec": 14.33,
-      "endSec": 16.9,
+      "startSec": 14.55,
+      "endSec": 18.87,
       "termId": "ceasefire",
       "phase": "reading"
     },
@@ -424,7 +604,7 @@
       "text": "ردّد معي: Ceasefire — A temporary suspension of fighting.",
       "isRepeatCue": true,
       "repeatPauseSec": 2.8,
-      "startSec": 18.15,
+      "startSec": 18.87,
       "endSec": 25.11,
       "termId": "ceasefire",
       "phase": "reading"
@@ -435,7 +615,7 @@
       "isRepeatCue": false,
       "repeatPauseSec": 0,
       "startSec": 29.56,
-      "endSec": 45.84,
+      "endSec": 45.6,
       "termId": "ceasefire",
       "phase": "dialogue"
     },
@@ -444,8 +624,8 @@
       "text": "ممتازين! In simple English, a ceasefire is a short pause in fighting so both sides can talk or let aid in. وخدوا بالكم من العبارات المهمة في التعريف: agreed upon يعني متفق عليه بين، conflicting parties الأطراف المتصارعة، وhumanitarian aid المساعدات الإنسانية، وكلمة negotiations يعني المفاوضات.",
       "isRepeatCue": false,
       "repeatPauseSec": 0,
-      "startSec": 46.46,
-      "endSec": 67.8,
+      "startSec": 45.6,
+      "endSec": 68.77,
       "termId": "ceasefire",
       "phase": "dialogue"
     },
@@ -454,8 +634,8 @@
       "text": "خلونا نقف عند مشتقات كلمة negotiation لأنها يومياً في الأخبار: negotiate فعل بمعنى يتفاوض، negotiations مفاوضات، negotiator مفاوض، وnegotiable قابل للتفاوض وعكسها non-negotiable غير قابل للتفاوض.",
       "isRepeatCue": false,
       "repeatPauseSec": 0,
-      "startSec": 68.39,
-      "endSec": 85.12,
+      "startSec": 68.77,
+      "endSec": 84.58,
       "termId": "ceasefire",
       "phase": "dialogue"
     },
@@ -464,8 +644,8 @@
       "text": "وكمان suspension جاية من الفعل suspend يعلّق مؤقتاً، وhumanitarian للإغاثة الإنسانية غير human بشري. في التقارير بتشوفوا كتير humanitarian crisis أزمة إنسانية وhumanitarian corridor ممر إنساني.",
       "isRepeatCue": false,
       "repeatPauseSec": 0,
-      "startSec": 85.86,
-      "endSec": 100.2,
+      "startSec": 84.58,
+      "endSec": 100.25,
       "termId": "ceasefire",
       "phase": "dialogue"
     },
@@ -474,8 +654,8 @@
       "text": "دلوقتي للنطق والاستريس! الضغط على أول مقطع: CEASE-fire، والـ s حادة مش z. وفي التعريف: sus-PEN-sion، ne-go-ti-A-tions، hu-man-i-TAR-i-an. وفي الكلام المتصل بنربط: agreed upon، وsuspension of fighting بخفة، وhumanitarian aid.",
       "isRepeatCue": false,
       "repeatPauseSec": 0,
-      "startSec": 100.57,
-      "endSec": 117.94,
+      "startSec": 100.25,
+      "endSec": 118.22,
       "termId": "ceasefire",
       "phase": "dialogue"
     },
@@ -484,7 +664,7 @@
       "text": "ونصيحة للمؤتمرات والتقارير الصحفية: استخدم الأفعال المعتمدة زي call for a ceasefire أو declare a ceasefire. يلا ردّد الجملة الصحفية دي: They called for an immediate ceasefire.",
       "isRepeatCue": false,
       "repeatPauseSec": 0,
-      "startSec": 118.39,
+      "startSec": 118.22,
       "endSec": 132.55,
       "termId": "ceasefire",
       "phase": "dialogue"
@@ -505,7 +685,7 @@
       "isRepeatCue": false,
       "repeatPauseSec": 0,
       "startSec": 137.75,
-      "endSec": 140.7,
+      "endSec": 140.87,
       "termId": "peace-summit",
       "phase": "reading"
     },
@@ -514,8 +694,8 @@
       "text": "A high-level international meeting of leaders or officials aimed at negotiating or consolidating agreements to end conflict and build long-term stability.",
       "isRepeatCue": false,
       "repeatPauseSec": 0,
-      "startSec": 141.98,
-      "endSec": 156.02,
+      "startSec": 140.87,
+      "endSec": 155.77,
       "termId": "peace-summit",
       "phase": "reading"
     },
@@ -524,7 +704,7 @@
       "text": "ردّد معي: Peace summit — consolidating agreements.",
       "isRepeatCue": true,
       "repeatPauseSec": 2.8,
-      "startSec": 157.35,
+      "startSec": 155.77,
       "endSec": 161.66,
       "termId": "peace-summit",
       "phase": "reading"
@@ -535,7 +715,7 @@
       "isRepeatCue": false,
       "repeatPauseSec": 0,
       "startSec": 166.11,
-      "endSec": 182.65,
+      "endSec": 182.67,
       "termId": "peace-summit",
       "phase": "dialogue"
     },
@@ -544,8 +724,8 @@
       "text": "Yes, it is a top-level meeting to negotiate new deals, or to strengthen existing ones. وعبارة aimed at يعني يهدف إلى، وconsolidating agreements ترسيخ أو تثبيت الاتفاقات، وlong-term stability استقرار طويل الأمد.",
       "isRepeatCue": false,
       "repeatPauseSec": 0,
-      "startSec": 183.08,
-      "endSec": 199.94,
+      "startSec": 182.67,
+      "endSec": 201.45,
       "termId": "peace-summit",
       "phase": "dialogue"
     },
@@ -554,8 +734,8 @@
       "text": "تعالوا نفصّل مشتقات كلمتين مهمين جداً في الصحافة الدولية: official رسمي كصفة، officials مسؤولون رسميون كاسم زي senior officials كبار المسؤولين، officially رسمياً، وعكسها unofficial غير رسمي.",
       "isRepeatCue": false,
       "repeatPauseSec": 0,
-      "startSec": 200.54,
-      "endSec": 218.83,
+      "startSec": 201.45,
+      "endSec": 218.59,
       "termId": "peace-summit",
       "phase": "dialogue"
     },
@@ -564,8 +744,8 @@
       "text": "أما consolidate فهي كنز لطلبة السياسة والاقتصاد: consolidate يرسّخ أو يوحّد، consolidation ترسيخ أو ضبط — وفي الاقتصاد هتسمعوا fiscal consolidation الضبط المالي — وconsolidated report يعني تقرير موحّد. وكمان stability من stable مستقر، stabilize يثبّت الأسعار أو الاستقرار، وعكسها instability.",
       "isRepeatCue": false,
       "repeatPauseSec": 0,
-      "startSec": 219.41,
-      "endSec": 243.51,
+      "startSec": 218.59,
+      "endSec": 244.13,
       "termId": "peace-summit",
       "phase": "dialogue"
     },
@@ -574,8 +754,8 @@
       "text": "في النطق والاستريس: PEACE SUM-mit من غير ما نكسر بين حرفَي الـ s بحرف متحرك، قولها متصلة: pea-ssummit. وخدوا بالكم من خدعة الاستريس في conflict: لو اسم يبقى CON-flict، ولو فعل يبقى con-FLICT! وفي الكلام المتصل: aimed at، وleaders or officials.",
       "isRepeatCue": false,
       "repeatPauseSec": 0,
-      "startSec": 243.89,
-      "endSec": 265.04,
+      "startSec": 244.13,
+      "endSec": 265.63,
       "termId": "peace-summit",
       "phase": "dialogue"
     },
@@ -584,7 +764,7 @@
       "text": "ومهنياً في أي بيان رسمي، انزل بنبرة صوتك بهدوء عند عبارة long-term stability. ردّد ورايا الجملة كاملة: Leaders met to build long-term stability.",
       "isRepeatCue": false,
       "repeatPauseSec": 0,
-      "startSec": 265.43,
+      "startSec": 265.63,
       "endSec": 278.98,
       "termId": "peace-summit",
       "phase": "dialogue"
@@ -605,7 +785,7 @@
       "isRepeatCue": false,
       "repeatPauseSec": 0,
       "startSec": 284.18,
-      "endSec": 286.53,
+      "endSec": 286.83,
       "termId": "mediation",
       "phase": "reading"
     },
@@ -614,8 +794,8 @@
       "text": "A process where a neutral third party facilitates talks between conflicting sides, helping them communicate and reach compromise without imposing a solution.",
       "isRepeatCue": false,
       "repeatPauseSec": 0,
-      "startSec": 287.59,
-      "endSec": 299.36,
+      "startSec": 286.83,
+      "endSec": 299.73,
       "termId": "mediation",
       "phase": "reading"
     },
@@ -624,18 +804,78 @@
       "text": "ردّد معي: Mediation — reach a compromise.",
       "isRepeatCue": true,
       "repeatPauseSec": 2.8,
-      "startSec": 300.07,
+      "startSec": 299.73,
       "endSec": 304.08,
       "termId": "mediation",
       "phase": "reading"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "المصطلح التالت أساسي في حل النزاعات: Mediation — الوساطة. يعني طرف ثالث محايد a neutral third party بيسهّل المحادثات facilitates talks بين الأطراف المتصارعة، عشان يوصلوا لحل وسط compromise من غير ما يفرض عليهم حل without imposing a solution.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 308.53,
+      "endSec": 329.1,
+      "termId": "mediation",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "In simple English, a mediator opens the door for dialogue, but does not force the decision. وده الفرق المهني بين mediation الوساطة غير الملزمة، وarbitration التحكيم اللي بيصدر قرار ملزم.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 329.1,
+      "endSec": 345.31,
+      "termId": "mediation",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "نقف بقى عند مشتقات compromise لأن لها معنيين في التقارير الدولية! كاسم تعني حل وسط أو تسوية: reach a compromise. وكفعل قد تعني يقدم تنازلات متبادلة، لكن انتبه للمعنى التاني في الصحافة: أحياناً تعني يعرّض للخطر أو يُضعف، زي compromise national security! وuncompromising يعني متشدّد لا يقبل المساومة.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 345.31,
+      "endSec": 370.41,
+      "termId": "mediation",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "ومشتقات mediation نفسها: mediate يتوسط، mediator وسيط. وكمان facilitate ييسّر، facilitator ميسّر، facilitation تيسير — غير facility منشأة. وimpose يفرض، ومشتقها imposition زي imposition of tariffs فرض رسوم جمركية.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 370.41,
+      "endSec": 388.76,
+      "termId": "mediation",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "واحذروا لخبطة النطق الشهيرة! mee-di-AY-shun هي الوساطة، غير med-i-TAY-shun اللي معناها التأمل! والقاعدة الذهبية: الاستريس دايماً قبل tion. كمان COM-pro-mise آخرها صوت z مش s، وim-POS-ing بالـ z.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 388.76,
+      "endSec": 405.6,
+      "termId": "mediation",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "في الكلام المتصل نهدّي الـ d في third party، ونربط imposing a solution. قولها بصوت واثق: The neutral mediator facilitated talks to reach a compromise.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 405.6,
+      "endSec": 418.94,
+      "termId": "mediation",
+      "phase": "dialogue"
     },
     {
       "speaker": "تدريب الترديد",
       "text": "ردّد: The neutral mediator facilitated talks to reach a compromise.",
       "isRepeatCue": true,
       "repeatPauseSec": 3,
-      "startSec": 304.08,
-      "endSec": 307.08,
+      "startSec": 418.94,
+      "endSec": 421.94,
       "termId": "mediation",
       "phase": "repeat"
     },
@@ -644,8 +884,8 @@
       "text": "Confidence-building measures (CBMs).",
       "isRepeatCue": false,
       "repeatPauseSec": 0,
-      "startSec": 309.28,
-      "endSec": 313.31,
+      "startSec": 424.14,
+      "endSec": 428.42,
       "termId": "cbms",
       "phase": "reading"
     },
@@ -654,8 +894,8 @@
       "text": "Specific actions by conflicting sides to reduce mistrust, such as troop withdrawal, sharing information, or establishing hotlines.",
       "isRepeatCue": false,
       "repeatPauseSec": 0,
-      "startSec": 313.79,
-      "endSec": 324.12,
+      "startSec": 428.42,
+      "endSec": 440.16,
       "termId": "cbms",
       "phase": "reading"
     },
@@ -664,18 +904,78 @@
       "text": "ردّد معي: Confidence-building measures — troop withdrawal.",
       "isRepeatCue": true,
       "repeatPauseSec": 2.8,
-      "startSec": 325.45,
-      "endSec": 331.33,
+      "startSec": 440.16,
+      "endSec": 446.19,
       "termId": "cbms",
       "phase": "reading"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "لما الطرفين يكونوا فاقدين الثقة، الدبلوماسيين بيبدأوا بـ Confidence-building measures واختصارها CBMs — إجراءات لبناء الثقة. يعني specific actions خطوات محددة لتقليل عدم الثقة والريبة reduce mistrust.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 450.64,
+      "endSec": 466.95,
+      "termId": "cbms",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "والتعريف بيدينا تلات أمثلة عملية ومهمة جداً بالعربي: أولاً troop withdrawal يعني انسحاب القوات من مناطق التماس. ثانياً sharing information يعني تبادل ومشاركة المعلومات للشفافية. وتالتاً establishing hotlines يعني إنشاء خطوط ساخنة للاتصال المباشر والسريع لمنع سوء الفهم والتصعيد!",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 466.95,
+      "endSec": 489.2,
+      "termId": "cbms",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "In plain English, these are practical steps that lower fear and stop misunderstandings from becoming a crisis. دلوقتي نركز على مشتقات withdrawal: الفعل withdraw يعني يسحب أو ينسحب — في السياسة withdraw troops أو withdraw an ambassador سحب سفير، وفي الاقتصاد withdraw funds سحب أموال. والاسم withdrawal انسحاب أو سحب زي cash withdrawal.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 489.2,
+      "endSec": 515.73,
+      "termId": "cbms",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "ومشتقات confidence وmistrust: confident واثق، وconfidence ثقة — هتلاقوها في الاقتصاد consumer confidence ثقة المستهلك، وفي البرلمان vote of confidence تصويت بالثقة. ومتلخبطوهاش مع confidential يعني سرّي! وعكس الثقة mistrust ارتياب، أو distrust شك أقوى. كمان establish يؤسس أو ينشئ، وthe political establishment النخبة أو المؤسسة الحاكمة.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 515.73,
+      "endSec": 542.41,
+      "termId": "cbms",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "في النطق والاستريس: CON-fidence BIL-ding ME-zhurs. الـ s في measures ناعمة زي vision مش j جامدة! والاختصار بنقوله حروف منفصلة: C - B - Ms بتشديد خفيف على M. وفي الكلام المتصل: such as بتتقال متصلة وخفيفة.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 542.41,
+      "endSec": 559.1,
+      "termId": "cbms",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "مهنياً في أي تقرير أو مؤتمر، أول مرة تذكر المصطلح قوله كامل وبعدين الاختصار. ردّد معايا المثال ده: Both sides agreed on confidence-building measures, including establishing hotlines.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 559.1,
+      "endSec": 574.13,
+      "termId": "cbms",
+      "phase": "dialogue"
     },
     {
       "speaker": "تدريب الترديد",
       "text": "ردّد: Confidence-building measures, including establishing hotlines.",
       "isRepeatCue": true,
       "repeatPauseSec": 3,
-      "startSec": 331.33,
-      "endSec": 334.33,
+      "startSec": 574.13,
+      "endSec": 577.13,
       "termId": "cbms",
       "phase": "repeat"
     },
@@ -684,8 +984,8 @@
       "text": "Verification mechanism.",
       "isRepeatCue": false,
       "repeatPauseSec": 0,
-      "startSec": 336.53,
-      "endSec": 339.81,
+      "startSec": 579.33,
+      "endSec": 582.37,
       "termId": "verification-mechanism",
       "phase": "reading"
     },
@@ -694,8 +994,8 @@
       "text": "A formal system, often international, for monitoring compliance with peace deals or ceasefires, such as UN observers.",
       "isRepeatCue": false,
       "repeatPauseSec": 0,
-      "startSec": 340.63,
-      "endSec": 348.5,
+      "startSec": 582.37,
+      "endSec": 592.39,
       "termId": "verification-mechanism",
       "phase": "reading"
     },
@@ -704,18 +1004,78 @@
       "text": "ردّد معي: Verification mechanism — monitoring compliance with.",
       "isRepeatCue": true,
       "repeatPauseSec": 2.8,
-      "startSec": 349.81,
-      "endSec": 355.53,
+      "startSec": 592.39,
+      "endSec": 598.33,
       "termId": "verification-mechanism",
       "phase": "reading"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "بعد الاتفاق وبناء الثقة، لازم نظام يتأكد إن الكل ملتزم. ده اسمه Verification mechanism — آلية للتحقق. يعني a formal system نظام رسمي، often international غالباً دولي، for monitoring compliance لمراقبة الالتزام بالاتفاقيات، زي UN observers مراقبي الأمم المتحدة.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 602.78,
+      "endSec": 625.89,
+      "termId": "verification-mechanism",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "In simple English, it is an official system that checks if both sides are really keeping their promises. خلونا نراجع مشتقات verification: الفعل verify يتحقق أو يتثبت من، verification تحقق، verifiable قابل للتحقق زي verifiable data، وunverified غير مُتحقق منه زي unverified reports في الأخبار العاجلة.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 625.89,
+      "endSec": 652.33,
+      "termId": "verification-mechanism",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "أما عائلة compliance فدي أساسية سياسياً واقتصادياً وقانونياً: comply with فعل بمعنى يمتثل لـ أو يلتزم بـ، compliance امتثال أو التزام — زي regulatory compliance الامتثال التنظيمي في الاقتصاد — compliant ملتزم، وnon-compliance عدم الامتثال، وهي صيغة دبلوماسية وأهدى من كلمة violation انتهاك.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 652.33,
+      "endSec": 677.94,
+      "termId": "verification-mechanism",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "وكمان monitoring جاية من monitor يراقب أو يرصد زي monitor inflation رصد التضخم أو monitor elections مراقبة الانتخابات، وobservers مراقبون من الفعل observe يراقب.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 677.94,
+      "endSec": 692.82,
+      "termId": "verification-mechanism",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "في النطق والاستريس انتبهوا جيداً: ver-i-fi-CA-tion الضغط قبل tion، أما mechanism فالضغط على أول مقطع MEK-a-ni-zm وحرفَي ch بيتنطقوا k مش tsh! وكمان MON-i-tor-ing، com-PLI-ance، وob-ZER-vers بالـ z. وفي الكلام المتصل الـ t في often غالباً صامتة!",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 692.82,
+      "endSec": 714.6,
+      "termId": "verification-mechanism",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "والملاحظة المهنية الذهبية: compliance دايماً معاها حرف الجر with مش to! يلا اختموا الوحدة بترديد الجملة الصحفية دي بصوت واثق: An independent verification mechanism will monitor compliance with the ceasefire.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 714.6,
+      "endSec": 733.31,
+      "termId": "verification-mechanism",
+      "phase": "dialogue"
     },
     {
       "speaker": "تدريب الترديد",
       "text": "ردّد: An independent verification mechanism will monitor compliance with the ceasefire.",
       "isRepeatCue": true,
       "repeatPauseSec": 3,
-      "startSec": 355.53,
-      "endSec": 358.53,
+      "startSec": 733.31,
+      "endSec": 736.31,
       "termId": "verification-mechanism",
       "phase": "repeat"
     }

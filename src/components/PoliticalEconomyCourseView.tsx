@@ -25,10 +25,67 @@ import {
   POL_ECON_TERMS,
   POL_ECON_TOTAL_DURATION,
   type PoliticalTerm,
+  type PressTemplateItem,
 } from '../data/politicalEconomyData';
+import {
+  POL_ECON_U2_AUDIO_PATH,
+  POL_ECON_U2_PRESS_TEMPLATES,
+  POL_ECON_U2_TERMS,
+  POL_ECON_U2_TOTAL_DURATION,
+} from '../data/politicalEconomyUnit2Data';
 import { downloadAudioAtSpeed } from '../lib/audioSpeedExport';
 import { computeWordRanges, findActiveLineIndex } from '../lib/scriptSync';
 import { PanoramicTermViewer } from './PanoramicTermViewer';
+
+type PolEconUnitId = 'unit1' | 'unit2';
+
+interface PolEconUnitConfig {
+  id: PolEconUnitId;
+  badgeAr: string;
+  titleAr: string;
+  subtitleAr: string;
+  audioLabelAr: string;
+  exportName: string;
+  quizId: string;
+  quizDescAr: string;
+  audioPath: string;
+  totalDuration: number;
+  terms: PoliticalTerm[];
+  pressTemplates: PressTemplateItem[];
+}
+
+const POL_ECON_UNITS: Record<PolEconUnitId, PolEconUnitConfig> = {
+  unit1: {
+    id: 'unit1',
+    badgeAr: 'الوحدة الأولى',
+    titleAr: 'إنهاء النزاع وبناء الثقة',
+    subtitleAr: '5 مصطلحات تأسيسية',
+    audioLabelAr: 'المقطع الرئيسي المجمّع — الوحدة الأولى (5 مصطلحات كاملة)',
+    exportName: 'political-economy-unit1',
+    quizId: 'political-economy-unit1',
+    quizDescAr: 'اختبار سريع بـ 5 نماذج متجددة حول مصطلحات الوحدة الأولى والمشتقات وحروف الجر المهنية.',
+    audioPath: POL_ECON_AUDIO_PATH,
+    totalDuration: POL_ECON_TOTAL_DURATION,
+    terms: POL_ECON_TERMS,
+    pressTemplates: POL_ECON_PRESS_TEMPLATES,
+  },
+  unit2: {
+    id: 'unit2',
+    badgeAr: 'الوحدة الثانية',
+    titleAr: 'خفض التصعيد وإعادة الإعمار والتمويل',
+    subtitleAr: '5 مصطلحات متقدمة',
+    audioLabelAr: 'المقطع الرئيسي المجمّع — الوحدة الثانية (5 مصطلحات كاملة)',
+    exportName: 'political-economy-unit2',
+    quizId: 'political-economy-unit2',
+    quizDescAr: 'اختبار سريع بـ 5 نماذج متجددة حول خفض التصعيد، الممر الإنساني، إعادة الإعمار، التمويل الميسّر، وتخفيف الديون.',
+    audioPath: POL_ECON_U2_AUDIO_PATH,
+    totalDuration: POL_ECON_U2_TOTAL_DURATION,
+    terms: POL_ECON_U2_TERMS,
+    pressTemplates: POL_ECON_U2_PRESS_TEMPLATES,
+  },
+};
+
+const UNIT2_TERM_IDS = new Set(POL_ECON_U2_TERMS.map((t) => t.id));
 
 interface PoliticalEconomyCourseViewProps {
   activeTermSlug: string | null;
@@ -36,7 +93,7 @@ interface PoliticalEconomyCourseViewProps {
   onNavigateCourses: () => void;
   onSelectTermSlug: (termId: string | null) => void;
   onOpenQuiz: (quizKey: string) => void;
-  quizBestScore?: { score: number; total: number };
+  quizBestScores?: Record<string, { score: number; total: number }>;
   onTrackClick?: (itemId: string) => void;
 }
 
@@ -55,7 +112,7 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
   onNavigateCourses,
   onSelectTermSlug,
   onOpenQuiz,
-  quizBestScore,
+  quizBestScores,
   onTrackClick,
 }) => {
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -64,9 +121,16 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
   const menuRef = useRef<HTMLDivElement | null>(null);
   const stopAtRef = useRef<number | null>(null);
 
+  const [activeUnitId, setActiveUnitId] = useState<PolEconUnitId>(() =>
+    activeTermSlug && UNIT2_TERM_IDS.has(activeTermSlug) ? 'unit2' : 'unit1'
+  );
+  const activeUnit = POL_ECON_UNITS[activeUnitId];
+  const unitTerms = activeUnit.terms;
+  const quizBestScore = quizBestScores?.[activeUnit.quizId];
+
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(POL_ECON_TOTAL_DURATION || 0);
+  const [duration, setDuration] = useState(activeUnit.totalDuration || 0);
   const [playbackRate, setPlaybackRate] = useState(1);
   const [menuOpen, setMenuOpen] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
@@ -81,24 +145,54 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
     singleMode: boolean;
   }>({ open: false, termId: null, singleMode: false });
 
+  // Sync active unit if URL navigates directly to a term in Unit 1 or Unit 2
+  useEffect(() => {
+    if (!activeTermSlug) return;
+    const neededUnit: PolEconUnitId = UNIT2_TERM_IDS.has(activeTermSlug) ? 'unit2' : 'unit1';
+    if (neededUnit !== activeUnitId) {
+      setActiveUnitId(neededUnit);
+      setIsPlaying(false);
+      setCurrentTime(0);
+      setPlayingSliceTermId(null);
+      stopAtRef.current = null;
+    }
+  }, [activeTermSlug, activeUnitId]);
+
+  // Reset line refs & duration when unit changes
+  useEffect(() => {
+    lineRefs.current = [];
+    setDuration(activeUnit.totalDuration || 0);
+    setCurrentTime(0);
+    setIsPlaying(false);
+    setPlayingSliceTermId(null);
+    stopAtRef.current = null;
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.load();
+    }
+  }, [activeUnit.audioPath, activeUnit.totalDuration]);
+
   // Scroll softly to anchor term if URL opened directly on /courses/political-economy/:termId
   useEffect(() => {
     if (!activeTermSlug) return;
-    const el = document.getElementById(`term-${activeTermSlug}`);
-    if (!el) return;
-    const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 88);
-    window.scrollTo({ top, behavior: 'smooth' });
-  }, [activeTermSlug]);
+    const timer = window.setTimeout(() => {
+      const el = document.getElementById(`term-${activeTermSlug}`);
+      if (!el) return;
+      const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 88);
+      window.scrollTo({ top, behavior: 'smooth' });
+    }, 60);
+    return () => window.clearTimeout(timer);
+  }, [activeTermSlug, activeUnitId]);
 
-  // Flatten all timed lines from the unified MP3 for seamless 2.5cm synced script strip
+  // Flatten all timed lines from the active unit's unified MP3 for seamless 3.5cm synced script strip
   const allLines = useMemo(() => {
-    return POL_ECON_TERMS.flatMap((t) =>
+    return unitTerms.flatMap((t) =>
       t.lines.map((l) => ({
         ...l,
         termTitle: t.term,
       }))
     );
-  }, []);
+  }, [unitTerms]);
 
   const activeLineIdx = useMemo(() => {
     if (!isPlaying || allLines.length === 0) return -1;
@@ -107,10 +201,10 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
 
   const activeTermForTime = useMemo(() => {
     return (
-      POL_ECON_TERMS.find((t) => currentTime >= t.startSec - 0.2 && currentTime <= t.endSec + 0.5) ||
-      POL_ECON_TERMS[0]
+      unitTerms.find((t) => currentTime >= t.startSec - 0.2 && currentTime <= t.endSec + 0.5) ||
+      unitTerms[0]
     );
-  }, [currentTime]);
+  }, [currentTime, unitTerms]);
 
   const centerLineInBox = useCallback((idx: number) => {
     const box = scriptBoxRef.current;
@@ -221,9 +315,9 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
   };
 
   const handleJumpTerm = (direction: -1 | 1) => {
-    const idx = POL_ECON_TERMS.findIndex((t) => t.id === activeTermForTime.id);
-    const targetIdx = Math.max(0, Math.min(POL_ECON_TERMS.length - 1, idx + direction));
-    const target = POL_ECON_TERMS[targetIdx];
+    const idx = unitTerms.findIndex((t) => t.id === activeTermForTime.id);
+    const targetIdx = Math.max(0, Math.min(unitTerms.length - 1, idx + direction));
+    const target = unitTerms[targetIdx];
     const audio = audioRef.current;
     if (!audio || !target) return;
     stopAtRef.current = null;
@@ -232,6 +326,18 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
     setCurrentTime(target.startSec);
     audio.playbackRate = playbackRate;
     audio.play().catch(() => {});
+  };
+
+  const handleSwitchUnit = (nextUnit: PolEconUnitId) => {
+    if (nextUnit === activeUnitId) return;
+    if (audioRef.current && !audioRef.current.paused) {
+      audioRef.current.pause();
+    }
+    setActiveUnitId(nextUnit);
+    setMenuOpen(false);
+    setExportError(null);
+    onSelectTermSlug(null);
+    onTrackClick?.(`pol-econ-switch-${nextUnit}`);
   };
 
   const handleOpenPanorama = (termId: string | null, singleMode: boolean) => {
@@ -243,7 +349,11 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
     setPlayingSliceTermId(null);
     stopAtRef.current = null;
     setPanoramaState({ open: true, termId, singleMode });
-    onTrackClick?.(singleMode && termId ? `pol-econ-panorama-${termId}` : 'pol-econ-panorama-all');
+    onTrackClick?.(
+      singleMode && termId
+        ? `pol-econ-panorama-${termId}`
+        : `pol-econ-panorama-${activeUnitId}-all`
+    );
   };
 
   const handleCopy = (id: string, text: string) => {
@@ -257,8 +367,8 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
     setExportError(null);
     setIsExporting(true);
     try {
-      await downloadAudioAtSpeed(POL_ECON_AUDIO_PATH, playbackRate, 'political-economy-unit1');
-      onTrackClick?.('download-pol-econ-unit1');
+      await downloadAudioAtSpeed(activeUnit.audioPath, playbackRate, activeUnit.exportName);
+      onTrackClick?.(`download-${activeUnit.exportName}`);
       setMenuOpen(false);
     } catch {
       setExportError('تعذر تجهيز ملف MP3 بالسرعة المختارة.');
@@ -268,7 +378,7 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
   };
 
   const speedPct = Math.round(playbackRate * 100);
-  const effectiveDuration = duration || POL_ECON_TOTAL_DURATION || 1;
+  const effectiveDuration = duration || activeUnit.totalDuration || 1;
   const progressPct = Math.min(100, (currentTime / effectiveDuration) * 100);
 
   return (
@@ -276,10 +386,10 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
       {/* Hidden unified pre-generated MP3 element */}
       <audio
         ref={audioRef}
-        src={POL_ECON_AUDIO_PATH}
+        src={activeUnit.audioPath}
         preload="metadata"
         onLoadedMetadata={(e) => {
-          setDuration(e.currentTarget.duration || POL_ECON_TOTAL_DURATION || 0);
+          setDuration(e.currentTarget.duration || activeUnit.totalDuration || 0);
           e.currentTarget.defaultPlaybackRate = playbackRate;
           e.currentTarget.playbackRate = playbackRate;
         }}
@@ -341,7 +451,9 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
             <p className="font-display-en text-lg font-bold" dir="ltr">
               Political &amp; Economic Terminology
             </p>
-            <p className="text-xs text-slate-200">الوحدة الأولى · 5 مصطلحات تأسيسية</p>
+            <p className="text-xs text-slate-200">
+              {activeUnit.badgeAr} · {activeUnit.subtitleAr}
+            </p>
           </div>
         </div>
 
@@ -383,6 +495,48 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
         </div>
       </div>
 
+      {/* Unit Switcher Tabs (Unit 1 / Unit 2) */}
+      <div
+        role="tablist"
+        aria-label="اختيار وحدة كورس المصطلحات السياسية والاقتصادية"
+        className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6"
+      >
+        {(['unit1', 'unit2'] as PolEconUnitId[]).map((uid) => {
+          const unit = POL_ECON_UNITS[uid];
+          const selected = uid === activeUnitId;
+          return (
+            <button
+              key={uid}
+              type="button"
+              role="tab"
+              aria-selected={selected}
+              onClick={() => handleSwitchUnit(uid)}
+              className={`text-right rounded-2xl border p-4 transition-colors cursor-pointer ${
+                selected
+                  ? 'bg-teal-900 border-teal-900 text-white shadow-sm'
+                  : 'bg-white border-slate-200 text-slate-800 hover:border-teal-400'
+              }`}
+            >
+              <div className="flex items-center justify-between gap-2 mb-1">
+                <span
+                  className={`text-xs font-bold ${selected ? 'text-amber-300' : 'text-teal-800'}`}
+                >
+                  {unit.badgeAr}
+                </span>
+                <span
+                  className={`text-[11px] font-mono-num ${
+                    selected ? 'text-teal-100' : 'text-slate-500'
+                  }`}
+                >
+                  {unit.subtitleAr}
+                </span>
+              </div>
+              <p className="text-sm sm:text-base font-extrabold leading-snug">{unit.titleAr}</p>
+            </button>
+          );
+        })}
+      </div>
+
       {/* Unified Master Audio Player + Panoramic Launch Button */}
       <section className="bg-white border border-teal-200 rounded-2xl p-4 sm:p-5 mb-10">
         <div className="flex flex-col sm:flex-row sm:items-center gap-3">
@@ -408,7 +562,7 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
                   <p className="text-xs font-bold text-slate-900 truncate">
                     {playingSliceTermId
                       ? `مقطع المصطلح: ${activeTermForTime.term}`
-                      : 'المقطع الرئيسي المجمّع — الخمسة مصطلحات كاملة'}
+                      : activeUnit.audioLabelAr}
                   </p>
                 </div>
                 {speedPct !== 100 && (
@@ -563,11 +717,11 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
           </button>
         </div>
 
-        {/* Auto-appearing synced script box (~2.5cm height) ONLY while playing — glowing centered line */}
+        {/* Auto-appearing synced script box (3.5cm height) ONLY while playing — glowing centered line */}
         <div
           aria-hidden={!isPlaying}
           className={`relative transition-all duration-300 ease-out overflow-hidden ${
-            isPlaying ? 'h-[2.5cm] mt-3 opacity-100' : 'h-0 mt-0 opacity-0 pointer-events-none'
+            isPlaying ? 'h-[3.5cm] mt-3 opacity-100' : 'h-0 mt-0 opacity-0 pointer-events-none'
           }`}
         >
           {/* Subtle top & bottom edge scrims so the centered illuminated line stands out vividly */}
@@ -618,7 +772,7 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
                     {line.speaker}:
                   </span>
                   {isCurrent ? (
-                    <span dir={line.phase === 'reading' ? 'ltr' : 'rtl'}>
+                    <span dir={line.phase === 'reading' && !line.isRepeatCue ? 'ltr' : 'rtl'}>
                       {(() => {
                         const ranges = computeWordRanges(words);
                         return words.map((w, wi) => {
@@ -660,9 +814,11 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
 
       {/* Quick Term Index */}
       <div className="mb-8">
-        <p className="text-xs font-bold text-slate-500 mb-3">فهرس المصطلحات (الوحدة الأولى · 5 مصطلحات)</p>
+        <p className="text-xs font-bold text-slate-500 mb-3">
+          فهرس المصطلحات ({activeUnit.badgeAr} · {unitTerms.length} مصطلحات)
+        </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-          {POL_ECON_TERMS.map((term) => (
+          {unitTerms.map((term) => (
             <button
               key={term.id}
               type="button"
@@ -690,7 +846,7 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
 
       {/* Individual Term Cards */}
       <div className="space-y-8">
-        {POL_ECON_TERMS.map((term) => {
+        {unitTerms.map((term) => {
           const isThisPlaying = isPlaying && playingSliceTermId === term.id;
           return (
             <article
@@ -896,7 +1052,7 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
           جمل موجزة بمستوى A2–B2 للاستدعاء الفوري في التقارير والمناقشات والبيانات الرسمية
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          {POL_ECON_PRESS_TEMPLATES.map((tpl) => (
+          {activeUnit.pressTemplates.map((tpl) => (
             <div
               key={tpl.id}
               className="bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-start justify-between gap-3"
@@ -932,7 +1088,7 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
             اختبر استيعابك وراجع معلوماتك
           </h3>
           <p className="text-xs sm:text-sm text-teal-900/80 mt-1">
-            اختبار سريع بـ 5 نماذج متجددة حول المصطلحات الخمسة والمشتقات وحروف الجر المهنية.
+            {activeUnit.quizDescAr}
           </p>
           {quizBestScore && (
             <p className="text-xs font-mono-num font-bold text-teal-800 mt-1.5">
@@ -942,7 +1098,7 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
         </div>
         <button
           type="button"
-          onClick={() => onOpenQuiz('political-economy-unit1')}
+          onClick={() => onOpenQuiz(activeUnit.quizId)}
           className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl text-sm font-bold text-white bg-teal-700 hover:bg-teal-800 transition-colors cursor-pointer whitespace-nowrap shrink-0"
         >
           <ClipboardCheck className="w-4 h-4" />
@@ -952,7 +1108,7 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
 
       {/* Upcoming Units Note */}
       <div className="mt-8 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
-        <p>قريباً: الوحدة الثانية (خفض التصعيد، إعادة الإعمار، التمويل الميسر) والوحدة الثالثة (الحوكمة، العقوبات، شبكات الحماية الاجتماعية).</p>
+        <p>قريباً: الوحدة الثالثة (الحوكمة، العقوبات، شبكات الحماية الاجتماعية).</p>
         <button
           type="button"
           onClick={onNavigateCourses}
@@ -966,8 +1122,8 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
       {/* Fullscreen 3D Panoramic Experience */}
       {panoramaState.open && (
         <PanoramicTermViewer
-          terms={POL_ECON_TERMS}
-          audioPath={POL_ECON_AUDIO_PATH}
+          terms={unitTerms}
+          audioPath={activeUnit.audioPath}
           initialTermId={panoramaState.termId}
           singleTermMode={panoramaState.singleMode}
           onClose={() => setPanoramaState({ open: false, termId: null, singleMode: false })}

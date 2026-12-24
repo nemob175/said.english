@@ -1,0 +1,1063 @@
+{
+  "audioPath": "/media/political-economy/unit2-full.mp3",
+  "totalDurationSec": 759.46,
+  "terms": {
+    "de-escalation": {
+      "startSec": 0,
+      "endSec": 167.67,
+      "readingStartSec": 0,
+      "readingEndSec": 22.19,
+      "dialogueStartSec": 26.64,
+      "dialogueEndSec": 164.67,
+      "questionTriggerSec": 167.67,
+      "lines": [
+        {
+          "speaker": "القراءة",
+          "text": "De-escalation.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 0,
+          "endSec": 3.03,
+          "termId": "de-escalation",
+          "phase": "reading"
+        },
+        {
+          "speaker": "القراءة",
+          "text": "Deliberate political, diplomatic, or military steps taken to reduce tension and prevent a crisis from turning into wider armed conflict.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 3.03,
+          "endSec": 15.97,
+          "termId": "de-escalation",
+          "phase": "reading"
+        },
+        {
+          "speaker": "القراءة",
+          "text": "ردّد معي: De-escalation — steps taken to reduce tension.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.8,
+          "startSec": 15.97,
+          "endSec": 22.19,
+          "termId": "de-escalation",
+          "phase": "reading"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "أهلاً بيكم في الوحدة التانية من قاموس السياسة والاقتصاد! وأول مصطلح معانا هو De-escalation — خفض التصعيد. يعني خطوات مقصودة political, diplomatic, or military steps لتقليل التوتر reduce tension ومنع تحوّل الأزمة لصراع مسلح أوسع.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 26.64,
+          "endSec": 50.79,
+          "termId": "de-escalation",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "In simple English, de-escalation means cooling things down before a crisis gets out of control. ولاحظوا كلمة deliberate يعني مقصودة ومدروسة، وwider armed conflict يعني صراع مسلح أوسع نطاقاً.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 50.79,
+          "endSec": 71.21,
+          "termId": "de-escalation",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "تعالوا نفصّل مشتقات العائلة دي لأنها بتظهر في الأخبار كل يوم: الفعل escalate يعني يصعّد أو يتفاقم — وبتتقال اقتصادياً كمان زي escalating prices أسعار متصاعدة! والاسم escalation تصعيد، وعكسها de-escalate يخفض التصعيد وde-escalation خفض التصعيد.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 71.21,
+          "endSec": 96.83,
+          "termId": "de-escalation",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "وكمان كلمة tension توتر، وجمعها tensions توترات — زي regional tensions توترات إقليمية أو trade tensions توترات تجارية بين الاقتصادات الكبرى! وعندنا preventive وقائي من الفعل prevent يمنع.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 96.83,
+          "endSec": 116.96,
+          "termId": "de-escalation",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "في النطق والاستريس ركّز جداً: dee-es-ca-LA-tion، الضغطة الأساسية قبل tion، وكمان حرفَي الـ e بين de وescalation مش بيتدمجوا، قولهم بوضوح: dee-es-ca-LA-tion. وفي الكلام المتصل: turning into بتتقال متصلة وسلسة!",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 116.96,
+          "endSec": 139.15,
+          "termId": "de-escalation",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "ونصيحة للتقارير الصحفية: دايماً استخدم الفعل call for de-escalation أو urge de-escalation، وممكن تذكر de-escalation talks يعني محادثات خفض التصعيد. ردّد الجملة دي بصوت واضح: Diplomats called for urgent de-escalation to ease regional tensions.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 139.15,
+          "endSec": 164.67,
+          "termId": "de-escalation",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "تدريب الترديد",
+          "text": "ردّد: Diplomats called for urgent de-escalation to ease regional tensions.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 3,
+          "startSec": 164.67,
+          "endSec": 167.67,
+          "termId": "de-escalation",
+          "phase": "repeat"
+        }
+      ]
+    },
+    "humanitarian-corridor": {
+      "startSec": 169.87,
+      "endSec": 319.55,
+      "readingStartSec": 169.87,
+      "readingEndSec": 194.79,
+      "dialogueStartSec": 199.24,
+      "dialogueEndSec": 316.55,
+      "questionTriggerSec": 319.55,
+      "lines": [
+        {
+          "speaker": "القراءة",
+          "text": "Humanitarian corridor.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 169.87,
+          "endSec": 173.44,
+          "termId": "humanitarian-corridor",
+          "phase": "reading"
+        },
+        {
+          "speaker": "القراءة",
+          "text": "A designated, temporary safe passage allowing civilians to evacuate conflict zones and enabling food, water, and medical supplies to enter safely.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 173.44,
+          "endSec": 188.09,
+          "termId": "humanitarian-corridor",
+          "phase": "reading"
+        },
+        {
+          "speaker": "القراءة",
+          "text": "ردّد معي: Humanitarian corridor — temporary safe passage.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.8,
+          "startSec": 188.09,
+          "endSec": 194.79,
+          "termId": "humanitarian-corridor",
+          "phase": "reading"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "المصطلح التاني مرتبط مباشرةً بحماية المدنيين والإغاثة: Humanitarian corridor — ممر إنساني. يعني a designated, temporary safe passage ممر آمن ومؤقت ومحدد، بيسمح للمدنيين بإخلاء مناطق النزاع evacuate conflict zones وإدخال الغذاء والماء والإمدادات الطبية بأمان.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 199.24,
+          "endSec": 222.45,
+          "termId": "humanitarian-corridor",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "In plain English, it is a safe route agreed upon during fighting so civilians can leave safely and emergency aid can arrive. وخدوا بالكم إن الممر ده بيكون designated يعني مخصّص ومحدد بالخريطة والتوقيت.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 222.45,
+          "endSec": 240.87,
+          "termId": "humanitarian-corridor",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "ندخل على المشتقات المهمة: الفعل evacuate يعني يُخلي أو يجلي السكان، والاسم evacuation عملية إخلاء، وevacuee شخص مُخلى أو تم إجلاؤه. وكمان civilian مدني كاسم أو صفة زي civilian infrastructure البنية التحتية المدنية.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 240.87,
+          "endSec": 260.38,
+          "termId": "humanitarian-corridor",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "وكلمة supplies إمدادات أو مستلزمات، هتسمعوها في الاقتصاد كمان زي supply chains سلاسل الإمداد وmedical supplies الإمدادات الطبية! والفعل designate يخصّص أو يعيّن، ومشتقها designation تخصيص أو تصنيف رسمي.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 260.38,
+          "endSec": 278.88,
+          "termId": "humanitarian-corridor",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "في النطق والاستريس: hu-man-i-TAR-i-an، الضغطة على TAR، وكلمة COR-ri-dor على أول مقطع بوضوح مش cor-ri-DOR! وكلمة e-VAC-u-ate الضغطة على VAC. وفي الكلام المتصل: safe passage اربطها بسلاسة، وto enter بتتقال بحركة خفيفة.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 278.88,
+          "endSec": 298.55,
+          "termId": "humanitarian-corridor",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "مهنياً في البيانات الرسمية بنقول open a humanitarian corridor أو secure a humanitarian corridor مش make a corridor! يلا ردّد معايا: Both sides agreed to open a humanitarian corridor for civilians.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 298.55,
+          "endSec": 316.55,
+          "termId": "humanitarian-corridor",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "تدريب الترديد",
+          "text": "ردّد: Both sides agreed to open a humanitarian corridor for civilians.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 3,
+          "startSec": 316.55,
+          "endSec": 319.55,
+          "termId": "humanitarian-corridor",
+          "phase": "repeat"
+        }
+      ]
+    },
+    "reconstruction": {
+      "startSec": 321.75,
+      "endSec": 470.17,
+      "readingStartSec": 321.75,
+      "readingEndSec": 344.69,
+      "dialogueStartSec": 349.14,
+      "dialogueEndSec": 467.17,
+      "questionTriggerSec": 470.17,
+      "lines": [
+        {
+          "speaker": "القراءة",
+          "text": "Reconstruction.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 321.75,
+          "endSec": 324.6,
+          "termId": "reconstruction",
+          "phase": "reading"
+        },
+        {
+          "speaker": "القراءة",
+          "text": "The long-term process of rebuilding destroyed infrastructure, housing, public services, and economic institutions after armed conflict or a major disaster.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 324.6,
+          "endSec": 338.28,
+          "termId": "reconstruction",
+          "phase": "reading"
+        },
+        {
+          "speaker": "القراءة",
+          "text": "ردّد معي: Reconstruction — rebuilding destroyed infrastructure.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.8,
+          "startSec": 338.28,
+          "endSec": 344.69,
+          "termId": "reconstruction",
+          "phase": "reading"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "بعد ما تهدأ الأزمة وتوصل المساعدات، بتبدأ المرحلة الأكبر: Reconstruction — إعادة الإعمار. وهي عملية طويلة الأمد لإعادة بناء البنية التحتية المدمرة destroyed infrastructure والمساكن والخدمات العامة والمؤسسات الاقتصادية بعد النزاع أو الكوارث الكبرى.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 349.14,
+          "endSec": 370.89,
+          "termId": "reconstruction",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "In simple English, reconstruction is rebuilding roads, schools, hospitals, and the economy after a war or major disaster. لاحظوا إن كلمة infrastructure مش مباني وبس، دي تشمل الكهرباء والمياه والطرق والاتصالات!",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 370.89,
+          "endSec": 389.52,
+          "termId": "reconstruction",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "مشتقات كلمة reconstruction كنز لغوي: construct يبني أو يشيّد، construction البناء والتشييد — وبتظهر كتير في الاقتصاد زي construction sector قطاع التشييد! وreconstruct يعيد بناء، وconstructive بنّاء زي constructive dialogue حوار بنّاء.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 389.52,
+          "endSec": 410.21,
+          "termId": "reconstruction",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "وكمان institution مؤسسة، زي financial institutions المؤسسات المالية، والصفة institutional مؤسسي زي institutional reform الإصلاح المؤسسي! ومعاها disaster كارثة، وdisastrous كارثي، وhousing قطاع الإسكان.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 410.21,
+          "endSec": 428.18,
+          "termId": "reconstruction",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "في النطق والاستريس: re-con-STRUC-tion الضغطة قبل tion دايماً، وكلمة IN-fra-struc-ture على أول مقطع مش infra-STRUC-ture! وكلمة in-sti-TU-tions الضغطة على TU. وفي الكلام المتصل: after armed conflict اربط r مع a بسلاسة.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 428.18,
+          "endSec": 447.39,
+          "termId": "reconstruction",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "في المؤتمرات الدولية هتسمع دايماً المصطلح المعتمد post-conflict reconstruction يعني إعادة الإعمار بعد النزاع، وdonor conference مؤتمر المانحين. ردّد ورايا الجملة دي: Donors pledged billions for post-conflict reconstruction.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 447.39,
+          "endSec": 467.17,
+          "termId": "reconstruction",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "تدريب الترديد",
+          "text": "ردّد: Donors pledged billions for post-conflict reconstruction.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 3,
+          "startSec": 467.17,
+          "endSec": 470.17,
+          "termId": "reconstruction",
+          "phase": "repeat"
+        }
+      ]
+    },
+    "concessional-financing": {
+      "startSec": 472.37,
+      "endSec": 612.69,
+      "readingStartSec": 472.37,
+      "readingEndSec": 494.16,
+      "dialogueStartSec": 498.61,
+      "dialogueEndSec": 609.69,
+      "questionTriggerSec": 612.69,
+      "lines": [
+        {
+          "speaker": "القراءة",
+          "text": "Concessional financing.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 472.37,
+          "endSec": 475.57,
+          "termId": "concessional-financing",
+          "phase": "reading"
+        },
+        {
+          "speaker": "القراءة",
+          "text": "Loans or financial support offered on more generous terms than market rates, featuring lower interest rates and longer grace or repayment periods.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 475.57,
+          "endSec": 488.38,
+          "termId": "concessional-financing",
+          "phase": "reading"
+        },
+        {
+          "speaker": "القراءة",
+          "text": "ردّد معي: Concessional financing — lower interest rates.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.8,
+          "startSec": 488.38,
+          "endSec": 494.16,
+          "termId": "concessional-financing",
+          "phase": "reading"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "طيب إعادة الإعمار بتحتاج فلوس كتير، فبيظهر المصطلح الاقتصادي المهم ده: Concessional financing — التمويل الميسّر. يعني قروض أو دعم مالي loans or financial support بشروط أكتر سخاءً من أسعار السوق العادية، بفائدة أقل lower interest rates وفترات سماح وسداد أطول!",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 498.61,
+          "endSec": 519.61,
+          "termId": "concessional-financing",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "In plain English, it is money lent on easier terms than normal bank loans, with lower interest and more time to pay back. وعبارة grace period معناها فترة السماح قبل ما يبدأ سداد أصل القرض.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 519.61,
+          "endSec": 535.28,
+          "termId": "concessional-financing",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "تعالوا نفكّك المشتقات لأنها أساسية في تقارير البنك الدولي وصندوق النقد: الفعل finance يموّل، financing تمويل، financial مالي. أما concession فلها معنيان: امتياز أو تنازل! ففي الاقتصاد concessional يعني ميسّر، وفي السياسة make a concession يعني يقدّم تنازلاً تفاوضياً.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 535.28,
+          "endSec": 556.97,
+          "termId": "concessional-financing",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "وعندنا interest rate سعر الفائدة، وrepay يسدّد، والاسم repayment السداد، وكلمة generous سخي أو ميسّر لما تيجي مع شروط القروض! وعكس التمويل الميسّر هو commercial financing التمويل التجاري بأسعار السوق.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 556.97,
+          "endSec": 573.55,
+          "termId": "concessional-financing",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "في النطق والاستريس انتبهوا: con-CES-sion-al بتتنطق بصوت sh ناعم /ʃ/ والضغطة على CES. وكلمة fi-NAN-cing الضغطة على NAN (وممكن FI-nancing في الأمريكية). وفي الكلام المتصل: terms than market rates، وlonger grace period.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 573.55,
+          "endSec": 591.35,
+          "termId": "concessional-financing",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "نصيحة لطلبة الاقتصاد: دايماً وضّح الفرق بين grants المنح اللي مش بتترد، وconcessional loans القروض الميسّرة اللي بتترد بشروط سهلة! ردّد الجملة دي: Developing nations rely on concessional financing to rebuild infrastructure.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 591.35,
+          "endSec": 609.69,
+          "termId": "concessional-financing",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "تدريب الترديد",
+          "text": "ردّد: Developing nations rely on concessional financing to rebuild infrastructure.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 3,
+          "startSec": 609.69,
+          "endSec": 612.69,
+          "termId": "concessional-financing",
+          "phase": "repeat"
+        }
+      ]
+    },
+    "debt-relief": {
+      "startSec": 614.89,
+      "endSec": 759.39,
+      "readingStartSec": 614.89,
+      "readingEndSec": 636.06,
+      "dialogueStartSec": 640.51,
+      "dialogueEndSec": 756.39,
+      "questionTriggerSec": 759.39,
+      "lines": [
+        {
+          "speaker": "القراءة",
+          "text": "Debt relief.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 614.89,
+          "endSec": 617.73,
+          "termId": "debt-relief",
+          "phase": "reading"
+        },
+        {
+          "speaker": "القراءة",
+          "text": "The partial or full reduction, restructuring, or cancellation of a country’s sovereign debt to ease economic pressure and free up funds for recovery.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 617.73,
+          "endSec": 630.93,
+          "termId": "debt-relief",
+          "phase": "reading"
+        },
+        {
+          "speaker": "القراءة",
+          "text": "ردّد معي: Debt relief — ease economic pressure.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.8,
+          "startSec": 630.93,
+          "endSec": 636.06,
+          "termId": "debt-relief",
+          "phase": "reading"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "ونختم الوحدة التانية بمصطلح اقتصادي محوري جداً: Debt relief — تخفيف أعباء الديون. يعني خفض جزئي أو كلي partial or full reduction، أو إعادة هيكلة restructuring، أو إلغاء cancellation للديون السيادية sovereign debt عشان نخفف الضغط الاقتصادي ونوفّر تمويل للتعافي!",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 640.51,
+          "endSec": 662.57,
+          "termId": "debt-relief",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "In simple English, debt relief means reducing or canceling part of what a country owes so it can spend more on health, schools, and recovery. وعبارة free up funds معناها إتاحة أو تحرير أموال كانت محبوسة لخدمة الدين.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 662.57,
+          "endSec": 681.07,
+          "termId": "debt-relief",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "مشتقات المصطلح مهمة جداً في الأخبار الاقتصادية: sovereign debt الدَّين السيادي، debtor دولة أو جهة مدينة، creditor دائن أو مقرض. وعندنا restructure يعيد هيكلة، وdebt restructuring إعادة هيكلة الديون — وده غير default اللي معناه تعثّر أو تخلف عن السداد!",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 681.07,
+          "endSec": 702.5,
+          "termId": "debt-relief",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "وكمان relief بتعني تخفيف في الاقتصاد زي debt relief أو tax relief إعفاء ضريبي، وفي السياسة والإغاثة بتعني إغاثة زي humanitarian relief! والفعل relieve يخفف، وpartial جزئي عكسها full أو complete كلي، وrecovery تعافٍ اقتصادي.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 702.5,
+          "endSec": 721.63,
+          "termId": "debt-relief",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "أشهر غلطة نطق في الاقتصاد كله: حرف b في كلمة debt صامت تماماً! بنقولها DET مش deb-t! وكمان في debtor حرف b صامت: DET-er! وre-LIEF الضغطة على المقطع التاني، وSOV-er-eign الـ g صامتة.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 721.63,
+          "endSec": 737.42,
+          "termId": "debt-relief",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "مهنياً في البيانات الرسمية استخدم تعبيرات دقيقة زي negotiate debt relief أو qualify for debt relief. يلا اختموا الوحدة التانية بترديد الجملة دي بثقة: Creditors agreed on debt relief to free up funds for economic recovery.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 737.42,
+          "endSec": 756.39,
+          "termId": "debt-relief",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "تدريب الترديد",
+          "text": "ردّد: Creditors agreed on debt relief to free up funds for economic recovery.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 3,
+          "startSec": 756.39,
+          "endSec": 759.39,
+          "termId": "debt-relief",
+          "phase": "repeat"
+        }
+      ]
+    }
+  },
+  "allLines": [
+    {
+      "speaker": "القراءة",
+      "text": "De-escalation.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 0,
+      "endSec": 3.03,
+      "termId": "de-escalation",
+      "phase": "reading"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "Deliberate political, diplomatic, or military steps taken to reduce tension and prevent a crisis from turning into wider armed conflict.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 3.03,
+      "endSec": 15.97,
+      "termId": "de-escalation",
+      "phase": "reading"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "ردّد معي: De-escalation — steps taken to reduce tension.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.8,
+      "startSec": 15.97,
+      "endSec": 22.19,
+      "termId": "de-escalation",
+      "phase": "reading"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "أهلاً بيكم في الوحدة التانية من قاموس السياسة والاقتصاد! وأول مصطلح معانا هو De-escalation — خفض التصعيد. يعني خطوات مقصودة political, diplomatic, or military steps لتقليل التوتر reduce tension ومنع تحوّل الأزمة لصراع مسلح أوسع.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 26.64,
+      "endSec": 50.79,
+      "termId": "de-escalation",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "In simple English, de-escalation means cooling things down before a crisis gets out of control. ولاحظوا كلمة deliberate يعني مقصودة ومدروسة، وwider armed conflict يعني صراع مسلح أوسع نطاقاً.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 50.79,
+      "endSec": 71.21,
+      "termId": "de-escalation",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "تعالوا نفصّل مشتقات العائلة دي لأنها بتظهر في الأخبار كل يوم: الفعل escalate يعني يصعّد أو يتفاقم — وبتتقال اقتصادياً كمان زي escalating prices أسعار متصاعدة! والاسم escalation تصعيد، وعكسها de-escalate يخفض التصعيد وde-escalation خفض التصعيد.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 71.21,
+      "endSec": 96.83,
+      "termId": "de-escalation",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "وكمان كلمة tension توتر، وجمعها tensions توترات — زي regional tensions توترات إقليمية أو trade tensions توترات تجارية بين الاقتصادات الكبرى! وعندنا preventive وقائي من الفعل prevent يمنع.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 96.83,
+      "endSec": 116.96,
+      "termId": "de-escalation",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "في النطق والاستريس ركّز جداً: dee-es-ca-LA-tion، الضغطة الأساسية قبل tion، وكمان حرفَي الـ e بين de وescalation مش بيتدمجوا، قولهم بوضوح: dee-es-ca-LA-tion. وفي الكلام المتصل: turning into بتتقال متصلة وسلسة!",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 116.96,
+      "endSec": 139.15,
+      "termId": "de-escalation",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "ونصيحة للتقارير الصحفية: دايماً استخدم الفعل call for de-escalation أو urge de-escalation، وممكن تذكر de-escalation talks يعني محادثات خفض التصعيد. ردّد الجملة دي بصوت واضح: Diplomats called for urgent de-escalation to ease regional tensions.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 139.15,
+      "endSec": 164.67,
+      "termId": "de-escalation",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "تدريب الترديد",
+      "text": "ردّد: Diplomats called for urgent de-escalation to ease regional tensions.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 3,
+      "startSec": 164.67,
+      "endSec": 167.67,
+      "termId": "de-escalation",
+      "phase": "repeat"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "Humanitarian corridor.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 169.87,
+      "endSec": 173.44,
+      "termId": "humanitarian-corridor",
+      "phase": "reading"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "A designated, temporary safe passage allowing civilians to evacuate conflict zones and enabling food, water, and medical supplies to enter safely.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 173.44,
+      "endSec": 188.09,
+      "termId": "humanitarian-corridor",
+      "phase": "reading"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "ردّد معي: Humanitarian corridor — temporary safe passage.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.8,
+      "startSec": 188.09,
+      "endSec": 194.79,
+      "termId": "humanitarian-corridor",
+      "phase": "reading"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "المصطلح التاني مرتبط مباشرةً بحماية المدنيين والإغاثة: Humanitarian corridor — ممر إنساني. يعني a designated, temporary safe passage ممر آمن ومؤقت ومحدد، بيسمح للمدنيين بإخلاء مناطق النزاع evacuate conflict zones وإدخال الغذاء والماء والإمدادات الطبية بأمان.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 199.24,
+      "endSec": 222.45,
+      "termId": "humanitarian-corridor",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "In plain English, it is a safe route agreed upon during fighting so civilians can leave safely and emergency aid can arrive. وخدوا بالكم إن الممر ده بيكون designated يعني مخصّص ومحدد بالخريطة والتوقيت.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 222.45,
+      "endSec": 240.87,
+      "termId": "humanitarian-corridor",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "ندخل على المشتقات المهمة: الفعل evacuate يعني يُخلي أو يجلي السكان، والاسم evacuation عملية إخلاء، وevacuee شخص مُخلى أو تم إجلاؤه. وكمان civilian مدني كاسم أو صفة زي civilian infrastructure البنية التحتية المدنية.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 240.87,
+      "endSec": 260.38,
+      "termId": "humanitarian-corridor",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "وكلمة supplies إمدادات أو مستلزمات، هتسمعوها في الاقتصاد كمان زي supply chains سلاسل الإمداد وmedical supplies الإمدادات الطبية! والفعل designate يخصّص أو يعيّن، ومشتقها designation تخصيص أو تصنيف رسمي.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 260.38,
+      "endSec": 278.88,
+      "termId": "humanitarian-corridor",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "في النطق والاستريس: hu-man-i-TAR-i-an، الضغطة على TAR، وكلمة COR-ri-dor على أول مقطع بوضوح مش cor-ri-DOR! وكلمة e-VAC-u-ate الضغطة على VAC. وفي الكلام المتصل: safe passage اربطها بسلاسة، وto enter بتتقال بحركة خفيفة.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 278.88,
+      "endSec": 298.55,
+      "termId": "humanitarian-corridor",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "مهنياً في البيانات الرسمية بنقول open a humanitarian corridor أو secure a humanitarian corridor مش make a corridor! يلا ردّد معايا: Both sides agreed to open a humanitarian corridor for civilians.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 298.55,
+      "endSec": 316.55,
+      "termId": "humanitarian-corridor",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "تدريب الترديد",
+      "text": "ردّد: Both sides agreed to open a humanitarian corridor for civilians.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 3,
+      "startSec": 316.55,
+      "endSec": 319.55,
+      "termId": "humanitarian-corridor",
+      "phase": "repeat"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "Reconstruction.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 321.75,
+      "endSec": 324.6,
+      "termId": "reconstruction",
+      "phase": "reading"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "The long-term process of rebuilding destroyed infrastructure, housing, public services, and economic institutions after armed conflict or a major disaster.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 324.6,
+      "endSec": 338.28,
+      "termId": "reconstruction",
+      "phase": "reading"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "ردّد معي: Reconstruction — rebuilding destroyed infrastructure.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.8,
+      "startSec": 338.28,
+      "endSec": 344.69,
+      "termId": "reconstruction",
+      "phase": "reading"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "بعد ما تهدأ الأزمة وتوصل المساعدات، بتبدأ المرحلة الأكبر: Reconstruction — إعادة الإعمار. وهي عملية طويلة الأمد لإعادة بناء البنية التحتية المدمرة destroyed infrastructure والمساكن والخدمات العامة والمؤسسات الاقتصادية بعد النزاع أو الكوارث الكبرى.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 349.14,
+      "endSec": 370.89,
+      "termId": "reconstruction",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "In simple English, reconstruction is rebuilding roads, schools, hospitals, and the economy after a war or major disaster. لاحظوا إن كلمة infrastructure مش مباني وبس، دي تشمل الكهرباء والمياه والطرق والاتصالات!",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 370.89,
+      "endSec": 389.52,
+      "termId": "reconstruction",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "مشتقات كلمة reconstruction كنز لغوي: construct يبني أو يشيّد، construction البناء والتشييد — وبتظهر كتير في الاقتصاد زي construction sector قطاع التشييد! وreconstruct يعيد بناء، وconstructive بنّاء زي constructive dialogue حوار بنّاء.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 389.52,
+      "endSec": 410.21,
+      "termId": "reconstruction",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "وكمان institution مؤسسة، زي financial institutions المؤسسات المالية، والصفة institutional مؤسسي زي institutional reform الإصلاح المؤسسي! ومعاها disaster كارثة، وdisastrous كارثي، وhousing قطاع الإسكان.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 410.21,
+      "endSec": 428.18,
+      "termId": "reconstruction",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "في النطق والاستريس: re-con-STRUC-tion الضغطة قبل tion دايماً، وكلمة IN-fra-struc-ture على أول مقطع مش infra-STRUC-ture! وكلمة in-sti-TU-tions الضغطة على TU. وفي الكلام المتصل: after armed conflict اربط r مع a بسلاسة.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 428.18,
+      "endSec": 447.39,
+      "termId": "reconstruction",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "في المؤتمرات الدولية هتسمع دايماً المصطلح المعتمد post-conflict reconstruction يعني إعادة الإعمار بعد النزاع، وdonor conference مؤتمر المانحين. ردّد ورايا الجملة دي: Donors pledged billions for post-conflict reconstruction.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 447.39,
+      "endSec": 467.17,
+      "termId": "reconstruction",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "تدريب الترديد",
+      "text": "ردّد: Donors pledged billions for post-conflict reconstruction.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 3,
+      "startSec": 467.17,
+      "endSec": 470.17,
+      "termId": "reconstruction",
+      "phase": "repeat"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "Concessional financing.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 472.37,
+      "endSec": 475.57,
+      "termId": "concessional-financing",
+      "phase": "reading"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "Loans or financial support offered on more generous terms than market rates, featuring lower interest rates and longer grace or repayment periods.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 475.57,
+      "endSec": 488.38,
+      "termId": "concessional-financing",
+      "phase": "reading"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "ردّد معي: Concessional financing — lower interest rates.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.8,
+      "startSec": 488.38,
+      "endSec": 494.16,
+      "termId": "concessional-financing",
+      "phase": "reading"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "طيب إعادة الإعمار بتحتاج فلوس كتير، فبيظهر المصطلح الاقتصادي المهم ده: Concessional financing — التمويل الميسّر. يعني قروض أو دعم مالي loans or financial support بشروط أكتر سخاءً من أسعار السوق العادية، بفائدة أقل lower interest rates وفترات سماح وسداد أطول!",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 498.61,
+      "endSec": 519.61,
+      "termId": "concessional-financing",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "In plain English, it is money lent on easier terms than normal bank loans, with lower interest and more time to pay back. وعبارة grace period معناها فترة السماح قبل ما يبدأ سداد أصل القرض.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 519.61,
+      "endSec": 535.28,
+      "termId": "concessional-financing",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "تعالوا نفكّك المشتقات لأنها أساسية في تقارير البنك الدولي وصندوق النقد: الفعل finance يموّل، financing تمويل، financial مالي. أما concession فلها معنيان: امتياز أو تنازل! ففي الاقتصاد concessional يعني ميسّر، وفي السياسة make a concession يعني يقدّم تنازلاً تفاوضياً.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 535.28,
+      "endSec": 556.97,
+      "termId": "concessional-financing",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "وعندنا interest rate سعر الفائدة، وrepay يسدّد، والاسم repayment السداد، وكلمة generous سخي أو ميسّر لما تيجي مع شروط القروض! وعكس التمويل الميسّر هو commercial financing التمويل التجاري بأسعار السوق.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 556.97,
+      "endSec": 573.55,
+      "termId": "concessional-financing",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "في النطق والاستريس انتبهوا: con-CES-sion-al بتتنطق بصوت sh ناعم /ʃ/ والضغطة على CES. وكلمة fi-NAN-cing الضغطة على NAN (وممكن FI-nancing في الأمريكية). وفي الكلام المتصل: terms than market rates، وlonger grace period.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 573.55,
+      "endSec": 591.35,
+      "termId": "concessional-financing",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "نصيحة لطلبة الاقتصاد: دايماً وضّح الفرق بين grants المنح اللي مش بتترد، وconcessional loans القروض الميسّرة اللي بتترد بشروط سهلة! ردّد الجملة دي: Developing nations rely on concessional financing to rebuild infrastructure.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 591.35,
+      "endSec": 609.69,
+      "termId": "concessional-financing",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "تدريب الترديد",
+      "text": "ردّد: Developing nations rely on concessional financing to rebuild infrastructure.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 3,
+      "startSec": 609.69,
+      "endSec": 612.69,
+      "termId": "concessional-financing",
+      "phase": "repeat"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "Debt relief.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 614.89,
+      "endSec": 617.73,
+      "termId": "debt-relief",
+      "phase": "reading"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "The partial or full reduction, restructuring, or cancellation of a country’s sovereign debt to ease economic pressure and free up funds for recovery.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 617.73,
+      "endSec": 630.93,
+      "termId": "debt-relief",
+      "phase": "reading"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "ردّد معي: Debt relief — ease economic pressure.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.8,
+      "startSec": 630.93,
+      "endSec": 636.06,
+      "termId": "debt-relief",
+      "phase": "reading"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "ونختم الوحدة التانية بمصطلح اقتصادي محوري جداً: Debt relief — تخفيف أعباء الديون. يعني خفض جزئي أو كلي partial or full reduction، أو إعادة هيكلة restructuring، أو إلغاء cancellation للديون السيادية sovereign debt عشان نخفف الضغط الاقتصادي ونوفّر تمويل للتعافي!",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 640.51,
+      "endSec": 662.57,
+      "termId": "debt-relief",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "In simple English, debt relief means reducing or canceling part of what a country owes so it can spend more on health, schools, and recovery. وعبارة free up funds معناها إتاحة أو تحرير أموال كانت محبوسة لخدمة الدين.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 662.57,
+      "endSec": 681.07,
+      "termId": "debt-relief",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "مشتقات المصطلح مهمة جداً في الأخبار الاقتصادية: sovereign debt الدَّين السيادي، debtor دولة أو جهة مدينة، creditor دائن أو مقرض. وعندنا restructure يعيد هيكلة، وdebt restructuring إعادة هيكلة الديون — وده غير default اللي معناه تعثّر أو تخلف عن السداد!",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 681.07,
+      "endSec": 702.5,
+      "termId": "debt-relief",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "وكمان relief بتعني تخفيف في الاقتصاد زي debt relief أو tax relief إعفاء ضريبي، وفي السياسة والإغاثة بتعني إغاثة زي humanitarian relief! والفعل relieve يخفف، وpartial جزئي عكسها full أو complete كلي، وrecovery تعافٍ اقتصادي.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 702.5,
+      "endSec": 721.63,
+      "termId": "debt-relief",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "أشهر غلطة نطق في الاقتصاد كله: حرف b في كلمة debt صامت تماماً! بنقولها DET مش deb-t! وكمان في debtor حرف b صامت: DET-er! وre-LIEF الضغطة على المقطع التاني، وSOV-er-eign الـ g صامتة.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 721.63,
+      "endSec": 737.42,
+      "termId": "debt-relief",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "مهنياً في البيانات الرسمية استخدم تعبيرات دقيقة زي negotiate debt relief أو qualify for debt relief. يلا اختموا الوحدة التانية بترديد الجملة دي بثقة: Creditors agreed on debt relief to free up funds for economic recovery.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 737.42,
+      "endSec": 756.39,
+      "termId": "debt-relief",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "تدريب الترديد",
+      "text": "ردّد: Creditors agreed on debt relief to free up funds for economic recovery.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 3,
+      "startSec": 756.39,
+      "endSec": 759.39,
+      "termId": "debt-relief",
+      "phase": "repeat"
+    }
+  ]
+}

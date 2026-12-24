@@ -1254,7 +1254,7 @@ export const PanoramicTermViewer: React.FC<PanoramicTermViewerProps> = ({
               </div>
 
               <p
-                dir={currentLine?.phase === 'reading' ? 'ltr' : 'rtl'}
+                dir={currentLine?.phase === 'reading' && !currentLine?.isRepeatCue ? 'ltr' : 'rtl'}
                 className="text-sm sm:text-lg leading-relaxed font-medium"
               >
                 {lineWords.map((word, wIdx) => {

@@ -659,6 +659,12 @@ export const POL_ECON_PRESS_TEMPLATES: PressTemplateItem[] = [
     ar: 'يسّر وسيط محايد المحادثات ليتمكن الطرفان من التوصل إلى حل وسط.',
   },
   {
+    id: 'tpl-cbms',
+    labelAr: 'إجراءات بناء الثقة (CBMs)',
+    en: 'Both sides agreed on confidence-building measures, including establishing hotlines.',
+    ar: 'اتفق الطرفان على إجراءات لبناء الثقة، من بينها إنشاء خطوط ساخنة.',
+  },
+  {
     id: 'tpl-verification',
     labelAr: 'الالتزام والتحقق الدولي',
     en: 'An independent verification mechanism will monitor compliance with the deal.',

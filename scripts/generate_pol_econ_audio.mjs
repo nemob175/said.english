@@ -212,7 +212,8 @@ async function generateReadingWav(term) {
   const style =
     'Speak as a vivid, calm, authoritative international news broadcaster and English professor. Read slowly, clearly, and warmly with natural pauses at ellipses so Political Science students can absorb pronunciation and word stress.';
 
-  for (let attempt = 1; attempt <= 3; attempt++) {
+  const maxAttempts = 4;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
       const interaction = await audioAi.interactions.create({
         model: 'gemini-3.8-flash-lite-tts',
@@ -238,8 +239,10 @@ async function generateReadingWav(term) {
       console.log(`  OK (${getDurationSec(outWav).toFixed(2)}s)`);
       return outWav;
     } catch (err) {
-      console.warn(`  reading attempt ${attempt} failed:`, err?.message || err);
-      if (attempt < 3) await sleep(2000 * attempt);
+      const msg = String(err?.message || err);
+      const is429 = /429|Rate limit|RESOURCE_EXHAUSTED|quota/i.test(msg);
+      console.warn(`  reading attempt ${attempt} failed:`, msg.slice(0, 220));
+      if (attempt < maxAttempts) await sleep(is429 ? 25000 : 2500 * attempt);
       else throw err;
     }
   }
@@ -268,7 +271,8 @@ async function generateDialogueWav(term) {
     ],
   }));
 
-  for (let attempt = 1; attempt <= 3; attempt++) {
+  const maxAttempts = 4;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
       const interaction = await audioAi.interactions.create({
         model: 'gemini-3.8-flash-tts',
@@ -293,8 +297,10 @@ async function generateDialogueWav(term) {
       console.log(`  OK (${getDurationSec(outWav).toFixed(2)}s)`);
       return outWav;
     } catch (err) {
-      console.warn(`  dialogue attempt ${attempt} failed:`, err?.message || err);
-      if (attempt < 3) await sleep(2500 * attempt);
+      const msg = String(err?.message || err);
+      const is429 = /429|Rate limit|RESOURCE_EXHAUSTED|quota/i.test(msg);
+      console.warn(`  dialogue attempt ${attempt} failed:`, msg.slice(0, 220));
+      if (attempt < maxAttempts) await sleep(is429 ? 25000 : 3000 * attempt);
       else throw err;
     }
   }
@@ -321,7 +327,94 @@ function distributeLineTimings(lines, blockStart, blockEnd) {
   });
 }
 
+function extractWavSlice(inputPath, startSec, endSec, outWavPath) {
+  execFileSync('ffmpeg', [
+    '-y',
+    '-i', inputPath,
+    '-ss', String(startSec),
+    '-to', String(endSec),
+    '-ar', '24000',
+    '-ac', '1',
+    '-sample_fmt', 's16',
+    outWavPath,
+  ], { stdio: 'ignore' });
+}
+
+function seedExistingSlicesFromMaster() {
+  const masterMp3 = path.join(OUT_DIR, 'unit1-full.mp3');
+  if (!fs.existsSync(masterMp3) || !fs.existsSync(TIMINGS_PATH)) return;
+
+  let existingTimings;
+  try {
+    existingTimings = JSON.parse(fs.readFileSync(TIMINGS_PATH, 'utf8'));
+  } catch {
+    return;
+  }
+  const termTimings = existingTimings?.terms || {};
+
+  for (const term of TERMS) {
+    const t = termTimings[term.id];
+    if (!t) continue;
+
+    const readWav = path.join(TMP_DIR, `${term.id}-reading.wav`);
+    if (
+      (!fs.existsSync(readWav) || fs.statSync(readWav).size <= 2000) &&
+      typeof t.readingStartSec === 'number' &&
+      typeof t.readingEndSec === 'number' &&
+      t.readingEndSec - t.readingStartSec > 1.0
+    ) {
+      extractWavSlice(masterMp3, t.readingStartSec, t.readingEndSec, readWav);
+      console.log(`[preserved] reading ${term.id} (${(t.readingEndSec - t.readingStartSec).toFixed(2)}s)`);
+    }
+
+    const dialWav = path.join(TMP_DIR, `${term.id}-dialogue.wav`);
+    if (
+      (!fs.existsSync(dialWav) || fs.statSync(dialWav).size <= 2000) &&
+      typeof t.dialogueStartSec === 'number' &&
+      typeof t.dialogueEndSec === 'number' &&
+      t.dialogueEndSec - t.dialogueStartSec > 1.0
+    ) {
+      extractWavSlice(masterMp3, t.dialogueStartSec, t.dialogueEndSec, dialWav);
+      console.log(`[preserved] dialogue ${term.id} (${(t.dialogueEndSec - t.dialogueStartSec).toFixed(2)}s)`);
+    }
+  }
+}
+
+function updateQuizClipTimings(timings) {
+  const quizzesPath = path.resolve('src/data/quizzesData.ts');
+  if (!fs.existsSync(quizzesPath)) return;
+  const map = [
+    { id: 'pe-ls-1', termId: 'ceasefire', windowSec: 7.5 },
+    { id: 'pe-ls-2', termId: 'peace-summit', windowSec: 7.75 },
+    { id: 'pe-ls-3', termId: 'mediation', windowSec: 7.32 },
+    { id: 'pe-ls-4', termId: 'cbms', windowSec: 8.72 },
+    { id: 'pe-ls-5', termId: 'verification-mechanism', windowSec: 8.47 },
+  ];
+  let content = fs.readFileSync(quizzesPath, 'utf8');
+  let changed = false;
+  for (const item of map) {
+    const t = timings.terms[item.termId];
+    if (!t) continue;
+    const start = Number(t.readingStartSec.toFixed(2));
+    const end = Number((t.readingStartSec + item.windowSec).toFixed(2));
+    const re = new RegExp(
+      `(id:\\s*'${item.id}'[\\s\\S]*?clipStart:\\s*)[0-9.]+(,[\\s\\S]*?clipEnd:\\s*)[0-9.]+`
+    );
+    const next = content.replace(re, `$1${start}$2${end}`);
+    if (next !== content) {
+      content = next;
+      changed = true;
+    }
+  }
+  if (changed) {
+    fs.writeFileSync(quizzesPath, content);
+    console.log('[synced] Updated listening clip timestamps in src/data/quizzesData.ts');
+  }
+}
+
 async function main() {
+  seedExistingSlicesFromMaster();
+
   const chimeSoftWav = path.join(TMP_DIR, 'chime-soft.wav');
   const chimeTermWav = path.join(TMP_DIR, 'chime-term.wav');
   const silShort = path.join(TMP_DIR, 'sil-0.6.wav');
@@ -454,6 +547,7 @@ async function main() {
   const actualDuration = getDurationSec(finalMp3);
   timings.totalDurationSec = Number(actualDuration.toFixed(2));
   fs.writeFileSync(TIMINGS_PATH, JSON.stringify(timings, null, 2));
+  updateQuizClipTimings(timings);
 
   console.log(`\nDONE! Generated ${finalMp3}`);
   console.log(`Size: ${(fs.statSync(finalMp3).size / (1024 * 1024)).toFixed(2)} MB`);

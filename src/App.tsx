@@ -1027,9 +1027,9 @@ export default function App() {
                 <div className="lg:col-span-7 p-6 lg:p-9 flex flex-col justify-between">
                   <div>
                     <div className="text-xs text-slate-500 mb-2 flex flex-wrap items-center gap-2">
-                      <span className="font-bold text-teal-800">الكورس الثالث · جديد أوفلاين</span>
+                      <span className="font-bold text-teal-800">الكورس الثالث · وحدتان أوفلاين</span>
                       <span aria-hidden="true">·</span>
-                      <span>الوحدة الأولى · 5 مصطلحات تأسيسية</span>
+                      <span>10 مصطلحات سياسية واقتصادية</span>
                     </div>
                     <h2 className="text-2xl font-extrabold text-slate-900 mb-2 [text-wrap:balance]">
                       دورة المصطلحات السياسية والاقتصادية
@@ -1042,11 +1042,9 @@ export default function App() {
 
                   <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-200">
                     <div className="text-xs text-slate-600 flex items-center gap-3">
-                      <span>Ceasefire</span>
+                      <span>الوحدة 1: التهدئة والسلام</span>
                       <span aria-hidden="true">·</span>
-                      <span>Peace summit</span>
-                      <span aria-hidden="true">·</span>
-                      <span>Mediation · CBMs</span>
+                      <span>الوحدة 2: إعادة الإعمار والتمويل</span>
                     </div>
                     <a
                       href={routeToPath({ view: 'course-political-economy', termId: null })}
@@ -1622,7 +1620,7 @@ export default function App() {
               )
             }
             onOpenQuiz={handleOpenQuiz}
-            quizBestScore={quizBestScores['political-economy-unit1']}
+            quizBestScores={quizBestScores}
             onTrackClick={(itemId) => handleTrackClick(itemId)}
           />
         )}
