@@ -40,11 +40,23 @@ import {
   POL_ECON_U3_TERMS,
   POL_ECON_U3_TOTAL_DURATION,
 } from '../data/politicalEconomyUnit3Data';
+import {
+  POL_ECON_U4_AUDIO_PATH,
+  POL_ECON_U4_PRESS_TEMPLATES,
+  POL_ECON_U4_TERMS,
+  POL_ECON_U4_TOTAL_DURATION,
+} from '../data/politicalEconomyUnit4Data';
+import {
+  POL_ECON_U5_AUDIO_PATH,
+  POL_ECON_U5_PRESS_TEMPLATES,
+  POL_ECON_U5_TERMS,
+  POL_ECON_U5_TOTAL_DURATION,
+} from '../data/politicalEconomyUnit5Data';
 import { downloadAudioAtSpeed } from '../lib/audioSpeedExport';
 import { computeWordRanges, findActiveLineIndex } from '../lib/scriptSync';
 import { PanoramicTermViewer } from './PanoramicTermViewer';
 
-type PolEconUnitId = 'unit1' | 'unit2' | 'unit3';
+type PolEconUnitId = 'unit1' | 'unit2' | 'unit3' | 'unit4' | 'unit5';
 
 interface PolEconUnitConfig {
   id: PolEconUnitId;
@@ -121,11 +133,51 @@ const POL_ECON_UNITS: Record<PolEconUnitId, PolEconUnitConfig> = {
     terms: POL_ECON_U3_TERMS,
     pressTemplates: POL_ECON_U3_PRESS_TEMPLATES,
   },
+  unit4: {
+    id: 'unit4',
+    badgeAr: 'الوحدة الرابعة',
+    rangeAr: 'المصطلحات 18 – 23',
+    titleAr: 'استدامة الدين والاستثمار وسيادة القانون والتضخم',
+    subtitleAr: '6 مصطلحات من الصفحة الثانية',
+    overviewDescAr:
+      'استدامة الدين، الاستثمار الأجنبي المباشر، سيادة القانون، دعم ميزان المدفوعات، الاستقرار الكلي للاقتصاد، والتضخم — مقطع صوتي واحد مجمّع يبدأ بنص الصفحة ثم الشرح والترجمات.',
+    audioLabelAr: 'المقطع الرئيسي المجمّع — الوحدة الرابعة (المصطلحات 18 – 23)',
+    exportName: 'political-economy-unit4',
+    quizId: 'political-economy-unit4',
+    quizDescAr:
+      'اختبار سريع بـ 5 نماذج متجددة حول مصطلحات الوحدة الرابعة (من 18 إلى 23) من نص الصفحة الثانية.',
+    audioPath: POL_ECON_U4_AUDIO_PATH,
+    totalDuration: POL_ECON_U4_TOTAL_DURATION,
+    supportsPanorama: false,
+    terms: POL_ECON_U4_TERMS,
+    pressTemplates: POL_ECON_U4_PRESS_TEMPLATES,
+  },
+  unit5: {
+    id: 'unit5',
+    badgeAr: 'الوحدة الخامسة',
+    rangeAr: 'المصطلحات 24 – 29',
+    titleAr: 'العجز المالي والتحويلات والمشتريات والشفافية',
+    subtitleAr: '6 مصطلحات من الصفحة الثانية',
+    overviewDescAr:
+      'العجز المالي، تحويلات العاملين بالخارج، شروط المساعدات، الشراكة بين القطاعين العام والخاص، المشتريات والتوريد، والشفافية — مقطع صوتي واحد مجمّع يبدأ بنص الصفحة ثم الشرح والترجمات.',
+    audioLabelAr: 'المقطع الرئيسي المجمّع — الوحدة الخامسة (المصطلحات 24 – 29)',
+    exportName: 'political-economy-unit5',
+    quizId: 'political-economy-unit5',
+    quizDescAr:
+      'اختبار سريع بـ 5 نماذج متجددة حول مصطلحات الوحدة الخامسة (من 24 إلى 29) من نص الصفحة الثانية.',
+    audioPath: POL_ECON_U5_AUDIO_PATH,
+    totalDuration: POL_ECON_U5_TOTAL_DURATION,
+    supportsPanorama: false,
+    terms: POL_ECON_U5_TERMS,
+    pressTemplates: POL_ECON_U5_PRESS_TEMPLATES,
+  },
 };
 
 const UNIT1_TERM_IDS = new Set(POL_ECON_TERMS.map((t) => t.id));
 const UNIT2_TERM_IDS = new Set(POL_ECON_U2_TERMS.map((t) => t.id));
 const UNIT3_TERM_IDS = new Set(POL_ECON_U3_TERMS.map((t) => t.id));
+const UNIT4_TERM_IDS = new Set(POL_ECON_U4_TERMS.map((t) => t.id));
+const UNIT5_TERM_IDS = new Set(POL_ECON_U5_TERMS.map((t) => t.id));
 
 interface PoliticalEconomyCourseViewProps {
   activeTermSlug: string | null;
@@ -151,6 +203,10 @@ function resolveUnitFromSlug(slug: string | null): PolEconUnitId | null {
   if (slug === 'unit1') return 'unit1';
   if (slug === 'unit2') return 'unit2';
   if (slug === 'unit3') return 'unit3';
+  if (slug === 'unit4') return 'unit4';
+  if (slug === 'unit5') return 'unit5';
+  if (UNIT5_TERM_IDS.has(slug)) return 'unit5';
+  if (UNIT4_TERM_IDS.has(slug)) return 'unit4';
   if (UNIT3_TERM_IDS.has(slug)) return 'unit3';
   if (UNIT2_TERM_IDS.has(slug)) return 'unit2';
   if (UNIT1_TERM_IDS.has(slug)) return 'unit1';
@@ -159,7 +215,13 @@ function resolveUnitFromSlug(slug: string | null): PolEconUnitId | null {
 
 function isTermSlug(slug: string | null): boolean {
   if (!slug) return false;
-  return UNIT1_TERM_IDS.has(slug) || UNIT2_TERM_IDS.has(slug) || UNIT3_TERM_IDS.has(slug);
+  return (
+    UNIT1_TERM_IDS.has(slug) ||
+    UNIT2_TERM_IDS.has(slug) ||
+    UNIT3_TERM_IDS.has(slug) ||
+    UNIT4_TERM_IDS.has(slug) ||
+    UNIT5_TERM_IDS.has(slug)
+  );
 }
 
 export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProps> = ({
@@ -467,7 +529,7 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
                 Political &amp; Economic Terminology
               </p>
               <p className="text-xs text-slate-200">
-                3 وحدات متاحة · المصطلحات 1 – 17
+                5 وحدات متاحة · المصطلحات 1 – 29
               </p>
             </div>
           </div>
@@ -510,8 +572,8 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {(['unit1', 'unit2', 'unit3'] as PolEconUnitId[]).map((uid) => {
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {(['unit1', 'unit2', 'unit3', 'unit4', 'unit5'] as PolEconUnitId[]).map((uid) => {
               const unit = POL_ECON_UNITS[uid];
               const score = quizBestScores?.[unit.quizId];
               return (
@@ -564,7 +626,7 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
         </section>
 
         <div className="mt-10 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
-          <p>قريباً: الوحدة الرابعة (المصطلحات 18 وما بعدها من الورقة المرجعية).</p>
+          <p>قريباً: الوحدة السادسة (المصطلحات 30 – 35 من الصفحة الثانية).</p>
           <button
             type="button"
             onClick={onNavigateCourses}
@@ -660,7 +722,7 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
             {activeUnit.titleAr}
           </h1>
           <p className="text-sm text-slate-600 leading-relaxed max-w-2xl">
-            {activeUnit.id === 'unit2' || activeUnit.id === 'unit3'
+            {activeUnit.id !== 'unit1'
               ? `مقطع صوتي واحد مجمّع يبدأ بنص الورقة المرجعية لكل مصطلح (${activeUnit.rangeAr}) ثم الشرح، الترجمات، المشتقات، والترديد.`
               : 'مقطع صوتي واحد مجمّع مع القراءة المتأنية، الحوار التوضيحي، المشتقات، والتدريب على النطق.'}
           </p>

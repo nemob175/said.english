@@ -1,0 +1,954 @@
+{
+  "audioPath": "/media/political-economy/unit5-full.mp3",
+  "totalDurationSec": 514.13,
+  "terms": {
+    "fiscal-deficit": {
+      "startSec": 0,
+      "endSec": 98.41,
+      "readingStartSec": 0,
+      "readingEndSec": 19.36,
+      "dialogueStartSec": 23.81,
+      "dialogueEndSec": 95.61,
+      "questionTriggerSec": 98.41,
+      "lines": [
+        {
+          "speaker": "نص الورقة",
+          "text": "Fiscal deficit.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 0,
+          "endSec": 2.94,
+          "termId": "fiscal-deficit",
+          "phase": "reading"
+        },
+        {
+          "speaker": "نص الورقة",
+          "text": "The gap when a government’s total expenditures exceed its revenues, excluding borrowing.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 2.94,
+          "endSec": 11.6,
+          "termId": "fiscal-deficit",
+          "phase": "reading"
+        },
+        {
+          "speaker": "القراءة",
+          "text": "ردّد معي: Fiscal deficit — expenditures exceed revenues, excluding borrowing.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.6,
+          "startSec": 11.6,
+          "endSec": 19.36,
+          "termId": "fiscal-deficit",
+          "phase": "reading"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "أهلاً بيكم في الوحدة الخامسة من قاموس المصطلحات السياسية والاقتصادية، المصطلحات من أربعة وعشرين لتسعة وعشرين من الصفحة التانية! نبدأ بالمصطلح الأربعة وعشرين بالنص: Fiscal deficit — عجز مالي. يعني The gap when a government's total expenditures exceed its revenues, excluding borrowing.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 23.81,
+          "endSec": 46.42,
+          "termId": "fiscal-deficit",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "الترجمة الدقيقة: الفجوة التي تنشأ عندما تتجاوز إجمالي نفقات الحكومة إيراداتها، باستثناء الاقتراض. In simple English, the government spends more than it collects in taxes and other income, before counting borrowed money.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 46.42,
+          "endSec": 64.16,
+          "termId": "fiscal-deficit",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "المشتقات والمفردات: fiscal مالي أو متعلق بالموازنة العامة، expenditure نفقات أو إنفاق، exceed يتجاوز أو يفوق، revenue إيرادات، وexclude يستثني عكسها include يشمل، وborrowing الاقتراض.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 64.16,
+          "endSec": 79.21,
+          "termId": "fiscal-deficit",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "في النطق: FIS-cal الضغطة على FIS، وDEF-i-cit الضغطة على DEF، وex-PEN-di-tures الضغطة على PEN، وREV-e-nues الضغطة على REV. وفي الأخبار الاقتصادية بنقول narrow the fiscal deficit يعني تقليص العجز المالي.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 79.21,
+          "endSec": 95.61,
+          "termId": "fiscal-deficit",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "تدريب الترديد",
+          "text": "ردّد: The government announced plans to narrow the fiscal deficit.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.8,
+          "startSec": 95.61,
+          "endSec": 98.41,
+          "termId": "fiscal-deficit",
+          "phase": "repeat"
+        }
+      ]
+    },
+    "remittances": {
+      "startSec": 100.61,
+      "endSec": 187.62,
+      "readingStartSec": 100.61,
+      "readingEndSec": 118.19,
+      "dialogueStartSec": 122.64,
+      "dialogueEndSec": 184.82,
+      "questionTriggerSec": 187.62,
+      "lines": [
+        {
+          "speaker": "نص الورقة",
+          "text": "Remittances.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 100.61,
+          "endSec": 103.27,
+          "termId": "remittances",
+          "phase": "reading"
+        },
+        {
+          "speaker": "نص الورقة",
+          "text": "Money sent by citizens working abroad to their families at home, often a key source of foreign currency.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 103.27,
+          "endSec": 112.28,
+          "termId": "remittances",
+          "phase": "reading"
+        },
+        {
+          "speaker": "القراءة",
+          "text": "ردّد معي: Remittances — money sent by citizens working abroad.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.6,
+          "startSec": 112.28,
+          "endSec": 118.19,
+          "termId": "remittances",
+          "phase": "reading"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "المصطلح الخمسة وعشرين في الورقة هو: Remittances — تحويلات العاملين بالخارج. ونصه بالظبط: Money sent by citizens working abroad to their families at home, often a key source of foreign currency.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 122.64,
+          "endSec": 138.13,
+          "termId": "remittances",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "الترجمة العربية: الأموال التي يرسلها المواطنون العاملون في الخارج إلى أسرهم في الوطن، وغالباً ما تكون مصدراً رئيسياً للعملة الأجنبية. In simple English, when people work overseas and send part of their salary back home, that flow is called remittances.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 138.13,
+          "endSec": 157.95,
+          "termId": "remittances",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "المشتقات والمفردات: remit يحوّل مالاً أو يرسل، remittance تحويلة مالية، citizen مواطن، abroad في الخارج، source مصدر، وforeign currency العملة الأجنبية.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 157.95,
+          "endSec": 170.43,
+          "termId": "remittances",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "في النطق: re-MIT-tan-ces الضغطة على المقطع التاني MIT، وانتبه إن حرف g في foreign صامت: FOR-in. وفي تقارير البنك المركزي بنقول remittance inflows تدفقات تحويلات العاملين بالخارج.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 170.43,
+          "endSec": 184.82,
+          "termId": "remittances",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "تدريب الترديد",
+          "text": "ردّد: Remittances are a key source of foreign currency for the economy.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.8,
+          "startSec": 184.82,
+          "endSec": 187.62,
+          "termId": "remittances",
+          "phase": "repeat"
+        }
+      ]
+    },
+    "aid-conditionality": {
+      "startSec": 189.82,
+      "endSec": 289.34,
+      "readingStartSec": 189.82,
+      "readingEndSec": 212.76,
+      "dialogueStartSec": 217.21,
+      "dialogueEndSec": 286.54,
+      "questionTriggerSec": 289.34,
+      "lines": [
+        {
+          "speaker": "نص الورقة",
+          "text": "Aid conditionality.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 189.82,
+          "endSec": 193.31,
+          "termId": "aid-conditionality",
+          "phase": "reading"
+        },
+        {
+          "speaker": "نص الورقة",
+          "text": "Requirements imposed by donors, such as policy reforms, in exchange for financial assistance or aid.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 193.31,
+          "endSec": 204.45,
+          "termId": "aid-conditionality",
+          "phase": "reading"
+        },
+        {
+          "speaker": "القراءة",
+          "text": "ردّد معي: Aid conditionality — requirements imposed by donors for aid.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.6,
+          "startSec": 204.45,
+          "endSec": 212.76,
+          "termId": "aid-conditionality",
+          "phase": "reading"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "المصطلح الستة وعشرين في الورقة هو: Aid conditionality — شروط المساعدات. والنص الأولي: Requirements imposed by donors, such as policy reforms, in exchange for financial assistance or aid.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 217.21,
+          "endSec": 234.21,
+          "termId": "aid-conditionality",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "الترجمة الدقيقة: متطلبات يفرضها المانحون، مثل إصلاحات في السياسات، مقابل تقديم المساعدات أو الدعم المالي. In plain English, donors say: we will provide the funding if you agree to carry out specific reforms.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 234.21,
+          "endSec": 252.96,
+          "termId": "aid-conditionality",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "المشتقات المهمة: condition شرط، conditional مشروط، conditionality المشروطية أو فرض الشروط، require يتطلب، requirement متطلب، impose يفرض، وpolicy reforms إصلاحات في السياسات.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 252.96,
+          "endSec": 268.96,
+          "termId": "aid-conditionality",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "في النطق: con-di-tion-AL-i-ty الضغطة الأساسية على AL، وre-QUIRE-ments الضغطة على QUIRE، وim-POSED الضغطة على المقطع التاني. والتعبير المتلازم الشائع في الأخبار هو in exchange for يعني في مقابل.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 268.96,
+          "endSec": 286.54,
+          "termId": "aid-conditionality",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "تدريب الترديد",
+          "text": "ردّد: Donors linked the funding package to strict aid conditionality.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.8,
+          "startSec": 286.54,
+          "endSec": 289.34,
+          "termId": "aid-conditionality",
+          "phase": "repeat"
+        }
+      ]
+    },
+    "public-private-partnership": {
+      "startSec": 291.54,
+      "endSec": 389.7,
+      "readingStartSec": 291.54,
+      "readingEndSec": 314.75,
+      "dialogueStartSec": 319.2,
+      "dialogueEndSec": 386.9,
+      "questionTriggerSec": 389.7,
+      "lines": [
+        {
+          "speaker": "نص الورقة",
+          "text": "Public–private partnership (PPP).",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 291.54,
+          "endSec": 295.89,
+          "termId": "public-private-partnership",
+          "phase": "reading"
+        },
+        {
+          "speaker": "نص الورقة",
+          "text": "A cooperative arrangement between government and private companies to finance, build, or manage projects.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 295.89,
+          "endSec": 306.39,
+          "termId": "public-private-partnership",
+          "phase": "reading"
+        },
+        {
+          "speaker": "القراءة",
+          "text": "ردّد معي: Public–private partnership (PPP) — finance, build, or manage projects.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.6,
+          "startSec": 306.39,
+          "endSec": 314.75,
+          "termId": "public-private-partnership",
+          "phase": "reading"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "المصطلح السبعة وعشرين في الورقة هو: Public-private partnership واختصاره PPP — شراكة بين القطاعين العام والخاص. والتعريف بالنص: A cooperative arrangement between government and private companies to finance, build, or manage projects.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 319.2,
+          "endSec": 338.01,
+          "termId": "public-private-partnership",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "الترجمة العربية: ترتيب تعاوني بين الحكومة والشركات الخاصة لتمويل المشاريع أو بنائها أو إدارتها. In simple English, the public sector and private firms team up to deliver big projects like roads, hospitals, or power plants.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 338.01,
+          "endSec": 356.06,
+          "termId": "public-private-partnership",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "المشتقات والمفردات: cooperate يتعاون، cooperative تعاوني، arrange يرتب، arrangement ترتيب أو اتفاق، partner شريك، partnership شراكة، finance يموّل، وmanage يدير.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 356.06,
+          "endSec": 369.52,
+          "termId": "public-private-partnership",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "في النطق: PUB-lic PRI-vate PART-ner-ship، وحروف الاختصار PPP بتتنطق منفصلة P-P-P. وكلمة cooperative الضغطة على OP: co-OP-er-a-tive. ومهنياً في التقارير بنقول PPP project أو PPP framework إطار الشراكة بين القطاعين.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 369.52,
+          "endSec": 386.9,
+          "termId": "public-private-partnership",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "تدريب الترديد",
+          "text": "ردّد: The new bridge will be built through a public-private partnership.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.8,
+          "startSec": 386.9,
+          "endSec": 389.7,
+          "termId": "public-private-partnership",
+          "phase": "repeat"
+        }
+      ]
+    },
+    "procurement": {
+      "startSec": 391.9,
+      "endSec": 484.39,
+      "readingStartSec": 391.9,
+      "readingEndSec": 410.67,
+      "dialogueStartSec": 415.12,
+      "dialogueEndSec": 481.59,
+      "questionTriggerSec": 484.39,
+      "lines": [
+        {
+          "speaker": "نص الورقة",
+          "text": "Procurement.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 391.9,
+          "endSec": 394.46,
+          "termId": "procurement",
+          "phase": "reading"
+        },
+        {
+          "speaker": "نص الورقة",
+          "text": "The official process of acquiring goods and services, especially by governments, regulated by laws and oversight rules.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 394.46,
+          "endSec": 404.2,
+          "termId": "procurement",
+          "phase": "reading"
+        },
+        {
+          "speaker": "القراءة",
+          "text": "ردّد معي: Procurement — official process of acquiring goods and services.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.6,
+          "startSec": 404.2,
+          "endSec": 410.67,
+          "termId": "procurement",
+          "phase": "reading"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "المصطلح التمانية وعشرين في الورقة هو: Procurement — المشتريات أو التوريد. ونصه بالظبط: The official process of acquiring goods and services, especially by governments, regulated by laws and oversight rules.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 415.12,
+          "endSec": 431.87,
+          "termId": "procurement",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "الترجمة الدقيقة: العملية الرسمية لشراء أو اقتناء السلع والخدمات، وخاصة من قِبل الحكومات، والتي تُنظَّم بموجب قوانين وقواعد رقابية. In simple English, it is the formal, legal way a ministry or organization buys what it needs.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 431.87,
+          "endSec": 449.96,
+          "termId": "procurement",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "المشتقات المهمة: procure يشتري رسمياً أو يؤمّن، procurement المشتريات والتوريد، acquire يقتني أو يحصل على، regulate ينظّم، oversight رقابة أو إشراف، وpublic procurement المشتريات الحكومية.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 449.96,
+          "endSec": 465.37,
+          "termId": "procurement",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "في النطق: pro-CURE-ment الضغطة على CURE في النص، وac-QUIR-ing الضغطة على QUIR، وO-ver-sight الضغطة على أول مقطع O. وفي تقارير الحوكمة دايماً بنسمع transparent procurement يعني توريد أو مشتريات شفافة.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 465.37,
+          "endSec": 481.59,
+          "termId": "procurement",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "تدريب الترديد",
+          "text": "ردّد: Public procurement must follow strict laws and oversight rules.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.8,
+          "startSec": 481.59,
+          "endSec": 484.39,
+          "termId": "procurement",
+          "phase": "repeat"
+        }
+      ]
+    },
+    "transparency": {
+      "startSec": 486.59,
+      "endSec": 514.07,
+      "readingStartSec": 486.59,
+      "readingEndSec": 506.82,
+      "dialogueStartSec": 511.27,
+      "dialogueEndSec": 511.27,
+      "questionTriggerSec": 514.07,
+      "lines": [
+        {
+          "speaker": "نص الورقة",
+          "text": "Transparency.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 486.59,
+          "endSec": 489.54,
+          "termId": "transparency",
+          "phase": "reading"
+        },
+        {
+          "speaker": "نص الورقة",
+          "text": "The practice of conducting activities and decisions openly, allowing information access and accountability.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 489.54,
+          "endSec": 499.78,
+          "termId": "transparency",
+          "phase": "reading"
+        },
+        {
+          "speaker": "القراءة",
+          "text": "ردّد معي: Transparency — conducting activities and decisions openly.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.6,
+          "startSec": 499.78,
+          "endSec": 506.82,
+          "termId": "transparency",
+          "phase": "reading"
+        },
+        {
+          "speaker": "تدريب الترديد",
+          "text": "ردّد: Greater transparency builds public trust and accountability.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.8,
+          "startSec": 511.27,
+          "endSec": 514.07,
+          "termId": "transparency",
+          "phase": "repeat"
+        }
+      ]
+    }
+  },
+  "allLines": [
+    {
+      "speaker": "نص الورقة",
+      "text": "Fiscal deficit.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 0,
+      "endSec": 2.94,
+      "termId": "fiscal-deficit",
+      "phase": "reading"
+    },
+    {
+      "speaker": "نص الورقة",
+      "text": "The gap when a government’s total expenditures exceed its revenues, excluding borrowing.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 2.94,
+      "endSec": 11.6,
+      "termId": "fiscal-deficit",
+      "phase": "reading"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "ردّد معي: Fiscal deficit — expenditures exceed revenues, excluding borrowing.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.6,
+      "startSec": 11.6,
+      "endSec": 19.36,
+      "termId": "fiscal-deficit",
+      "phase": "reading"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "أهلاً بيكم في الوحدة الخامسة من قاموس المصطلحات السياسية والاقتصادية، المصطلحات من أربعة وعشرين لتسعة وعشرين من الصفحة التانية! نبدأ بالمصطلح الأربعة وعشرين بالنص: Fiscal deficit — عجز مالي. يعني The gap when a government's total expenditures exceed its revenues, excluding borrowing.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 23.81,
+      "endSec": 46.42,
+      "termId": "fiscal-deficit",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "الترجمة الدقيقة: الفجوة التي تنشأ عندما تتجاوز إجمالي نفقات الحكومة إيراداتها، باستثناء الاقتراض. In simple English, the government spends more than it collects in taxes and other income, before counting borrowed money.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 46.42,
+      "endSec": 64.16,
+      "termId": "fiscal-deficit",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "المشتقات والمفردات: fiscal مالي أو متعلق بالموازنة العامة، expenditure نفقات أو إنفاق، exceed يتجاوز أو يفوق، revenue إيرادات، وexclude يستثني عكسها include يشمل، وborrowing الاقتراض.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 64.16,
+      "endSec": 79.21,
+      "termId": "fiscal-deficit",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "في النطق: FIS-cal الضغطة على FIS، وDEF-i-cit الضغطة على DEF، وex-PEN-di-tures الضغطة على PEN، وREV-e-nues الضغطة على REV. وفي الأخبار الاقتصادية بنقول narrow the fiscal deficit يعني تقليص العجز المالي.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 79.21,
+      "endSec": 95.61,
+      "termId": "fiscal-deficit",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "تدريب الترديد",
+      "text": "ردّد: The government announced plans to narrow the fiscal deficit.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.8,
+      "startSec": 95.61,
+      "endSec": 98.41,
+      "termId": "fiscal-deficit",
+      "phase": "repeat"
+    },
+    {
+      "speaker": "نص الورقة",
+      "text": "Remittances.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 100.61,
+      "endSec": 103.27,
+      "termId": "remittances",
+      "phase": "reading"
+    },
+    {
+      "speaker": "نص الورقة",
+      "text": "Money sent by citizens working abroad to their families at home, often a key source of foreign currency.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 103.27,
+      "endSec": 112.28,
+      "termId": "remittances",
+      "phase": "reading"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "ردّد معي: Remittances — money sent by citizens working abroad.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.6,
+      "startSec": 112.28,
+      "endSec": 118.19,
+      "termId": "remittances",
+      "phase": "reading"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "المصطلح الخمسة وعشرين في الورقة هو: Remittances — تحويلات العاملين بالخارج. ونصه بالظبط: Money sent by citizens working abroad to their families at home, often a key source of foreign currency.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 122.64,
+      "endSec": 138.13,
+      "termId": "remittances",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "الترجمة العربية: الأموال التي يرسلها المواطنون العاملون في الخارج إلى أسرهم في الوطن، وغالباً ما تكون مصدراً رئيسياً للعملة الأجنبية. In simple English, when people work overseas and send part of their salary back home, that flow is called remittances.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 138.13,
+      "endSec": 157.95,
+      "termId": "remittances",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "المشتقات والمفردات: remit يحوّل مالاً أو يرسل، remittance تحويلة مالية، citizen مواطن، abroad في الخارج، source مصدر، وforeign currency العملة الأجنبية.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 157.95,
+      "endSec": 170.43,
+      "termId": "remittances",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "في النطق: re-MIT-tan-ces الضغطة على المقطع التاني MIT، وانتبه إن حرف g في foreign صامت: FOR-in. وفي تقارير البنك المركزي بنقول remittance inflows تدفقات تحويلات العاملين بالخارج.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 170.43,
+      "endSec": 184.82,
+      "termId": "remittances",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "تدريب الترديد",
+      "text": "ردّد: Remittances are a key source of foreign currency for the economy.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.8,
+      "startSec": 184.82,
+      "endSec": 187.62,
+      "termId": "remittances",
+      "phase": "repeat"
+    },
+    {
+      "speaker": "نص الورقة",
+      "text": "Aid conditionality.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 189.82,
+      "endSec": 193.31,
+      "termId": "aid-conditionality",
+      "phase": "reading"
+    },
+    {
+      "speaker": "نص الورقة",
+      "text": "Requirements imposed by donors, such as policy reforms, in exchange for financial assistance or aid.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 193.31,
+      "endSec": 204.45,
+      "termId": "aid-conditionality",
+      "phase": "reading"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "ردّد معي: Aid conditionality — requirements imposed by donors for aid.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.6,
+      "startSec": 204.45,
+      "endSec": 212.76,
+      "termId": "aid-conditionality",
+      "phase": "reading"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "المصطلح الستة وعشرين في الورقة هو: Aid conditionality — شروط المساعدات. والنص الأولي: Requirements imposed by donors, such as policy reforms, in exchange for financial assistance or aid.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 217.21,
+      "endSec": 234.21,
+      "termId": "aid-conditionality",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "الترجمة الدقيقة: متطلبات يفرضها المانحون، مثل إصلاحات في السياسات، مقابل تقديم المساعدات أو الدعم المالي. In plain English, donors say: we will provide the funding if you agree to carry out specific reforms.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 234.21,
+      "endSec": 252.96,
+      "termId": "aid-conditionality",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "المشتقات المهمة: condition شرط، conditional مشروط، conditionality المشروطية أو فرض الشروط، require يتطلب، requirement متطلب، impose يفرض، وpolicy reforms إصلاحات في السياسات.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 252.96,
+      "endSec": 268.96,
+      "termId": "aid-conditionality",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "في النطق: con-di-tion-AL-i-ty الضغطة الأساسية على AL، وre-QUIRE-ments الضغطة على QUIRE، وim-POSED الضغطة على المقطع التاني. والتعبير المتلازم الشائع في الأخبار هو in exchange for يعني في مقابل.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 268.96,
+      "endSec": 286.54,
+      "termId": "aid-conditionality",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "تدريب الترديد",
+      "text": "ردّد: Donors linked the funding package to strict aid conditionality.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.8,
+      "startSec": 286.54,
+      "endSec": 289.34,
+      "termId": "aid-conditionality",
+      "phase": "repeat"
+    },
+    {
+      "speaker": "نص الورقة",
+      "text": "Public–private partnership (PPP).",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 291.54,
+      "endSec": 295.89,
+      "termId": "public-private-partnership",
+      "phase": "reading"
+    },
+    {
+      "speaker": "نص الورقة",
+      "text": "A cooperative arrangement between government and private companies to finance, build, or manage projects.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 295.89,
+      "endSec": 306.39,
+      "termId": "public-private-partnership",
+      "phase": "reading"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "ردّد معي: Public–private partnership (PPP) — finance, build, or manage projects.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.6,
+      "startSec": 306.39,
+      "endSec": 314.75,
+      "termId": "public-private-partnership",
+      "phase": "reading"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "المصطلح السبعة وعشرين في الورقة هو: Public-private partnership واختصاره PPP — شراكة بين القطاعين العام والخاص. والتعريف بالنص: A cooperative arrangement between government and private companies to finance, build, or manage projects.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 319.2,
+      "endSec": 338.01,
+      "termId": "public-private-partnership",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "الترجمة العربية: ترتيب تعاوني بين الحكومة والشركات الخاصة لتمويل المشاريع أو بنائها أو إدارتها. In simple English, the public sector and private firms team up to deliver big projects like roads, hospitals, or power plants.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 338.01,
+      "endSec": 356.06,
+      "termId": "public-private-partnership",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "المشتقات والمفردات: cooperate يتعاون، cooperative تعاوني، arrange يرتب، arrangement ترتيب أو اتفاق، partner شريك، partnership شراكة، finance يموّل، وmanage يدير.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 356.06,
+      "endSec": 369.52,
+      "termId": "public-private-partnership",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "في النطق: PUB-lic PRI-vate PART-ner-ship، وحروف الاختصار PPP بتتنطق منفصلة P-P-P. وكلمة cooperative الضغطة على OP: co-OP-er-a-tive. ومهنياً في التقارير بنقول PPP project أو PPP framework إطار الشراكة بين القطاعين.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 369.52,
+      "endSec": 386.9,
+      "termId": "public-private-partnership",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "تدريب الترديد",
+      "text": "ردّد: The new bridge will be built through a public-private partnership.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.8,
+      "startSec": 386.9,
+      "endSec": 389.7,
+      "termId": "public-private-partnership",
+      "phase": "repeat"
+    },
+    {
+      "speaker": "نص الورقة",
+      "text": "Procurement.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 391.9,
+      "endSec": 394.46,
+      "termId": "procurement",
+      "phase": "reading"
+    },
+    {
+      "speaker": "نص الورقة",
+      "text": "The official process of acquiring goods and services, especially by governments, regulated by laws and oversight rules.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 394.46,
+      "endSec": 404.2,
+      "termId": "procurement",
+      "phase": "reading"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "ردّد معي: Procurement — official process of acquiring goods and services.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.6,
+      "startSec": 404.2,
+      "endSec": 410.67,
+      "termId": "procurement",
+      "phase": "reading"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "المصطلح التمانية وعشرين في الورقة هو: Procurement — المشتريات أو التوريد. ونصه بالظبط: The official process of acquiring goods and services, especially by governments, regulated by laws and oversight rules.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 415.12,
+      "endSec": 431.87,
+      "termId": "procurement",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "الترجمة الدقيقة: العملية الرسمية لشراء أو اقتناء السلع والخدمات، وخاصة من قِبل الحكومات، والتي تُنظَّم بموجب قوانين وقواعد رقابية. In simple English, it is the formal, legal way a ministry or organization buys what it needs.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 431.87,
+      "endSec": 449.96,
+      "termId": "procurement",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "المشتقات المهمة: procure يشتري رسمياً أو يؤمّن، procurement المشتريات والتوريد، acquire يقتني أو يحصل على، regulate ينظّم، oversight رقابة أو إشراف، وpublic procurement المشتريات الحكومية.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 449.96,
+      "endSec": 465.37,
+      "termId": "procurement",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "في النطق: pro-CURE-ment الضغطة على CURE في النص، وac-QUIR-ing الضغطة على QUIR، وO-ver-sight الضغطة على أول مقطع O. وفي تقارير الحوكمة دايماً بنسمع transparent procurement يعني توريد أو مشتريات شفافة.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 465.37,
+      "endSec": 481.59,
+      "termId": "procurement",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "تدريب الترديد",
+      "text": "ردّد: Public procurement must follow strict laws and oversight rules.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.8,
+      "startSec": 481.59,
+      "endSec": 484.39,
+      "termId": "procurement",
+      "phase": "repeat"
+    },
+    {
+      "speaker": "نص الورقة",
+      "text": "Transparency.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 486.59,
+      "endSec": 489.54,
+      "termId": "transparency",
+      "phase": "reading"
+    },
+    {
+      "speaker": "نص الورقة",
+      "text": "The practice of conducting activities and decisions openly, allowing information access and accountability.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 489.54,
+      "endSec": 499.78,
+      "termId": "transparency",
+      "phase": "reading"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "ردّد معي: Transparency — conducting activities and decisions openly.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.6,
+      "startSec": 499.78,
+      "endSec": 506.82,
+      "termId": "transparency",
+      "phase": "reading"
+    },
+    {
+      "speaker": "تدريب الترديد",
+      "text": "ردّد: Greater transparency builds public trust and accountability.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.8,
+      "startSec": 511.27,
+      "endSec": 514.07,
+      "termId": "transparency",
+      "phase": "repeat"
+    }
+  ]
+}

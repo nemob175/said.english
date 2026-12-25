@@ -45,6 +45,20 @@ const VALID_POL_ECON_TERMS = new Set<string>([
   'normalization',
   'sanctions-relief',
   'social-safety-nets',
+  'unit4',
+  'debt-sustainability',
+  'fdi',
+  'rule-of-law',
+  'balance-of-payments-support',
+  'macroeconomic-stabilisation',
+  'inflation',
+  'unit5',
+  'fiscal-deficit',
+  'remittances',
+  'aid-conditionality',
+  'public-private-partnership',
+  'procurement',
+  'transparency',
 ]);
 
 export function routeToPath(route: PageRoute, hash?: string): string {
@@ -169,6 +183,8 @@ export function getRouteDocumentTitle(route: PageRoute): string {
       if (route.termId === 'unit1') return `الوحدة الأولى — المصطلحات السياسية والاقتصادية | ${base}`;
       if (route.termId === 'unit2') return `الوحدة الثانية — المصطلحات السياسية والاقتصادية | ${base}`;
       if (route.termId === 'unit3') return `الوحدة الثالثة — المصطلحات السياسية والاقتصادية | ${base}`;
+      if (route.termId === 'unit4') return `الوحدة الرابعة — المصطلحات السياسية والاقتصادية | ${base}`;
+      if (route.termId === 'unit5') return `الوحدة الخامسة — المصطلحات السياسية والاقتصادية | ${base}`;
       return route.termId
         ? `المصطلحات السياسية والاقتصادية (${route.termId}) | ${base}`
         : `دورة المصطلحات السياسية والاقتصادية | ${base}`;

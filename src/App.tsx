@@ -1027,9 +1027,9 @@ export default function App() {
                 <div className="lg:col-span-7 p-6 lg:p-9 flex flex-col justify-between">
                   <div>
                     <div className="text-xs text-slate-500 mb-2 flex flex-wrap items-center gap-2">
-                      <span className="font-bold text-teal-800">الكورس الثالث · 3 وحدات أوفلاين</span>
+                      <span className="font-bold text-teal-800">الكورس الثالث · 5 وحدات أوفلاين</span>
                       <span aria-hidden="true">·</span>
-                      <span>17 مصطلحاً سياسياً واقتصادياً (1 – 17)</span>
+                      <span>29 مصطلحاً سياسياً واقتصادياً (1 – 29)</span>
                     </div>
                     <h2 className="text-2xl font-extrabold text-slate-900 mb-2 [text-wrap:balance]">
                       دورة المصطلحات السياسية والاقتصادية
@@ -1047,6 +1047,10 @@ export default function App() {
                       <span>الوحدة 2: 6–11</span>
                       <span aria-hidden="true">·</span>
                       <span>الوحدة 3: 12–17</span>
+                      <span aria-hidden="true">·</span>
+                      <span>الوحدة 4: 18–23</span>
+                      <span aria-hidden="true">·</span>
+                      <span>الوحدة 5: 24–29</span>
                     </div>
                     <a
                       href={routeToPath({ view: 'course-political-economy', termId: null })}
@@ -1616,7 +1620,12 @@ export default function App() {
             onNavigateHome={() => navigate({ view: 'home' })}
             onNavigateCourses={() => navigate({ view: 'courses' })}
             onSelectTermSlug={(termId) => {
-              const isUnit = termId === 'unit1' || termId === 'unit2' || termId === 'unit3';
+              const isUnit =
+                termId === 'unit1' ||
+                termId === 'unit2' ||
+                termId === 'unit3' ||
+                termId === 'unit4' ||
+                termId === 'unit5';
               navigate(
                 { view: 'course-political-economy', termId },
                 termId && !isUnit ? { hash: `term-${termId}`, replace: true } : undefined

@@ -1,0 +1,1034 @@
+{
+  "audioPath": "/media/political-economy/unit4-full.mp3",
+  "totalDurationSec": 598.8,
+  "terms": {
+    "debt-sustainability": {
+      "startSec": 0,
+      "endSec": 102.59,
+      "readingStartSec": 0,
+      "readingEndSec": 24.41,
+      "dialogueStartSec": 28.86,
+      "dialogueEndSec": 99.79,
+      "questionTriggerSec": 102.59,
+      "lines": [
+        {
+          "speaker": "نص الورقة",
+          "text": "Debt sustainability.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 0,
+          "endSec": 3.68,
+          "termId": "debt-sustainability",
+          "phase": "reading"
+        },
+        {
+          "speaker": "نص الورقة",
+          "text": "A country’s ability to meet its debt obligations over time without defaulting or harming economic growth.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 3.68,
+          "endSec": 15.6,
+          "termId": "debt-sustainability",
+          "phase": "reading"
+        },
+        {
+          "speaker": "القراءة",
+          "text": "ردّد معي: Debt sustainability — meet debt obligations without defaulting.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.6,
+          "startSec": 15.6,
+          "endSec": 24.41,
+          "termId": "debt-sustainability",
+          "phase": "reading"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "أهلاً بيكم في الوحدة الرابعة من قاموس المصطلحات السياسية والاقتصادية، المصطلحات من تمنتاشر لتلاتة وعشرين من الصفحة التانية! نبدأ بالمصطلح التمنتاشر بالنص: Debt sustainability — استدامة الدين. يعني A country's ability to meet its debt obligations over time without defaulting or harming economic growth.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 28.86,
+          "endSec": 52.53,
+          "termId": "debt-sustainability",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "الترجمة الدقيقة: قدرة الدولة على الوفاء بالتزامات ديونها بمرور الوقت دون التعثر عن السداد أو الإضرار بالنمو الاقتصادي. Notice the silent letter b in debt: بننطقها DET مش deb-t!",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 52.53,
+          "endSec": 66.88,
+          "termId": "debt-sustainability",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "المشتقات المهمة: sustain يحافظ على أو يستمر، sustainable مستدام، sustainability استدامة، obligation التزام مالي أو قانوني، default يتعثر أو تعثر عن السداد، وeconomic growth النمو الاقتصادي.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 66.88,
+          "endSec": 82.19,
+          "termId": "debt-sustainability",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "في النطق والاستريس: sus-tain-a-BIL-i-ty الضغطة على BIL، وob-li-GA-tions الضغطة قبل tion. وفي تقارير صندوق النقد بنقول restore debt sustainability يعني استعادة استدامة الدين، وmeet debt obligations الوفاء بالتزامات الدين.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 82.19,
+          "endSec": 99.79,
+          "termId": "debt-sustainability",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "تدريب الترديد",
+          "text": "ردّد: Reforms aim to restore debt sustainability without harming economic growth.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.8,
+          "startSec": 99.79,
+          "endSec": 102.59,
+          "termId": "debt-sustainability",
+          "phase": "repeat"
+        }
+      ]
+    },
+    "fdi": {
+      "startSec": 104.79,
+      "endSec": 206.68,
+      "readingStartSec": 104.79,
+      "readingEndSec": 128.5,
+      "dialogueStartSec": 132.95,
+      "dialogueEndSec": 203.88,
+      "questionTriggerSec": 206.68,
+      "lines": [
+        {
+          "speaker": "نص الورقة",
+          "text": "Foreign direct investment (FDI).",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 104.79,
+          "endSec": 109.04,
+          "termId": "fdi",
+          "phase": "reading"
+        },
+        {
+          "speaker": "نص الورقة",
+          "text": "Cross-border investment where a firm or individual gains significant influence or control over a business in another country.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 109.04,
+          "endSec": 121.19,
+          "termId": "fdi",
+          "phase": "reading"
+        },
+        {
+          "speaker": "القراءة",
+          "text": "ردّد معي: Foreign direct investment (FDI) — cross-border investment.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.6,
+          "startSec": 121.19,
+          "endSec": 128.5,
+          "termId": "fdi",
+          "phase": "reading"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "المصطلح التسعتاشر في الورقة هو: Foreign direct investment واختصاره FDI — الاستثمار الأجنبي المباشر. والنص الأولي بالظبط: Cross-border investment where a firm or individual gains significant influence or control over a business in another country.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 132.95,
+          "endSec": 153.64,
+          "termId": "fdi",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "الترجمة العربية: استثمار عابر للحدود تكتسب فيه شركة أو فرد نفوذاً أو سيطرة ملموسة على شركة أو مشروع في دولة أخرى. In simple English, it is when foreign investors build factories, buy companies, or hold a real controlling stake abroad.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 153.64,
+          "endSec": 173.39,
+          "termId": "fdi",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "المشتقات والمفردات: invest يستثمر، investor مستثمر، investment استثمار، cross-border عابر للحدود، firm شركة أو مؤسسة، وsignificant influence نفوذ كبير أو مؤثر.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 173.39,
+          "endSec": 187.26,
+          "termId": "fdi",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "في النطق انتبه إن حرف g في كلمة foreign صامت تماماً: FOR-in! وكلمة significant الضغطة على NIF: sig-NIF-i-cant. ومهنياً في الأخبار الاقتصادية بنقول attract FDI يعني جذب الاستثمار الأجنبي المباشر.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 187.26,
+          "endSec": 203.88,
+          "termId": "fdi",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "تدريب الترديد",
+          "text": "ردّد: Stable policies help the country attract foreign direct investment.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.8,
+          "startSec": 203.88,
+          "endSec": 206.68,
+          "termId": "fdi",
+          "phase": "repeat"
+        }
+      ]
+    },
+    "rule-of-law": {
+      "startSec": 208.88,
+      "endSec": 297.31,
+      "readingStartSec": 208.88,
+      "readingEndSec": 229.84,
+      "dialogueStartSec": 234.29,
+      "dialogueEndSec": 294.51,
+      "questionTriggerSec": 297.31,
+      "lines": [
+        {
+          "speaker": "نص الورقة",
+          "text": "Rule of law.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 208.88,
+          "endSec": 211.58,
+          "termId": "rule-of-law",
+          "phase": "reading"
+        },
+        {
+          "speaker": "نص الورقة",
+          "text": "The principle that all individuals and institutions are subject to laws that are fairly applied and enforced by independent authorities.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 211.58,
+          "endSec": 223.15,
+          "termId": "rule-of-law",
+          "phase": "reading"
+        },
+        {
+          "speaker": "القراءة",
+          "text": "ردّد معي: Rule of law — laws fairly applied by independent authorities.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.6,
+          "startSec": 223.15,
+          "endSec": 229.84,
+          "termId": "rule-of-law",
+          "phase": "reading"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "المصطلح العشرين في الورقة هو: Rule of law — سيادة القانون. ونصه بالظبط: The principle that all individuals and institutions are subject to laws that are fairly applied and enforced by independent authorities.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 234.29,
+          "endSec": 249.99,
+          "termId": "rule-of-law",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "الترجمة الدقيقة: المبدأ الذي ينص على خضوع جميع الأفراد والمؤسسات لقوانين تُطبَّق بعدالة وتُنفَّذ من قِبل سلطات مستقلة. In simple English, nobody is above the law — not citizens, not companies, and not leaders.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 249.99,
+          "endSec": 265.75,
+          "termId": "rule-of-law",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "المشتقات والتعبيرات: principle مبدأ (وفرّقها عن principal مدير مدرسة أو أصل قرض)، subject to خاضع لـ، enforce ينفّذ أو يطبّق القانون والاسم enforcement، وindependent authorities سلطات مستقلة.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 265.75,
+          "endSec": 280.27,
+          "termId": "rule-of-law",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "في النطق: in-de-PEN-dent الضغطة على PEN، وau-THOR-i-ties الضغطة على THOR، وكلمة rule of law تتنطق متصلة: rule-əv-law. ومهنياً بنقول uphold the rule of law يعني صون أو ترسيخ سيادة القانون.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 280.27,
+          "endSec": 294.51,
+          "termId": "rule-of-law",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "تدريب الترديد",
+          "text": "ردّد: Independent authorities uphold the rule of law equally for all.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.8,
+          "startSec": 294.51,
+          "endSec": 297.31,
+          "termId": "rule-of-law",
+          "phase": "repeat"
+        }
+      ]
+    },
+    "balance-of-payments-support": {
+      "startSec": 299.51,
+      "endSec": 399.17,
+      "readingStartSec": 299.51,
+      "readingEndSec": 323.1,
+      "dialogueStartSec": 327.55,
+      "dialogueEndSec": 396.37,
+      "questionTriggerSec": 399.17,
+      "lines": [
+        {
+          "speaker": "نص الورقة",
+          "text": "Balance of payments support.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 299.51,
+          "endSec": 303.56,
+          "termId": "balance-of-payments-support",
+          "phase": "reading"
+        },
+        {
+          "speaker": "نص الورقة",
+          "text": "Financial assistance provided to help a country stabilize its external accounts and manage trade or currency deficits.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 303.56,
+          "endSec": 315.53,
+          "termId": "balance-of-payments-support",
+          "phase": "reading"
+        },
+        {
+          "speaker": "القراءة",
+          "text": "ردّد معي: Balance of payments support — stabilize external accounts.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.6,
+          "startSec": 315.53,
+          "endSec": 323.1,
+          "termId": "balance-of-payments-support",
+          "phase": "reading"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "المصطلح الواحد وعشرين في الورقة هو: Balance of payments support — دعم ميزان المدفوعات. والتعريف بالنص: Financial assistance provided to help a country stabilize its external accounts and manage trade or currency deficits.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 327.55,
+          "endSec": 345.66,
+          "termId": "balance-of-payments-support",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "الترجمة العربية: مساعدات مالية تُقدَّم لمساعدة الدولة على تحقيق الاستقرار في حساباتها الخارجية وإدارة عجز التجارة أو العملة. In plain English, when more money leaves a country than comes in, this support keeps its foreign reserves steady.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 345.66,
+          "endSec": 365.07,
+          "termId": "balance-of-payments-support",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "المشتقات المهمة: balance توازن أو ميزان، payment دفعة أو مدفوعات، stabilize يحقق الاستقرار، external accounts الحسابات الخارجية، trade deficit عجز تجاري، وcurrency deficit عجز في العملة الأجنبية.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 365.07,
+          "endSec": 381.21,
+          "termId": "balance-of-payments-support",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "في النطق: BAL-ance الضغطة على أول مقطع، وDEF-i-cits الضغطة على DEF، وSTA-bi-lize الضغطة على STA. وفي أخبار البنك المركزي هتسمع دايماً balance of payments crisis أزمة ميزان المدفوعات.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 381.21,
+          "endSec": 396.37,
+          "termId": "balance-of-payments-support",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "تدريب الترديد",
+          "text": "ردّد: Balance of payments support helps stabilize external accounts.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.8,
+          "startSec": 396.37,
+          "endSec": 399.17,
+          "termId": "balance-of-payments-support",
+          "phase": "repeat"
+        }
+      ]
+    },
+    "macroeconomic-stabilisation": {
+      "startSec": 401.37,
+      "endSec": 499.3,
+      "readingStartSec": 401.37,
+      "readingEndSec": 425.29,
+      "dialogueStartSec": 429.74,
+      "dialogueEndSec": 496.5,
+      "questionTriggerSec": 499.3,
+      "lines": [
+        {
+          "speaker": "نص الورقة",
+          "text": "Macroeconomic stabilisation.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 401.37,
+          "endSec": 405.37,
+          "termId": "macroeconomic-stabilisation",
+          "phase": "reading"
+        },
+        {
+          "speaker": "نص الورقة",
+          "text": "Policies aimed at controlling inflation, reducing deficits, and ensuring steady, sustainable economic growth.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 405.37,
+          "endSec": 416.42,
+          "termId": "macroeconomic-stabilisation",
+          "phase": "reading"
+        },
+        {
+          "speaker": "القراءة",
+          "text": "ردّد معي: Macroeconomic stabilisation — controlling inflation and reducing deficits.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.6,
+          "startSec": 416.42,
+          "endSec": 425.29,
+          "termId": "macroeconomic-stabilisation",
+          "phase": "reading"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "المصطلح الاتنين وعشرين في الورقة هو: Macroeconomic stabilisation — الاستقرار الكلي للاقتصاد. والنص الأولي: Policies aimed at controlling inflation, reducing deficits, and ensuring steady, sustainable economic growth.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 429.74,
+          "endSec": 447.7,
+          "termId": "macroeconomic-stabilisation",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "الترجمة الدقيقة: سياسات تهدف إلى السيطرة على التضخم وتقليص العجز وضمان نمو اقتصادي ثابت ومستدام. Notice the spelling note: بالبريطانية في الورقة stabilisation بحرف s، وبالأمريكية stabilization بحرف z!",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 447.7,
+          "endSec": 464.42,
+          "termId": "macroeconomic-stabilisation",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "المفردات والمشتقات: macroeconomics الاقتصاد الكلي (عكس microeconomics الاقتصاد الجزئي)، stabilize يحقق الاستقرار، stable مستقر، steady ثابت ومطرد، وsustainable growth نمو مستدام.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 464.42,
+          "endSec": 479.46,
+          "termId": "macroeconomic-stabilisation",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "في النطق: mac-ro-ec-o-NOM-ic الضغطة على NOM، وsta-bi-li-ZA-tion الضغطة قبل tion. وفي تقارير الاقتصاد الدولي بنقول macroeconomic stability الاستقرار الاقتصادي الكلي وmacroeconomic reforms الإصلاحات الكلية.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 479.46,
+          "endSec": 496.5,
+          "termId": "macroeconomic-stabilisation",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "تدريب الترديد",
+          "text": "ردّد: Macroeconomic stabilisation controls inflation and reduces deficits.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.8,
+          "startSec": 496.5,
+          "endSec": 499.3,
+          "termId": "macroeconomic-stabilisation",
+          "phase": "repeat"
+        }
+      ]
+    },
+    "inflation": {
+      "startSec": 501.5,
+      "endSec": 598.73,
+      "readingStartSec": 501.5,
+      "readingEndSec": 519.77,
+      "dialogueStartSec": 524.22,
+      "dialogueEndSec": 595.93,
+      "questionTriggerSec": 598.73,
+      "lines": [
+        {
+          "speaker": "نص الورقة",
+          "text": "Inflation.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 501.5,
+          "endSec": 504.18,
+          "termId": "inflation",
+          "phase": "reading"
+        },
+        {
+          "speaker": "نص الورقة",
+          "text": "A sustained increase in the general level of prices for goods and services in an economy over time.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 504.18,
+          "endSec": 512.91,
+          "termId": "inflation",
+          "phase": "reading"
+        },
+        {
+          "speaker": "القراءة",
+          "text": "ردّد معي: Inflation — a sustained increase in the general level of prices.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.6,
+          "startSec": 512.91,
+          "endSec": 519.77,
+          "termId": "inflation",
+          "phase": "reading"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "ونختم الوحدة الرابعة بالمصطلح التلاتة وعشرين زي ما في الورقة بالظبط: Inflation — التضخم. يعني A sustained increase in the general level of prices for goods and services in an economy over time.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 524.22,
+          "endSec": 540.96,
+          "termId": "inflation",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "الترجمة العربية: زيادة مستمرة وممتدة في المستوى العام لأسعار السلع والخدمات في اقتصاد ما بمرور الوقت. In simple English, inflation means your money buys less over time because everyday prices keep rising.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 540.96,
+          "endSec": 558.57,
+          "termId": "inflation",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الفتاة",
+          "text": "المشتقات الاقتصادية الأساسية: inflate يضخّم أو يرتفع، inflationary تضخمي زي inflationary pressures ضغوط تضخمية، deflation الانكماش (هبوط الأسعار)، وgoods and services السلع والخدمات.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 558.57,
+          "endSec": 574.43,
+          "termId": "inflation",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "الشاب",
+          "text": "في النطق: in-FLA-tion الضغطة قبل tion، وsus-TAINED الضغطة على المقطع التاني، وin-CREASE كاسم IN-crease وكفعل in-CREASE. وفي الأخبار هتسمع دايماً curb inflation كبح التضخم وinflation rate معدل التضخم. وبكده خلّصنا الوحدة الرابعة من تمنتاشر لتلاتة وعشرين!",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 574.43,
+          "endSec": 595.93,
+          "termId": "inflation",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "تدريب الترديد",
+          "text": "ردّد: Central banks raise rates to control sustained inflation over time.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.8,
+          "startSec": 595.93,
+          "endSec": 598.73,
+          "termId": "inflation",
+          "phase": "repeat"
+        }
+      ]
+    }
+  },
+  "allLines": [
+    {
+      "speaker": "نص الورقة",
+      "text": "Debt sustainability.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 0,
+      "endSec": 3.68,
+      "termId": "debt-sustainability",
+      "phase": "reading"
+    },
+    {
+      "speaker": "نص الورقة",
+      "text": "A country’s ability to meet its debt obligations over time without defaulting or harming economic growth.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 3.68,
+      "endSec": 15.6,
+      "termId": "debt-sustainability",
+      "phase": "reading"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "ردّد معي: Debt sustainability — meet debt obligations without defaulting.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.6,
+      "startSec": 15.6,
+      "endSec": 24.41,
+      "termId": "debt-sustainability",
+      "phase": "reading"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "أهلاً بيكم في الوحدة الرابعة من قاموس المصطلحات السياسية والاقتصادية، المصطلحات من تمنتاشر لتلاتة وعشرين من الصفحة التانية! نبدأ بالمصطلح التمنتاشر بالنص: Debt sustainability — استدامة الدين. يعني A country's ability to meet its debt obligations over time without defaulting or harming economic growth.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 28.86,
+      "endSec": 52.53,
+      "termId": "debt-sustainability",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "الترجمة الدقيقة: قدرة الدولة على الوفاء بالتزامات ديونها بمرور الوقت دون التعثر عن السداد أو الإضرار بالنمو الاقتصادي. Notice the silent letter b in debt: بننطقها DET مش deb-t!",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 52.53,
+      "endSec": 66.88,
+      "termId": "debt-sustainability",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "المشتقات المهمة: sustain يحافظ على أو يستمر، sustainable مستدام، sustainability استدامة، obligation التزام مالي أو قانوني، default يتعثر أو تعثر عن السداد، وeconomic growth النمو الاقتصادي.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 66.88,
+      "endSec": 82.19,
+      "termId": "debt-sustainability",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "في النطق والاستريس: sus-tain-a-BIL-i-ty الضغطة على BIL، وob-li-GA-tions الضغطة قبل tion. وفي تقارير صندوق النقد بنقول restore debt sustainability يعني استعادة استدامة الدين، وmeet debt obligations الوفاء بالتزامات الدين.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 82.19,
+      "endSec": 99.79,
+      "termId": "debt-sustainability",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "تدريب الترديد",
+      "text": "ردّد: Reforms aim to restore debt sustainability without harming economic growth.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.8,
+      "startSec": 99.79,
+      "endSec": 102.59,
+      "termId": "debt-sustainability",
+      "phase": "repeat"
+    },
+    {
+      "speaker": "نص الورقة",
+      "text": "Foreign direct investment (FDI).",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 104.79,
+      "endSec": 109.04,
+      "termId": "fdi",
+      "phase": "reading"
+    },
+    {
+      "speaker": "نص الورقة",
+      "text": "Cross-border investment where a firm or individual gains significant influence or control over a business in another country.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 109.04,
+      "endSec": 121.19,
+      "termId": "fdi",
+      "phase": "reading"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "ردّد معي: Foreign direct investment (FDI) — cross-border investment.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.6,
+      "startSec": 121.19,
+      "endSec": 128.5,
+      "termId": "fdi",
+      "phase": "reading"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "المصطلح التسعتاشر في الورقة هو: Foreign direct investment واختصاره FDI — الاستثمار الأجنبي المباشر. والنص الأولي بالظبط: Cross-border investment where a firm or individual gains significant influence or control over a business in another country.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 132.95,
+      "endSec": 153.64,
+      "termId": "fdi",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "الترجمة العربية: استثمار عابر للحدود تكتسب فيه شركة أو فرد نفوذاً أو سيطرة ملموسة على شركة أو مشروع في دولة أخرى. In simple English, it is when foreign investors build factories, buy companies, or hold a real controlling stake abroad.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 153.64,
+      "endSec": 173.39,
+      "termId": "fdi",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "المشتقات والمفردات: invest يستثمر، investor مستثمر، investment استثمار، cross-border عابر للحدود، firm شركة أو مؤسسة، وsignificant influence نفوذ كبير أو مؤثر.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 173.39,
+      "endSec": 187.26,
+      "termId": "fdi",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "في النطق انتبه إن حرف g في كلمة foreign صامت تماماً: FOR-in! وكلمة significant الضغطة على NIF: sig-NIF-i-cant. ومهنياً في الأخبار الاقتصادية بنقول attract FDI يعني جذب الاستثمار الأجنبي المباشر.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 187.26,
+      "endSec": 203.88,
+      "termId": "fdi",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "تدريب الترديد",
+      "text": "ردّد: Stable policies help the country attract foreign direct investment.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.8,
+      "startSec": 203.88,
+      "endSec": 206.68,
+      "termId": "fdi",
+      "phase": "repeat"
+    },
+    {
+      "speaker": "نص الورقة",
+      "text": "Rule of law.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 208.88,
+      "endSec": 211.58,
+      "termId": "rule-of-law",
+      "phase": "reading"
+    },
+    {
+      "speaker": "نص الورقة",
+      "text": "The principle that all individuals and institutions are subject to laws that are fairly applied and enforced by independent authorities.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 211.58,
+      "endSec": 223.15,
+      "termId": "rule-of-law",
+      "phase": "reading"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "ردّد معي: Rule of law — laws fairly applied by independent authorities.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.6,
+      "startSec": 223.15,
+      "endSec": 229.84,
+      "termId": "rule-of-law",
+      "phase": "reading"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "المصطلح العشرين في الورقة هو: Rule of law — سيادة القانون. ونصه بالظبط: The principle that all individuals and institutions are subject to laws that are fairly applied and enforced by independent authorities.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 234.29,
+      "endSec": 249.99,
+      "termId": "rule-of-law",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "الترجمة الدقيقة: المبدأ الذي ينص على خضوع جميع الأفراد والمؤسسات لقوانين تُطبَّق بعدالة وتُنفَّذ من قِبل سلطات مستقلة. In simple English, nobody is above the law — not citizens, not companies, and not leaders.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 249.99,
+      "endSec": 265.75,
+      "termId": "rule-of-law",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "المشتقات والتعبيرات: principle مبدأ (وفرّقها عن principal مدير مدرسة أو أصل قرض)، subject to خاضع لـ، enforce ينفّذ أو يطبّق القانون والاسم enforcement، وindependent authorities سلطات مستقلة.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 265.75,
+      "endSec": 280.27,
+      "termId": "rule-of-law",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "في النطق: in-de-PEN-dent الضغطة على PEN، وau-THOR-i-ties الضغطة على THOR، وكلمة rule of law تتنطق متصلة: rule-əv-law. ومهنياً بنقول uphold the rule of law يعني صون أو ترسيخ سيادة القانون.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 280.27,
+      "endSec": 294.51,
+      "termId": "rule-of-law",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "تدريب الترديد",
+      "text": "ردّد: Independent authorities uphold the rule of law equally for all.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.8,
+      "startSec": 294.51,
+      "endSec": 297.31,
+      "termId": "rule-of-law",
+      "phase": "repeat"
+    },
+    {
+      "speaker": "نص الورقة",
+      "text": "Balance of payments support.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 299.51,
+      "endSec": 303.56,
+      "termId": "balance-of-payments-support",
+      "phase": "reading"
+    },
+    {
+      "speaker": "نص الورقة",
+      "text": "Financial assistance provided to help a country stabilize its external accounts and manage trade or currency deficits.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 303.56,
+      "endSec": 315.53,
+      "termId": "balance-of-payments-support",
+      "phase": "reading"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "ردّد معي: Balance of payments support — stabilize external accounts.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.6,
+      "startSec": 315.53,
+      "endSec": 323.1,
+      "termId": "balance-of-payments-support",
+      "phase": "reading"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "المصطلح الواحد وعشرين في الورقة هو: Balance of payments support — دعم ميزان المدفوعات. والتعريف بالنص: Financial assistance provided to help a country stabilize its external accounts and manage trade or currency deficits.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 327.55,
+      "endSec": 345.66,
+      "termId": "balance-of-payments-support",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "الترجمة العربية: مساعدات مالية تُقدَّم لمساعدة الدولة على تحقيق الاستقرار في حساباتها الخارجية وإدارة عجز التجارة أو العملة. In plain English, when more money leaves a country than comes in, this support keeps its foreign reserves steady.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 345.66,
+      "endSec": 365.07,
+      "termId": "balance-of-payments-support",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "المشتقات المهمة: balance توازن أو ميزان، payment دفعة أو مدفوعات، stabilize يحقق الاستقرار، external accounts الحسابات الخارجية، trade deficit عجز تجاري، وcurrency deficit عجز في العملة الأجنبية.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 365.07,
+      "endSec": 381.21,
+      "termId": "balance-of-payments-support",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "في النطق: BAL-ance الضغطة على أول مقطع، وDEF-i-cits الضغطة على DEF، وSTA-bi-lize الضغطة على STA. وفي أخبار البنك المركزي هتسمع دايماً balance of payments crisis أزمة ميزان المدفوعات.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 381.21,
+      "endSec": 396.37,
+      "termId": "balance-of-payments-support",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "تدريب الترديد",
+      "text": "ردّد: Balance of payments support helps stabilize external accounts.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.8,
+      "startSec": 396.37,
+      "endSec": 399.17,
+      "termId": "balance-of-payments-support",
+      "phase": "repeat"
+    },
+    {
+      "speaker": "نص الورقة",
+      "text": "Macroeconomic stabilisation.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 401.37,
+      "endSec": 405.37,
+      "termId": "macroeconomic-stabilisation",
+      "phase": "reading"
+    },
+    {
+      "speaker": "نص الورقة",
+      "text": "Policies aimed at controlling inflation, reducing deficits, and ensuring steady, sustainable economic growth.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 405.37,
+      "endSec": 416.42,
+      "termId": "macroeconomic-stabilisation",
+      "phase": "reading"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "ردّد معي: Macroeconomic stabilisation — controlling inflation and reducing deficits.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.6,
+      "startSec": 416.42,
+      "endSec": 425.29,
+      "termId": "macroeconomic-stabilisation",
+      "phase": "reading"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "المصطلح الاتنين وعشرين في الورقة هو: Macroeconomic stabilisation — الاستقرار الكلي للاقتصاد. والنص الأولي: Policies aimed at controlling inflation, reducing deficits, and ensuring steady, sustainable economic growth.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 429.74,
+      "endSec": 447.7,
+      "termId": "macroeconomic-stabilisation",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "الترجمة الدقيقة: سياسات تهدف إلى السيطرة على التضخم وتقليص العجز وضمان نمو اقتصادي ثابت ومستدام. Notice the spelling note: بالبريطانية في الورقة stabilisation بحرف s، وبالأمريكية stabilization بحرف z!",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 447.7,
+      "endSec": 464.42,
+      "termId": "macroeconomic-stabilisation",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "المفردات والمشتقات: macroeconomics الاقتصاد الكلي (عكس microeconomics الاقتصاد الجزئي)، stabilize يحقق الاستقرار، stable مستقر، steady ثابت ومطرد، وsustainable growth نمو مستدام.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 464.42,
+      "endSec": 479.46,
+      "termId": "macroeconomic-stabilisation",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "في النطق: mac-ro-ec-o-NOM-ic الضغطة على NOM، وsta-bi-li-ZA-tion الضغطة قبل tion. وفي تقارير الاقتصاد الدولي بنقول macroeconomic stability الاستقرار الاقتصادي الكلي وmacroeconomic reforms الإصلاحات الكلية.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 479.46,
+      "endSec": 496.5,
+      "termId": "macroeconomic-stabilisation",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "تدريب الترديد",
+      "text": "ردّد: Macroeconomic stabilisation controls inflation and reduces deficits.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.8,
+      "startSec": 496.5,
+      "endSec": 499.3,
+      "termId": "macroeconomic-stabilisation",
+      "phase": "repeat"
+    },
+    {
+      "speaker": "نص الورقة",
+      "text": "Inflation.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 501.5,
+      "endSec": 504.18,
+      "termId": "inflation",
+      "phase": "reading"
+    },
+    {
+      "speaker": "نص الورقة",
+      "text": "A sustained increase in the general level of prices for goods and services in an economy over time.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 504.18,
+      "endSec": 512.91,
+      "termId": "inflation",
+      "phase": "reading"
+    },
+    {
+      "speaker": "القراءة",
+      "text": "ردّد معي: Inflation — a sustained increase in the general level of prices.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.6,
+      "startSec": 512.91,
+      "endSec": 519.77,
+      "termId": "inflation",
+      "phase": "reading"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "ونختم الوحدة الرابعة بالمصطلح التلاتة وعشرين زي ما في الورقة بالظبط: Inflation — التضخم. يعني A sustained increase in the general level of prices for goods and services in an economy over time.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 524.22,
+      "endSec": 540.96,
+      "termId": "inflation",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "الترجمة العربية: زيادة مستمرة وممتدة في المستوى العام لأسعار السلع والخدمات في اقتصاد ما بمرور الوقت. In simple English, inflation means your money buys less over time because everyday prices keep rising.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 540.96,
+      "endSec": 558.57,
+      "termId": "inflation",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الفتاة",
+      "text": "المشتقات الاقتصادية الأساسية: inflate يضخّم أو يرتفع، inflationary تضخمي زي inflationary pressures ضغوط تضخمية، deflation الانكماش (هبوط الأسعار)، وgoods and services السلع والخدمات.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 558.57,
+      "endSec": 574.43,
+      "termId": "inflation",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "الشاب",
+      "text": "في النطق: in-FLA-tion الضغطة قبل tion، وsus-TAINED الضغطة على المقطع التاني، وin-CREASE كاسم IN-crease وكفعل in-CREASE. وفي الأخبار هتسمع دايماً curb inflation كبح التضخم وinflation rate معدل التضخم. وبكده خلّصنا الوحدة الرابعة من تمنتاشر لتلاتة وعشرين!",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 574.43,
+      "endSec": 595.93,
+      "termId": "inflation",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "تدريب الترديد",
+      "text": "ردّد: Central banks raise rates to control sustained inflation over time.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.8,
+      "startSec": 595.93,
+      "endSec": 598.73,
+      "termId": "inflation",
+      "phase": "repeat"
+    }
+  ]
+}
