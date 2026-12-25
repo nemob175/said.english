@@ -1027,9 +1027,9 @@ export default function App() {
                 <div className="lg:col-span-7 p-6 lg:p-9 flex flex-col justify-between">
                   <div>
                     <div className="text-xs text-slate-500 mb-2 flex flex-wrap items-center gap-2">
-                      <span className="font-bold text-teal-800">الكورس الثالث · وحدتان أوفلاين</span>
+                      <span className="font-bold text-teal-800">الكورس الثالث · 3 وحدات أوفلاين</span>
                       <span aria-hidden="true">·</span>
-                      <span>10 مصطلحات سياسية واقتصادية</span>
+                      <span>17 مصطلحاً سياسياً واقتصادياً (1 – 17)</span>
                     </div>
                     <h2 className="text-2xl font-extrabold text-slate-900 mb-2 [text-wrap:balance]">
                       دورة المصطلحات السياسية والاقتصادية
@@ -1041,10 +1041,12 @@ export default function App() {
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-200">
-                    <div className="text-xs text-slate-600 flex items-center gap-3">
-                      <span>الوحدة 1: التهدئة والسلام</span>
+                    <div className="text-xs text-slate-600 flex flex-wrap items-center gap-3">
+                      <span>الوحدة 1: 1–5</span>
                       <span aria-hidden="true">·</span>
-                      <span>الوحدة 2: إعادة الإعمار والتمويل</span>
+                      <span>الوحدة 2: 6–11</span>
+                      <span aria-hidden="true">·</span>
+                      <span>الوحدة 3: 12–17</span>
                     </div>
                     <a
                       href={routeToPath({ view: 'course-political-economy', termId: null })}
@@ -1613,12 +1615,13 @@ export default function App() {
             activeTermSlug={route.termId}
             onNavigateHome={() => navigate({ view: 'home' })}
             onNavigateCourses={() => navigate({ view: 'courses' })}
-            onSelectTermSlug={(termId) =>
+            onSelectTermSlug={(termId) => {
+              const isUnit = termId === 'unit1' || termId === 'unit2' || termId === 'unit3';
               navigate(
                 { view: 'course-political-economy', termId },
-                termId ? { hash: `term-${termId}`, replace: true } : { replace: true }
-              )
-            }
+                termId && !isUnit ? { hash: `term-${termId}`, replace: true } : undefined
+              );
+            }}
             onOpenQuiz={handleOpenQuiz}
             quizBestScores={quizBestScores}
             onTrackClick={(itemId) => handleTrackClick(itemId)}

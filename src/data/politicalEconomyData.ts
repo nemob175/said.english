@@ -49,7 +49,7 @@ export interface PoliticalTerm {
   arabic: string;
   ipa: string;
   stressMap: string;
-  image: string;
+  image?: string;
   panoramaPalette: { bg: string; accent: string };
   definitionEn: string;
   definitionAr: string;

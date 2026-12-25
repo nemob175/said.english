@@ -25,16 +25,26 @@ const VALID_QURAN_MODULES = new Set<QuranModuleId>([
   'technical',
 ]);
 const VALID_POL_ECON_TERMS = new Set<string>([
+  'unit1',
+  'unit2',
   'ceasefire',
   'peace-summit',
   'mediation',
   'cbms',
   'verification-mechanism',
   'de-escalation',
+  'demilitarisation',
   'humanitarian-corridor',
   'reconstruction',
-  'concessional-financing',
-  'debt-relief',
+  'donors-conference',
+  'concessional-finance',
+  'unit3',
+  'governance',
+  'two-state-solution',
+  'transitional-administration',
+  'normalization',
+  'sanctions-relief',
+  'social-safety-nets',
 ]);
 
 export function routeToPath(route: PageRoute, hash?: string): string {
@@ -156,6 +166,9 @@ export function getRouteDocumentTitle(route: PageRoute): string {
         ? `حقيبة معلمي القرآن (${route.moduleId}) | ${base}`
         : `حقيبة الدعم الفني والمهني لمعلمي القرآن | ${base}`;
     case 'course-political-economy':
+      if (route.termId === 'unit1') return `الوحدة الأولى — المصطلحات السياسية والاقتصادية | ${base}`;
+      if (route.termId === 'unit2') return `الوحدة الثانية — المصطلحات السياسية والاقتصادية | ${base}`;
+      if (route.termId === 'unit3') return `الوحدة الثالثة — المصطلحات السياسية والاقتصادية | ${base}`;
       return route.termId
         ? `المصطلحات السياسية والاقتصادية (${route.termId}) | ${base}`
         : `دورة المصطلحات السياسية والاقتصادية | ${base}`;

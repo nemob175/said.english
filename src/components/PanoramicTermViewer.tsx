@@ -187,7 +187,7 @@ export const PanoramicTermViewer: React.FC<PanoramicTermViewerProps> = ({
 
   // Refs shared with Three.js render loop so React state changes never rebuild the scene
   const currentTermIndexRef = useRef(0);
-  const currentTermImageRef = useRef(initialTerm.image);
+  const currentTermImageRef = useRef(initialTerm.image || '');
   const currentPaletteRef = useRef(initialTerm.panoramaPalette);
   const isPlayingRef = useRef(false);
   const isRepeatRef = useRef(false);
@@ -280,7 +280,7 @@ export const PanoramicTermViewer: React.FC<PanoramicTermViewerProps> = ({
   // Keep refs updated
   useEffect(() => {
     currentTermIndexRef.current = currentTermIdx;
-    currentTermImageRef.current = currentTerm.image;
+    currentTermImageRef.current = currentTerm.image || '';
     currentPaletteRef.current = currentTerm.panoramaPalette;
     isPlayingRef.current = isPlaying;
     isRepeatRef.current = Boolean(currentLine?.isRepeatCue);

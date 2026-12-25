@@ -5,7 +5,8 @@ import { execFileSync } from 'node:child_process';
 import { GoogleGenAI } from '@google/genai';
 
 const OUT_DIR = path.resolve('public/media/political-economy');
-const TMP_DIR = path.resolve('/tmp/pol_econ_unit2_audio');
+// Fresh temp directory so no stale clips from the previous Unit 2 run are reused
+const TMP_DIR = path.resolve('/tmp/pol_econ_unit2_v2_audio');
 const TIMINGS_PATH = path.resolve('src/data/politicalEconomyUnit2Timings.json');
 const CHIME_SOFT = path.resolve('public/media/quran-podcasts/transition-chime.mp3');
 const CHIME_TERM = path.resolve('public/media/quran-podcasts/transition-module.mp3');
@@ -26,111 +27,265 @@ const audioAi = new GoogleGenAI({
   },
 });
 
+// Unit 2 — Terms 6 to 11, strictly starting with the exact wording from the photographed glossary sheet.
 const TERMS = [
   {
     id: 'de-escalation',
     term: 'De-escalation',
     readingText:
-      'Term one, Unit two. De-escalation. ... Deliberate political, diplomatic, or military steps taken to reduce tension and prevent a crisis from turning into wider armed conflict. ... Repeat after me: ... De-escalation. ... Steps taken to reduce tension.',
+      'Unit two, term six. De-escalation. ... Steps to reduce the level of conflict or tension, such as temporary truces or reducing military presence. ... Repeat after me: ... De-escalation. ... Steps to reduce the level of conflict or tension.',
     readingLines: [
-      { speaker: 'القراءة', text: 'De-escalation.' },
-      { speaker: 'القراءة', text: 'Deliberate political, diplomatic, or military steps taken to reduce tension and prevent a crisis from turning into wider armed conflict.' },
-      { speaker: 'القراءة', text: 'ردّد معي: De-escalation — steps taken to reduce tension.', isRepeatCue: true, repeatPauseSec: 2.8 },
+      { speaker: 'نص الورقة', text: 'De-escalation.' },
+      {
+        speaker: 'نص الورقة',
+        text: 'Steps to reduce the level of conflict or tension, such as temporary truces or reducing military presence.',
+      },
+      {
+        speaker: 'القراءة',
+        text: 'ردّد معي: De-escalation — steps to reduce the level of conflict or tension.',
+        isRepeatCue: true,
+        repeatPauseSec: 2.6,
+      },
     ],
     dialogue: [
-      { speaker: 'HostM', display: 'الشاب', text: 'أهلاً بيكم في الوحدة التانية من قاموس السياسة والاقتصاد! وأول مصطلح معانا هو De-escalation — خفض التصعيد. يعني خطوات مقصودة political, diplomatic, or military steps لتقليل التوتر reduce tension ومنع تحوّل الأزمة لصراع مسلح أوسع.' },
-      { speaker: 'HostF', display: 'الفتاة', text: 'In simple English, de-escalation means cooling things down before a crisis gets out of control. ولاحظوا كلمة deliberate يعني مقصودة ومدروسة، وwider armed conflict يعني صراع مسلح أوسع نطاقاً.' },
-      { speaker: 'HostM', display: 'الشاب', text: 'تعالوا نفصّل مشتقات العائلة دي لأنها بتظهر في الأخبار كل يوم: الفعل escalate يعني يصعّد أو يتفاقم — وبتتقال اقتصادياً كمان زي escalating prices أسعار متصاعدة! والاسم escalation تصعيد، وعكسها de-escalate يخفض التصعيد وde-escalation خفض التصعيد.' },
-      { speaker: 'HostF', display: 'الفتاة', text: 'وكمان كلمة tension توتر، وجمعها tensions توترات — زي regional tensions توترات إقليمية أو trade tensions توترات تجارية بين الاقتصادات الكبرى! وعندنا preventive وقائي من الفعل prevent يمنع.' },
-      { speaker: 'HostM', display: 'الشاب', text: 'في النطق والاستريس ركّز جداً: dee-es-ca-LA-tion، الضغطة الأساسية قبل tion، وكمان حرفَي الـ e بين de وescalation مش بيتدمجوا، قولهم بوضوح: dee-es-ca-LA-tion. وفي الكلام المتصل: turning into بتتقال متصلة وسلسة!' },
-      { speaker: 'HostF', display: 'الفتاة', text: 'ونصيحة للتقارير الصحفية: دايماً استخدم الفعل call for de-escalation أو urge de-escalation، وممكن تذكر de-escalation talks يعني محادثات خفض التصعيد. ردّد الجملة دي بصوت واضح: Diplomats called for urgent de-escalation to ease regional tensions.' },
+      {
+        speaker: 'HostM',
+        display: 'الشاب',
+        text: 'أهلاً بيكم في الوحدة التانية من قاموس المصطلحات السياسية والاقتصادية، المصطلحات من ستة لإحدى عشر! نبدأ بالمصطلح السادس زي ما جه في الورقة بالظبط: De-escalation — خفض التصعيد. يعني Steps to reduce the level of conflict or tension, such as temporary truces or reducing military presence.',
+      },
+      {
+        speaker: 'HostF',
+        display: 'الفتاة',
+        text: 'والترجمة المباشرة للتعريف: خطوات لخفض مستوى الصراع أو التوتر، مثل الهدن المؤقتة temporary truces أو تقليل الوجود العسكري reducing military presence. In simple English, it means cooling things down before fighting grows.',
+      },
+      {
+        speaker: 'HostM',
+        display: 'الشاب',
+        text: 'تعالوا نشوف المشتقات المهمة في الأخبار: الفعل escalate يعني يصعّد، والاسم escalation تصعيد، وعكسها de-escalate يخفض التصعيد وde-escalation خفض التصعيد. وعندنا truce هُدنة، وجمعها truces، وعبارة military presence الوجود العسكري.',
+      },
+      {
+        speaker: 'HostF',
+        display: 'الفتاة',
+        text: 'في النطق والاستريس ركّز: dee-es-ca-LA-tion، الضغطة الأساسية قبل tion، وحرفَي الـ e بين de وescalation يُنطقان بوضوح دون دمج. ومهنياً في البيانات بنقول call for de-escalation أو urge de-escalation.',
+      },
     ],
-    repeatCloseCue: 'ردّد: Diplomats called for urgent de-escalation to ease regional tensions.',
-    repeatPauseSec: 3.0,
+    repeatCloseCue: 'ردّد: Leaders called for temporary truces and urgent de-escalation.',
+    repeatPauseSec: 2.8,
+  },
+  {
+    id: 'demilitarisation',
+    term: 'Demilitarisation',
+    readingText:
+      'Term seven. Demilitarisation. ... The removal or restriction of military forces and weapons in a specific area, usually part of peace agreements. ... Repeat after me: ... Demilitarisation. ... Removal or restriction of military forces and weapons.',
+    readingLines: [
+      { speaker: 'نص الورقة', text: 'Demilitarisation.' },
+      {
+        speaker: 'نص الورقة',
+        text: 'The removal or restriction of military forces and weapons in a specific area, usually part of peace agreements.',
+      },
+      {
+        speaker: 'القراءة',
+        text: 'ردّد معي: Demilitarisation — removal or restriction of military forces and weapons.',
+        isRepeatCue: true,
+        repeatPauseSec: 2.6,
+      },
+    ],
+    dialogue: [
+      {
+        speaker: 'HostF',
+        display: 'الفتاة',
+        text: 'المصطلح السابع في الورقة هو: Demilitarisation — نزع السلاح، أو إخلاء المنطقة من الطابع العسكري. والتعريف بالنص: The removal or restriction of military forces and weapons in a specific area, usually part of peace agreements.',
+      },
+      {
+        speaker: 'HostM',
+        display: 'الشاب',
+        text: 'الترجمة الدقيقة: إزالة أو تقييد القوات العسكرية والأسلحة في منطقة محددة، ويكون ذلك عادةً جزءاً من اتفاقيات السلام. Notice the spelling note: بالبريطانية Demilitarisation بحرف s، وبالأمريكية Demilitarization بحرف z، والاتنين صح!',
+      },
+      {
+        speaker: 'HostF',
+        display: 'الفتاة',
+        text: 'أهم المشتقات: military عسكري، demilitarise أو demilitarize ينزع السلاح أو يخلي من القوات العسكرية، والصفة demilitarised زي demilitarised zone منطقة منزوعة السلاح والاختصار بتاعها DMZ. وكمان removal إزالة، وrestriction تقييد، وweapons أسلحة.',
+      },
+      {
+        speaker: 'HostM',
+        display: 'الشاب',
+        text: 'في النطق: dee-MIL-i-tar-i-ZA-tion، الضغطة الأساسية قبل tion، مع نبرة ثانوية على MIL. وفي الأخبار هتسمع دايماً enforce demilitarisation أو establish a demilitarised zone.',
+      },
+    ],
+    repeatCloseCue: 'ردّد: The peace agreement requires the demilitarisation of the border area.',
+    repeatPauseSec: 2.8,
   },
   {
     id: 'humanitarian-corridor',
     term: 'Humanitarian corridor',
     readingText:
-      'Term two. Humanitarian corridor. ... A designated, temporary safe passage allowing civilians to evacuate conflict zones and enabling food, water, and medical supplies to enter safely. ... Repeat after me: ... Humanitarian corridor. ... Temporary safe passage.',
+      'Term eight. Humanitarian corridor. ... A designated safe route or zone created during conflict for civilians or aid to move without threat. ... Repeat after me: ... Humanitarian corridor. ... A designated safe route or zone.',
     readingLines: [
-      { speaker: 'القراءة', text: 'Humanitarian corridor.' },
-      { speaker: 'القراءة', text: 'A designated, temporary safe passage allowing civilians to evacuate conflict zones and enabling food, water, and medical supplies to enter safely.' },
-      { speaker: 'القراءة', text: 'ردّد معي: Humanitarian corridor — temporary safe passage.', isRepeatCue: true, repeatPauseSec: 2.8 },
+      { speaker: 'نص الورقة', text: 'Humanitarian corridor.' },
+      {
+        speaker: 'نص الورقة',
+        text: 'A designated safe route or zone created during conflict for civilians or aid to move without threat.',
+      },
+      {
+        speaker: 'القراءة',
+        text: 'ردّد معي: Humanitarian corridor — a designated safe route or zone.',
+        isRepeatCue: true,
+        repeatPauseSec: 2.6,
+      },
     ],
     dialogue: [
-      { speaker: 'HostF', display: 'الفتاة', text: 'المصطلح التاني مرتبط مباشرةً بحماية المدنيين والإغاثة: Humanitarian corridor — ممر إنساني. يعني a designated, temporary safe passage ممر آمن ومؤقت ومحدد، بيسمح للمدنيين بإخلاء مناطق النزاع evacuate conflict zones وإدخال الغذاء والماء والإمدادات الطبية بأمان.' },
-      { speaker: 'HostM', display: 'الشاب', text: 'In plain English, it is a safe route agreed upon during fighting so civilians can leave safely and emergency aid can arrive. وخدوا بالكم إن الممر ده بيكون designated يعني مخصّص ومحدد بالخريطة والتوقيت.' },
-      { speaker: 'HostF', display: 'الفتاة', text: 'ندخل على المشتقات المهمة: الفعل evacuate يعني يُخلي أو يجلي السكان، والاسم evacuation عملية إخلاء، وevacuee شخص مُخلى أو تم إجلاؤه. وكمان civilian مدني كاسم أو صفة زي civilian infrastructure البنية التحتية المدنية.' },
-      { speaker: 'HostM', display: 'الشاب', text: 'وكلمة supplies إمدادات أو مستلزمات، هتسمعوها في الاقتصاد كمان زي supply chains سلاسل الإمداد وmedical supplies الإمدادات الطبية! والفعل designate يخصّص أو يعيّن، ومشتقها designation تخصيص أو تصنيف رسمي.' },
-      { speaker: 'HostF', display: 'الفتاة', text: 'في النطق والاستريس: hu-man-i-TAR-i-an، الضغطة على TAR، وكلمة COR-ri-dor على أول مقطع بوضوح مش cor-ri-DOR! وكلمة e-VAC-u-ate الضغطة على VAC. وفي الكلام المتصل: safe passage اربطها بسلاسة، وto enter بتتقال بحركة خفيفة.' },
-      { speaker: 'HostM', display: 'الشاب', text: 'مهنياً في البيانات الرسمية بنقول open a humanitarian corridor أو secure a humanitarian corridor مش make a corridor! يلا ردّد معايا: Both sides agreed to open a humanitarian corridor for civilians.' },
+      {
+        speaker: 'HostM',
+        display: 'الشاب',
+        text: 'المصطلح الثامن في الورقة هو: Humanitarian corridor — ممر إنساني. ونص الورقة بيقول: A designated safe route or zone created during conflict for civilians or aid to move without threat.',
+      },
+      {
+        speaker: 'HostF',
+        display: 'الفتاة',
+        text: 'يعني بالعربية: مسار أو منطقة آمنة ومخصصة تُنشأ أثناء الصراع لكي يتحرك المدنيون أو المساعدات دون تهديد. In simple English, it is a safe road agreed on during fighting so people and aid can pass safely.',
+      },
+      {
+        speaker: 'HostM',
+        display: 'الشاب',
+        text: 'مفردات ومشتقات مهمة من التعريف: designate يخصّص أو يعيّن رسمياً، designated مخصّص، safe route مسار آمن، civilians مدنيون، aid مساعدات إنسانية، وwithout threat دون تهديد.',
+      },
+      {
+        speaker: 'HostF',
+        display: 'الفتاة',
+        text: 'في النطق: hu-man-i-TAR-i-an الضغطة على TAR، وCOR-ri-dor الضغطة على أول مقطع مش الأخير! وكلمة route ممكن تتنطق root أو rowt. وفي البيانات الرسمية بنقول open a humanitarian corridor أو secure a humanitarian corridor.',
+      },
     ],
-    repeatCloseCue: 'ردّد: Both sides agreed to open a humanitarian corridor for civilians.',
-    repeatPauseSec: 3.0,
+    repeatCloseCue: 'ردّد: Officials opened a humanitarian corridor for civilians and aid to move safely.',
+    repeatPauseSec: 2.8,
   },
   {
     id: 'reconstruction',
     term: 'Reconstruction',
     readingText:
-      'Term three. Reconstruction. ... The long-term process of rebuilding destroyed infrastructure, housing, public services, and economic institutions after armed conflict or a major disaster. ... Repeat after me: ... Reconstruction. ... Rebuilding destroyed infrastructure.',
+      'Term nine. Reconstruction. ... Rebuilding infrastructure, housing, and services in a post-war society, often supported by donors and aid agencies. ... Repeat after me: ... Reconstruction. ... Rebuilding infrastructure, housing, and services.',
     readingLines: [
-      { speaker: 'القراءة', text: 'Reconstruction.' },
-      { speaker: 'القراءة', text: 'The long-term process of rebuilding destroyed infrastructure, housing, public services, and economic institutions after armed conflict or a major disaster.' },
-      { speaker: 'القراءة', text: 'ردّد معي: Reconstruction — rebuilding destroyed infrastructure.', isRepeatCue: true, repeatPauseSec: 2.8 },
+      { speaker: 'نص الورقة', text: 'Reconstruction.' },
+      {
+        speaker: 'نص الورقة',
+        text: 'Rebuilding infrastructure, housing, and services in a post-war society, often supported by donors and aid agencies.',
+      },
+      {
+        speaker: 'القراءة',
+        text: 'ردّد معي: Reconstruction — rebuilding infrastructure, housing, and services.',
+        isRepeatCue: true,
+        repeatPauseSec: 2.6,
+      },
     ],
     dialogue: [
-      { speaker: 'HostM', display: 'الشاب', text: 'بعد ما تهدأ الأزمة وتوصل المساعدات، بتبدأ المرحلة الأكبر: Reconstruction — إعادة الإعمار. وهي عملية طويلة الأمد لإعادة بناء البنية التحتية المدمرة destroyed infrastructure والمساكن والخدمات العامة والمؤسسات الاقتصادية بعد النزاع أو الكوارث الكبرى.' },
-      { speaker: 'HostF', display: 'الفتاة', text: 'In simple English, reconstruction is rebuilding roads, schools, hospitals, and the economy after a war or major disaster. لاحظوا إن كلمة infrastructure مش مباني وبس، دي تشمل الكهرباء والمياه والطرق والاتصالات!' },
-      { speaker: 'HostM', display: 'الشاب', text: 'مشتقات كلمة reconstruction كنز لغوي: construct يبني أو يشيّد، construction البناء والتشييد — وبتظهر كتير في الاقتصاد زي construction sector قطاع التشييد! وreconstruct يعيد بناء، وconstructive بنّاء زي constructive dialogue حوار بنّاء.' },
-      { speaker: 'HostF', display: 'الفتاة', text: 'وكمان institution مؤسسة، زي financial institutions المؤسسات المالية، والصفة institutional مؤسسي زي institutional reform الإصلاح المؤسسي! ومعاها disaster كارثة، وdisastrous كارثي، وhousing قطاع الإسكان.' },
-      { speaker: 'HostM', display: 'الشاب', text: 'في النطق والاستريس: re-con-STRUC-tion الضغطة قبل tion دايماً، وكلمة IN-fra-struc-ture على أول مقطع مش infra-STRUC-ture! وكلمة in-sti-TU-tions الضغطة على TU. وفي الكلام المتصل: after armed conflict اربط r مع a بسلاسة.' },
-      { speaker: 'HostF', display: 'الفتاة', text: 'في المؤتمرات الدولية هتسمع دايماً المصطلح المعتمد post-conflict reconstruction يعني إعادة الإعمار بعد النزاع، وdonor conference مؤتمر المانحين. ردّد ورايا الجملة دي: Donors pledged billions for post-conflict reconstruction.' },
+      {
+        speaker: 'HostF',
+        display: 'الفتاة',
+        text: 'المصطلح التاسع من الورقة هو: Reconstruction — إعادة الإعمار. ونص التعريف الأولي: Rebuilding infrastructure, housing, and services in a post-war society, often supported by donors and aid agencies.',
+      },
+      {
+        speaker: 'HostM',
+        display: 'الشاب',
+        text: 'الترجمة العربية: إعادة بناء البنية التحتية والإسكان والخدمات في مجتمع ما بعد الحرب، وغالباً ما تدعمها الجهات المانحة ووكالات الإغاثة. Notice how infrastructure means roads, electricity, water, and telecoms — not just buildings.',
+      },
+      {
+        speaker: 'HostF',
+        display: 'الفتاة',
+        text: 'مشتقات العائلة: construct يبني، reconstruct يعيد بناء، construction البناء والتشييد، constructive بنّاء. وكمان post-war society مجتمع ما بعد الحرب، وdonor مانح، وaid agencies وكالات الإغاثة والمساعدات.',
+      },
+      {
+        speaker: 'HostM',
+        display: 'الشاب',
+        text: 'في النطق والاستريس: re-con-STRUC-tion الضغطة قبل tion، وكلمة IN-fra-struc-ture الضغطة على أول مقطع IN! وفي التقارير بنستخدم post-war reconstruction وpost-conflict reconstruction.',
+      },
     ],
-    repeatCloseCue: 'ردّد: Donors pledged billions for post-conflict reconstruction.',
-    repeatPauseSec: 3.0,
+    repeatCloseCue: 'ردّد: Aid agencies supported reconstruction in the post-war society.',
+    repeatPauseSec: 2.8,
   },
   {
-    id: 'concessional-financing',
-    term: 'Concessional financing',
+    id: 'donors-conference',
+    term: "Donors' conference",
     readingText:
-      'Term four. Concessional financing. ... Loans or financial support offered on more generous terms than market rates, featuring lower interest rates and longer grace or repayment periods. ... Repeat after me: ... Concessional financing. ... Lower interest rates.',
+      "Term ten. Donors' conference. ... An international meeting where governments and organizations pledge financial and technical assistance for recovery. ... Repeat after me: ... Donors' conference. ... Pledge financial and technical assistance for recovery.",
     readingLines: [
-      { speaker: 'القراءة', text: 'Concessional financing.' },
-      { speaker: 'القراءة', text: 'Loans or financial support offered on more generous terms than market rates, featuring lower interest rates and longer grace or repayment periods.' },
-      { speaker: 'القراءة', text: 'ردّد معي: Concessional financing — lower interest rates.', isRepeatCue: true, repeatPauseSec: 2.8 },
+      { speaker: 'نص الورقة', text: "Donors' conference." },
+      {
+        speaker: 'نص الورقة',
+        text: 'An international meeting where governments and organizations pledge financial and technical assistance for recovery.',
+      },
+      {
+        speaker: 'القراءة',
+        text: "ردّد معي: Donors' conference — pledge financial and technical assistance for recovery.",
+        isRepeatCue: true,
+        repeatPauseSec: 2.6,
+      },
     ],
     dialogue: [
-      { speaker: 'HostF', display: 'الفتاة', text: 'طيب إعادة الإعمار بتحتاج فلوس كتير، فبيظهر المصطلح الاقتصادي المهم ده: Concessional financing — التمويل الميسّر. يعني قروض أو دعم مالي loans or financial support بشروط أكتر سخاءً من أسعار السوق العادية، بفائدة أقل lower interest rates وفترات سماح وسداد أطول!' },
-      { speaker: 'HostM', display: 'الشاب', text: 'In plain English, it is money lent on easier terms than normal bank loans, with lower interest and more time to pay back. وعبارة grace period معناها فترة السماح قبل ما يبدأ سداد أصل القرض.' },
-      { speaker: 'HostF', display: 'الفتاة', text: 'تعالوا نفكّك المشتقات لأنها أساسية في تقارير البنك الدولي وصندوق النقد: الفعل finance يموّل، financing تمويل، financial مالي. أما concession فلها معنيان: امتياز أو تنازل! ففي الاقتصاد concessional يعني ميسّر، وفي السياسة make a concession يعني يقدّم تنازلاً تفاوضياً.' },
-      { speaker: 'HostM', display: 'الشاب', text: 'وعندنا interest rate سعر الفائدة، وrepay يسدّد، والاسم repayment السداد، وكلمة generous سخي أو ميسّر لما تيجي مع شروط القروض! وعكس التمويل الميسّر هو commercial financing التمويل التجاري بأسعار السوق.' },
-      { speaker: 'HostF', display: 'الفتاة', text: 'في النطق والاستريس انتبهوا: con-CES-sion-al بتتنطق بصوت sh ناعم /ʃ/ والضغطة على CES. وكلمة fi-NAN-cing الضغطة على NAN (وممكن FI-nancing في الأمريكية). وفي الكلام المتصل: terms than market rates، وlonger grace period.' },
-      { speaker: 'HostM', display: 'الشاب', text: 'نصيحة لطلبة الاقتصاد: دايماً وضّح الفرق بين grants المنح اللي مش بتترد، وconcessional loans القروض الميسّرة اللي بتترد بشروط سهلة! ردّد الجملة دي: Developing nations rely on concessional financing to rebuild infrastructure.' },
+      {
+        speaker: 'HostM',
+        display: 'الشاب',
+        text: "المصطلح العاشر في الورقة هو: Donors' conference — مؤتمر للمانحين. ونصه بالظبط: An international meeting where governments and organizations pledge financial and technical assistance for recovery.",
+      },
+      {
+        speaker: 'HostF',
+        display: 'الفتاة',
+        text: 'بالعربية: اجتماع دولي تتعهد فيه الحكومات والمنظمات بتقديم مساعدات مالية وفنية من أجل التعافي. Notice the key verb pledge: معناه يتعهد رسمياً بدعم أو مبلغ مالي في مؤتمر دولي.',
+      },
+      {
+        speaker: 'HostM',
+        display: 'الشاب',
+        text: 'المشتقات المهمة: donate يتبرع أو يمنح، donation تبرع أو منحة، donor مانح أو جهة مانحة، وpledge تعهّد أو يتعهّد. وفرّق بين financial assistance المساعدة المالية وtechnical assistance المساعدة الفنية والخبرات.',
+      },
+      {
+        speaker: 'HostF',
+        display: 'الفتاة',
+        text: "في النطق: DO-nors' CON-fer-ence — انتبه إن conference تلات مقاطع سريعة غالباً CON-frence، والفاصلة العليا بعد الـ s لأن المؤتمر يضم عدة مانحين مش مانح واحد! وفي الصحافة بنقول host a donors' conference أو convene a donors' conference.",
+      },
     ],
-    repeatCloseCue: 'ردّد: Developing nations rely on concessional financing to rebuild infrastructure.',
-    repeatPauseSec: 3.0,
+    repeatCloseCue: "ردّد: Governments pledged assistance for recovery at the donors' conference.",
+    repeatPauseSec: 2.8,
   },
   {
-    id: 'debt-relief',
-    term: 'Debt relief',
+    id: 'concessional-finance',
+    term: 'Concessional finance',
     readingText:
-      'Term five. Debt relief. ... The partial or full reduction, restructuring, or cancellation of a country’s sovereign debt to ease economic pressure and free up funds for recovery. ... Repeat after me: ... Debt relief. ... Ease economic pressure.',
+      'Term eleven. Concessional finance. ... Loans or grants provided on terms more favorable than the market, with low interest rates and long repayment periods. ... Repeat after me: ... Concessional finance. ... Low interest rates and long repayment periods.',
     readingLines: [
-      { speaker: 'القراءة', text: 'Debt relief.' },
-      { speaker: 'القراءة', text: 'The partial or full reduction, restructuring, or cancellation of a country’s sovereign debt to ease economic pressure and free up funds for recovery.' },
-      { speaker: 'القراءة', text: 'ردّد معي: Debt relief — ease economic pressure.', isRepeatCue: true, repeatPauseSec: 2.8 },
+      { speaker: 'نص الورقة', text: 'Concessional finance.' },
+      {
+        speaker: 'نص الورقة',
+        text: 'Loans or grants provided on terms more favorable than the market, with low interest rates and long repayment periods.',
+      },
+      {
+        speaker: 'القراءة',
+        text: 'ردّد معي: Concessional finance — low interest rates and long repayment periods.',
+        isRepeatCue: true,
+        repeatPauseSec: 2.6,
+      },
     ],
     dialogue: [
-      { speaker: 'HostM', display: 'الشاب', text: 'ونختم الوحدة التانية بمصطلح اقتصادي محوري جداً: Debt relief — تخفيف أعباء الديون. يعني خفض جزئي أو كلي partial or full reduction، أو إعادة هيكلة restructuring، أو إلغاء cancellation للديون السيادية sovereign debt عشان نخفف الضغط الاقتصادي ونوفّر تمويل للتعافي!' },
-      { speaker: 'HostF', display: 'الفتاة', text: 'In simple English, debt relief means reducing or canceling part of what a country owes so it can spend more on health, schools, and recovery. وعبارة free up funds معناها إتاحة أو تحرير أموال كانت محبوسة لخدمة الدين.' },
-      { speaker: 'HostM', display: 'الشاب', text: 'مشتقات المصطلح مهمة جداً في الأخبار الاقتصادية: sovereign debt الدَّين السيادي، debtor دولة أو جهة مدينة، creditor دائن أو مقرض. وعندنا restructure يعيد هيكلة، وdebt restructuring إعادة هيكلة الديون — وده غير default اللي معناه تعثّر أو تخلف عن السداد!' },
-      { speaker: 'HostF', display: 'الفتاة', text: 'وكمان relief بتعني تخفيف في الاقتصاد زي debt relief أو tax relief إعفاء ضريبي، وفي السياسة والإغاثة بتعني إغاثة زي humanitarian relief! والفعل relieve يخفف، وpartial جزئي عكسها full أو complete كلي، وrecovery تعافٍ اقتصادي.' },
-      { speaker: 'HostM', display: 'الشاب', text: 'أشهر غلطة نطق في الاقتصاد كله: حرف b في كلمة debt صامت تماماً! بنقولها DET مش deb-t! وكمان في debtor حرف b صامت: DET-er! وre-LIEF الضغطة على المقطع التاني، وSOV-er-eign الـ g صامتة.' },
-      { speaker: 'HostF', display: 'الفتاة', text: 'مهنياً في البيانات الرسمية استخدم تعبيرات دقيقة زي negotiate debt relief أو qualify for debt relief. يلا اختموا الوحدة التانية بترديد الجملة دي بثقة: Creditors agreed on debt relief to free up funds for economic recovery.' },
+      {
+        speaker: 'HostF',
+        display: 'الفتاة',
+        text: 'ونختم الوحدة التانية بالمصطلح الحادي عشر زي ما في الورقة بالظبط: Concessional finance — تمويل ميسّر. والنص الأولي: Loans or grants provided on terms more favorable than the market, with low interest rates and long repayment periods.',
+      },
+      {
+        speaker: 'HostM',
+        display: 'الشاب',
+        text: 'يعني بالعربية: قروض أو منح تُقدَّم بشروط أكثر ملاءمة وتيسيراً من السوق، وبأسعار فائدة منخفضة وفترات سداد طويلة. Notice the paper includes both loans قروض تُردّ وgrants منح لا تُردّ!',
+      },
+      {
+        speaker: 'HostF',
+        display: 'الفتاة',
+        text: 'المشتقات المهمة: finance يموّل أو تمويل، financial مالي، concession امتياز أو تنازل، favorable مؤاتٍ أو ملاءم، interest rate سعر الفائدة، وrepay يسدّد وrepayment السداد.',
+      },
+      {
+        speaker: 'HostM',
+        display: 'الشاب',
+        text: 'في النطق: con-CES-sion-al حرفَا ss يُنطقان /ʃ/ ناعم والضغطة على CES، وFI-nance أو fi-NANCE الاتنين صح، وFA-vor-a-ble الضغطة على المقطع الأول. وبكده نكون خلّصنا مصطلحات الوحدة التانية من ستة لإحدى عشر كاملة!',
+      },
     ],
-    repeatCloseCue: 'ردّد: Creditors agreed on debt relief to free up funds for economic recovery.',
-    repeatPauseSec: 3.2,
+    repeatCloseCue: 'ردّد: Concessional finance offers low interest rates and long repayment periods.',
+    repeatPauseSec: 3.0,
   },
 ];
 
@@ -139,36 +294,29 @@ function sleep(ms) {
 }
 
 function getDurationSec(filePath) {
-  const out = execFileSync('ffprobe', [
-    '-v', 'error',
-    '-show_entries', 'format=duration',
-    '-of', 'default=noprint_wrappers=1:nokey=1',
-    filePath,
-  ], { encoding: 'utf8' }).trim();
+  const out = execFileSync(
+    'ffprobe',
+    ['-v', 'error', '-show_entries', 'format=duration', '-of', 'default=noprint_wrappers=1:nokey=1', filePath],
+    { encoding: 'utf8' }
+  ).trim();
   const num = Number(out);
   return Number.isFinite(num) ? num : 0;
 }
 
 function convertToStandardWav(inputPath, outWavPath) {
-  execFileSync('ffmpeg', [
-    '-y',
-    '-i', inputPath,
-    '-ar', '24000',
-    '-ac', '1',
-    '-sample_fmt', 's16',
-    outWavPath,
-  ], { stdio: 'ignore' });
+  execFileSync(
+    'ffmpeg',
+    ['-y', '-i', inputPath, '-ar', '24000', '-ac', '1', '-sample_fmt', 's16', outWavPath],
+    { stdio: 'ignore' }
+  );
 }
 
 function makeSilenceWav(durationSec, outWavPath) {
-  execFileSync('ffmpeg', [
-    '-y',
-    '-f', 'lavfi',
-    '-i', 'anullsrc=r=24000:cl=mono',
-    '-t', String(durationSec),
-    '-sample_fmt', 's16',
-    outWavPath,
-  ], { stdio: 'ignore' });
+  execFileSync(
+    'ffmpeg',
+    ['-y', '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono', '-t', String(durationSec), '-sample_fmt', 's16', outWavPath],
+    { stdio: 'ignore' }
+  );
 }
 
 function saveBase64Audio(base64Data, outPath) {
@@ -204,7 +352,7 @@ async function generateReadingWav(term) {
 
   console.log(`[tts] reading ${term.id}...`);
   const style =
-    'Speak as a vivid, calm, authoritative international news broadcaster and English professor. Read slowly, clearly, and warmly with natural pauses at ellipses so Political Science students can absorb pronunciation and word stress.';
+    'Speak as a vivid, calm, authoritative international news broadcaster and English professor. Read the exact glossary entry slowly, clearly, and warmly with natural pauses at ellipses so Political Science students can absorb pronunciation and word stress.';
 
   const maxAttempts = 4;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
@@ -325,11 +473,12 @@ function updateQuizClipTimings(timings) {
   const quizzesPath = path.resolve('src/data/quizzesData.ts');
   if (!fs.existsSync(quizzesPath)) return;
   const map = [
-    { id: 'pe2-ls-1', termId: 'de-escalation', windowSec: 8.0 },
-    { id: 'pe2-ls-2', termId: 'humanitarian-corridor', windowSec: 8.0 },
-    { id: 'pe2-ls-3', termId: 'reconstruction', windowSec: 8.0 },
-    { id: 'pe2-ls-4', termId: 'concessional-financing', windowSec: 8.5 },
-    { id: 'pe2-ls-5', termId: 'debt-relief', windowSec: 8.0 },
+    { id: 'pe2-ls-1', termId: 'de-escalation', windowSec: 8.5 },
+    { id: 'pe2-ls-2', termId: 'demilitarisation', windowSec: 8.5 },
+    { id: 'pe2-ls-3', termId: 'humanitarian-corridor', windowSec: 8.5 },
+    { id: 'pe2-ls-4', termId: 'reconstruction', windowSec: 8.5 },
+    { id: 'pe2-ls-5', termId: 'donors-conference', windowSec: 8.5 },
+    { id: 'pe2-ls-6', termId: 'concessional-finance', windowSec: 8.5 },
   ];
   let content = fs.readFileSync(quizzesPath, 'utf8');
   let changed = false;
@@ -358,13 +507,13 @@ async function main() {
   const chimeTermWav = path.join(TMP_DIR, 'chime-term.wav');
   const silShort = path.join(TMP_DIR, 'sil-0.6.wav');
   const silMid = path.join(TMP_DIR, 'sil-2.6.wav');
-  const silLong = path.join(TMP_DIR, 'sil-3.0.wav');
+  const silLong = path.join(TMP_DIR, 'sil-2.8.wav');
 
   convertToStandardWav(CHIME_SOFT, chimeSoftWav);
   convertToStandardWav(CHIME_TERM, chimeTermWav);
   makeSilenceWav(0.6, silShort);
   makeSilenceWav(2.6, silMid);
-  makeSilenceWav(3.0, silLong);
+  makeSilenceWav(2.8, silLong);
 
   const chimeSoftDur = getDurationSec(chimeSoftWav);
   const chimeTermDur = getDurationSec(chimeTermWav);
@@ -391,14 +540,14 @@ async function main() {
 
     const termStartSec = Number(cursor.toFixed(2));
 
-    // 1. Reading block
+    // 1. Verbatim Reading block
     concatParts.push(readWav);
     const readingStartSec = cursor;
     const readingEndSec = cursor + readDur;
     const readingTimed = distributeLineTimings(term.readingLines, readingStartSec, readingEndSec);
     cursor = readingEndSec;
 
-    // 2. Real repeat silence after reading (2.6s) + soft chime + short gap
+    // 2. Real repeat silence + soft chime
     concatParts.push(silMid);
     cursor += 2.6;
     concatParts.push(chimeSoftWav);
@@ -406,17 +555,17 @@ async function main() {
     concatParts.push(silShort);
     cursor += 0.6;
 
-    // 3. Dialogue block
+    // 3. Explanation Dialogue block
     concatParts.push(dialWav);
     const dialogueStartSec = cursor;
     const dialogueEndSec = cursor + dialDur;
     const dialogueTimed = distributeLineTimings(term.dialogue, dialogueStartSec, dialogueEndSec);
     cursor = dialogueEndSec;
 
-    // 4. Repeat-after-me silence at end of dialogue (3.0s)
+    // 4. Repeat-after-me silence at end of dialogue
     const repeatStartSec = Number(cursor.toFixed(2));
     concatParts.push(silLong);
-    cursor += 3.0;
+    cursor += 2.8;
     const repeatEndSec = Number(cursor.toFixed(2));
 
     const termLines = [
@@ -426,7 +575,7 @@ async function main() {
         speaker: 'تدريب الترديد',
         text: term.repeatCloseCue,
         isRepeatCue: true,
-        repeatPauseSec: 3.0,
+        repeatPauseSec: 2.8,
         startSec: repeatStartSec,
         endSec: repeatEndSec,
         termId: term.id,
@@ -447,7 +596,7 @@ async function main() {
     };
     timings.allLines.push(...termLines);
 
-    // 5. Term transition chime between terms (except after last)
+    // 5. Transition chime between terms
     if (i < TERMS.length - 1) {
       concatParts.push(chimeTermWav);
       cursor += chimeTermDur;
@@ -463,25 +612,18 @@ async function main() {
   );
 
   const combinedWav = path.join(TMP_DIR, 'unit2-full.wav');
-  execFileSync('ffmpeg', [
-    '-y',
-    '-f', 'concat',
-    '-safe', '0',
-    '-i', listFile,
-    '-c', 'copy',
-    combinedWav,
-  ], { stdio: 'ignore' });
+  execFileSync(
+    'ffmpeg',
+    ['-y', '-f', 'concat', '-safe', '0', '-i', listFile, '-c', 'copy', combinedWav],
+    { stdio: 'ignore' }
+  );
 
   const finalMp3 = path.join(OUT_DIR, 'unit2-full.mp3');
-  execFileSync('ffmpeg', [
-    '-y',
-    '-i', combinedWav,
-    '-codec:a', 'libmp3lame',
-    '-b:a', '64k',
-    '-ar', '24000',
-    '-ac', '1',
-    finalMp3,
-  ], { stdio: 'ignore' });
+  execFileSync(
+    'ffmpeg',
+    ['-y', '-i', combinedWav, '-codec:a', 'libmp3lame', '-b:a', '64k', '-ar', '24000', '-ac', '1', finalMp3],
+    { stdio: 'ignore' }
+  );
 
   const actualDuration = getDurationSec(finalMp3);
   timings.totalDurationSec = Number(actualDuration.toFixed(2));
