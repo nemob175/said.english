@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
+  ArrowLeft,
   ArrowRight,
   BookOpen,
   CheckCircle2,
@@ -18,13 +19,14 @@ import {
   POL_ECON_PRACTICE_MODELS,
   type PracticeModelId,
 } from '../data/politicalEconomyPracticeData';
-import { downloadAudioAtSpeed } from '../lib/audioSpeedExport';
+import { downloadAudioAtSpeed, triggerDirectMp3Download } from '../lib/audioSpeedExport';
 
 interface PoliticalEconomyPracticeViewProps {
   modelId: PracticeModelId;
   onNavigateHome: () => void;
   onNavigateCourses: () => void;
   onNavigatePolEcon: () => void;
+  onSelectSlug?: (slug: string) => void;
   onTrackClick?: (itemId: string) => void;
 }
 
@@ -42,16 +44,19 @@ export const PoliticalEconomyPracticeView: React.FC<PoliticalEconomyPracticeView
   onNavigateHome,
   onNavigateCourses,
   onNavigatePolEcon,
+  onSelectSlug,
   onTrackClick,
 }) => {
   const model = POL_ECON_PRACTICE_MODELS[modelId];
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const exportAbortRef = useRef<AbortController | null>(null);
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(model.totalDurationSec);
   const [playbackRate, setPlaybackRate] = useState(1);
   const [isExporting, setIsExporting] = useState(false);
+  const [exportProgress, setExportProgress] = useState(0);
   const [activeTab, setActiveTab] = useState<'reading' | 'traps' | 'qa'>('reading');
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, string>>({});
   const [revealedQuestions, setRevealedQuestions] = useState<Record<number, boolean>>({});
@@ -67,6 +72,7 @@ export const PoliticalEconomyPracticeView: React.FC<PoliticalEconomyPracticeView
       audioRef.current.pause();
       audioRef.current.currentTime = 0;
     }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [modelId, model.totalDurationSec]);
 
   const togglePlay = () => {
@@ -107,14 +113,78 @@ export const PoliticalEconomyPracticeView: React.FC<PoliticalEconomyPracticeView
 
   const handleDownload = async () => {
     if (isExporting) return;
+    if (Math.abs(playbackRate - 1.0) < 0.005) {
+      triggerDirectMp3Download(model.audioPath, `${model.id}-100pct.mp3`);
+      onTrackClick?.(`download-${model.id}-100`);
+      return;
+    }
     setIsExporting(true);
+    setExportProgress(0);
+    const controller = new AbortController();
+    exportAbortRef.current = controller;
     try {
-      await downloadAudioAtSpeed(model.audioPath, playbackRate, model.id);
+      await downloadAudioAtSpeed(
+        model.audioPath,
+        playbackRate,
+        model.id,
+        (pct) => setExportProgress(pct),
+        controller.signal
+      );
       onTrackClick?.(`download-${model.id}`);
+    } catch {
+      // ignore cancel
     } finally {
+      exportAbortRef.current = null;
       setIsExporting(false);
+      setExportProgress(0);
     }
   };
+
+  const prevNav =
+    modelId === 'practice-nile'
+      ? { label: 'الوحدة السادسة', target: 'unit6' }
+      : { label: 'النموذج التطبيقي الأول: مياه النيل', target: 'practice-nile' };
+
+  const nextNav =
+    modelId === 'practice-nile'
+      ? { label: 'النموذج التطبيقي الثاني: هجوم مطار الرياض', target: 'practice-riyadh' }
+      : null;
+
+  const renderPracticePager = (className: string) => (
+    <nav
+      aria-label="التنقل بين النماذج والوحدات"
+      className={`flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 rounded-2xl p-3.5 sm:px-5 ${className}`}
+    >
+      <button
+        type="button"
+        onClick={() => (onSelectSlug ? onSelectSlug(prevNav.target) : onNavigatePolEcon())}
+        className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-700 hover:text-teal-800 cursor-pointer transition-colors"
+      >
+        <ArrowRight className="w-4 h-4 shrink-0" />
+        <span>السابق: {prevNav.label}</span>
+      </button>
+
+      {nextNav ? (
+        <button
+          type="button"
+          onClick={() => (onSelectSlug ? onSelectSlug(nextNav.target) : onNavigatePolEcon())}
+          className="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-teal-800 hover:text-teal-950 cursor-pointer transition-colors"
+        >
+          <span>التالي: {nextNav.label}</span>
+          <ArrowLeft className="w-4 h-4 shrink-0" />
+        </button>
+      ) : (
+        <button
+          type="button"
+          onClick={onNavigatePolEcon}
+          className="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-teal-800 hover:text-teal-950 cursor-pointer transition-colors"
+        >
+          <span>العودة لقائمة الوحدات</span>
+          <ArrowLeft className="w-4 h-4 shrink-0" />
+        </button>
+      )}
+    </nav>
+  );
 
   const effectiveDuration = duration || model.totalDurationSec || 1;
   const progressPct = Math.min(100, (currentTime / effectiveDuration) * 100);
@@ -149,7 +219,7 @@ export const PoliticalEconomyPracticeView: React.FC<PoliticalEconomyPracticeView
       />
 
       {/* Breadcrumb */}
-      <nav aria-label="مسار التنقل" className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-6">
+      <nav aria-label="مسار التنقل" className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-5">
         <button type="button" onClick={onNavigateHome} className="hover:text-teal-800 cursor-pointer">
           الرئيسية
         </button>
@@ -164,6 +234,9 @@ export const PoliticalEconomyPracticeView: React.FC<PoliticalEconomyPracticeView
         <span aria-hidden="true">/</span>
         <span className="text-slate-800 font-bold">{model.badgeAr}</span>
       </nav>
+
+      {/* Top Navigation */}
+      {renderPracticePager('mb-6')}
 
       {/* Header */}
       <header className="mb-8">
@@ -205,15 +278,28 @@ export const PoliticalEconomyPracticeView: React.FC<PoliticalEconomyPracticeView
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={handleDownload}
-            disabled={isExporting}
-            className="inline-flex items-center gap-1.5 h-9 px-3.5 text-xs font-bold bg-white/10 hover:bg-white/20 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
-          >
-            <Download className="w-3.5 h-3.5" />
-            {isExporting ? 'جاري التجهيز...' : 'تحميل MP3'}
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => triggerDirectMp3Download(model.audioPath, `${model.id}-100pct.mp3`)}
+              className="inline-flex items-center gap-1.5 h-9 px-3.5 text-xs font-bold bg-teal-600 hover:bg-teal-500 rounded-lg transition-colors cursor-pointer"
+            >
+              <Download className="w-3.5 h-3.5" />
+              تنزيل فوري (MP3)
+            </button>
+            {Math.abs(playbackRate - 1.0) >= 0.005 && (
+              <button
+                type="button"
+                onClick={isExporting ? () => exportAbortRef.current?.abort() : handleDownload}
+                className="inline-flex items-center gap-1.5 h-9 px-3.5 text-xs font-bold bg-white/10 hover:bg-white/20 rounded-lg transition-colors cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5" />
+                {isExporting
+                  ? `جارٍ التجهيز ${exportProgress}% (إلغاء)`
+                  : `تجهيز بسرعة ${Math.round(playbackRate * 100)}%`}
+              </button>
+            )}
+          </div>
         </div>
 
         {/* Section jump buttons */}
@@ -592,8 +678,11 @@ export const PoliticalEconomyPracticeView: React.FC<PoliticalEconomyPracticeView
         </section>
       )}
 
+      {/* Bottom Navigation */}
+      {renderPracticePager('mt-10')}
+
       {/* Back link */}
-      <div className="mt-10 pt-5 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+      <div className="mt-5 pt-5 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
         <button
           type="button"
           onClick={onNavigatePolEcon}

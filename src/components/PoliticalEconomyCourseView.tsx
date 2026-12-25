@@ -58,7 +58,7 @@ import {
   POL_ECON_U6_TERMS,
   POL_ECON_U6_TOTAL_DURATION,
 } from '../data/politicalEconomyUnit6Data';
-import { downloadAudioAtSpeed } from '../lib/audioSpeedExport';
+import { downloadAudioAtSpeed, triggerDirectMp3Download } from '../lib/audioSpeedExport';
 import { computeWordRanges, findActiveLineIndex } from '../lib/scriptSync';
 import { PanoramicTermViewer } from './PanoramicTermViewer';
 import { PoliticalEconomyPracticeView } from './PoliticalEconomyPracticeView';
@@ -281,9 +281,11 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
   const [playbackRate, setPlaybackRate] = useState(1);
   const [menuOpen, setMenuOpen] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
+  const [exportProgress, setExportProgress] = useState(0);
   const [exportError, setExportError] = useState<string | null>(null);
   const [playingSliceTermId, setPlayingSliceTermId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const exportAbortRef = useRef<AbortController | null>(null);
 
   // Fullscreen 3D Panoramic Viewer state (enabled for Unit 1 only; deferred for Unit 2)
   const [panoramaState, setPanoramaState] = useState<{
@@ -407,6 +409,7 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
   const handleOpenUnit = (unitId: PolEconUnitId) => {
     onSelectTermSlug(unitId);
     onTrackClick?.(`pol-econ-open-${unitId}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleBackToUnits = () => {
@@ -506,16 +509,40 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
   const handleDownloadMp3 = async () => {
     if (isExporting || !activeUnit) return;
     setExportError(null);
+    setExportProgress(0);
     setIsExporting(true);
+    const controller = new AbortController();
+    exportAbortRef.current = controller;
     try {
-      await downloadAudioAtSpeed(activeUnit.audioPath, playbackRate, activeUnit.exportName);
+      await downloadAudioAtSpeed(
+        activeUnit.audioPath,
+        playbackRate,
+        activeUnit.exportName,
+        (pct) => setExportProgress(pct),
+        controller.signal
+      );
       onTrackClick?.(`download-${activeUnit.exportName}`);
       setMenuOpen(false);
-    } catch {
-      setExportError('تعذر تجهيز ملف MP3 بالسرعة المختارة.');
+    } catch (err) {
+      if ((err as DOMException)?.name !== 'AbortError') {
+        setExportError('تعذر تجهيز ملف MP3 بالسرعة المختارة. يمكنك استخدام التنزيل الفوري (100%).');
+      }
     } finally {
+      exportAbortRef.current = null;
       setIsExporting(false);
+      setExportProgress(0);
     }
+  };
+
+  const handleDirectDownload = () => {
+    if (!activeUnit) return;
+    triggerDirectMp3Download(activeUnit.audioPath, `${activeUnit.exportName}-100pct.mp3`);
+    onTrackClick?.(`download-${activeUnit.exportName}-100`);
+    setMenuOpen(false);
+  };
+
+  const handleCancelExport = () => {
+    exportAbortRef.current?.abort();
   };
 
   // ================= OVERVIEW PAGE: UNITS ONLY =================
@@ -527,6 +554,7 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
         onNavigateHome={onNavigateHome}
         onNavigateCourses={onNavigateCourses}
         onNavigatePolEcon={() => onSelectTermSlug(null)}
+        onSelectSlug={(slug) => onSelectTermSlug(slug)}
         onTrackClick={onTrackClick}
       />
     );
@@ -743,6 +771,67 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
   const effectiveDuration = duration || activeUnit.totalDuration || 1;
   const progressPct = Math.min(100, (currentTime / effectiveDuration) * 100);
 
+  const UNIT_ORDER: PolEconUnitId[] = ['unit1', 'unit2', 'unit3', 'unit4', 'unit5', 'unit6'];
+  const currentUnitIdx = UNIT_ORDER.indexOf(activeUnit.id);
+  const prevUnit = currentUnitIdx > 0 ? POL_ECON_UNITS[UNIT_ORDER[currentUnitIdx - 1]] : null;
+  const nextUnit =
+    currentUnitIdx >= 0 && currentUnitIdx < UNIT_ORDER.length - 1
+      ? POL_ECON_UNITS[UNIT_ORDER[currentUnitIdx + 1]]
+      : null;
+
+  const renderUnitPager = (className: string) => (
+    <nav
+      aria-label="التنقل بين الوحدات"
+      className={`flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 rounded-2xl p-3.5 sm:px-5 ${className}`}
+    >
+      {prevUnit ? (
+        <button
+          type="button"
+          onClick={() => handleOpenUnit(prevUnit.id)}
+          className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-700 hover:text-teal-800 cursor-pointer transition-colors"
+        >
+          <ArrowRight className="w-4 h-4 shrink-0" />
+          <span>
+            السابقة: <span className="text-slate-900">{prevUnit.badgeAr}</span>
+          </span>
+        </button>
+      ) : (
+        <button
+          type="button"
+          onClick={handleBackToUnits}
+          className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-600 hover:text-teal-800 cursor-pointer transition-colors"
+        >
+          <ArrowRight className="w-4 h-4 shrink-0" />
+          <span>قائمة الوحدات</span>
+        </button>
+      )}
+
+      <span className="text-xs font-mono-num font-bold text-slate-500 hidden sm:inline">
+        الوحدة {currentUnitIdx + 1} من {UNIT_ORDER.length}
+      </span>
+
+      {nextUnit ? (
+        <button
+          type="button"
+          onClick={() => handleOpenUnit(nextUnit.id)}
+          className="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-teal-800 hover:text-teal-950 cursor-pointer transition-colors"
+        >
+          <span>التالية: {nextUnit.badgeAr}</span>
+          <ArrowLeft className="w-4 h-4 shrink-0" />
+        </button>
+      ) : (
+        <button
+          type="button"
+          onClick={() => onSelectTermSlug('practice-nile')}
+          className="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-teal-800 hover:text-teal-950 cursor-pointer transition-colors"
+        >
+          <span>التالي: النموذج التطبيقي الأول</span>
+          <ArrowLeft className="w-4 h-4 shrink-0" />
+        </button>
+      )}
+    </nav>
+  );
+
   return (
     <div className="max-w-6xl mx-auto px-6 lg:px-10 py-10 lg:py-14">
       {/* Hidden unified pre-generated MP3 element */}
@@ -776,7 +865,7 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
       />
 
       {/* Breadcrumb */}
-      <nav aria-label="مسار التنقل" className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-6">
+      <nav aria-label="مسار التنقل" className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-5">
         <button
           type="button"
           onClick={onNavigateHome}
@@ -805,6 +894,9 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
           {activeUnit.badgeAr} ({activeUnit.rangeAr})
         </span>
       </nav>
+
+      {/* Top Unit Navigation */}
+      {renderUnitPager('mb-6')}
 
       {/* Unit Header */}
       <div className="bg-white border border-slate-200 rounded-2xl p-6 lg:p-8 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -988,15 +1080,49 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
                     </div>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={handleDownloadMp3}
-                    disabled={isExporting}
-                    className="w-full inline-flex items-center justify-center gap-1.5 h-9 px-3 text-xs font-bold text-teal-900 bg-teal-50 hover:bg-teal-100 border border-teal-200 rounded-lg transition-colors cursor-pointer disabled:opacity-60"
-                  >
-                    <Download className="w-3.5 h-3.5" />
-                    {isExporting ? 'جارٍ التجهيز...' : `تنزيل MP3 (${speedPct}%)`}
-                  </button>
+                  <div className="space-y-2">
+                    <button
+                      type="button"
+                      onClick={handleDirectDownload}
+                      className="w-full inline-flex items-center justify-center gap-1.5 h-9 px-3 text-xs font-bold text-white bg-teal-700 hover:bg-teal-800 rounded-lg transition-colors cursor-pointer"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      تنزيل فوري بالسرعة الأصلية (100%)
+                    </button>
+
+                    {Math.abs(playbackRate - 1.0) >= 0.005 && (
+                      <div className="space-y-1.5">
+                        <button
+                          type="button"
+                          onClick={handleDownloadMp3}
+                          disabled={isExporting}
+                          className="w-full inline-flex items-center justify-center gap-1.5 h-9 px-3 text-xs font-bold text-teal-900 bg-teal-50 hover:bg-teal-100 border border-teal-200 rounded-lg transition-colors cursor-pointer disabled:opacity-70"
+                        >
+                          <Download className="w-3.5 h-3.5" />
+                          {isExporting
+                            ? `جارٍ التجهيز... ${exportProgress}%`
+                            : `تجهيز وتنزيل MP3 (${speedPct}%)`}
+                        </button>
+                        {isExporting && (
+                          <div className="space-y-1">
+                            <div className="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                              <div
+                                className="h-full bg-teal-600 transition-all duration-150"
+                                style={{ width: `${Math.max(4, exportProgress)}%` }}
+                              />
+                            </div>
+                            <button
+                              type="button"
+                              onClick={handleCancelExport}
+                              className="text-[11px] font-bold text-slate-500 hover:text-red-700 cursor-pointer"
+                            >
+                              إلغاء التجهيز
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
 
                   {exportError && <p className="text-[11px] text-red-700">{exportError}</p>}
                 </div>
@@ -1424,8 +1550,11 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
         </button>
       </div>
 
-      {/* Bottom Navigation */}
-      <div className="mt-8 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
+      {/* Bottom Unit Navigation */}
+      {renderUnitPager('mt-8')}
+
+      {/* Bottom Links */}
+      <div className="mt-5 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
         <button
           type="button"
           onClick={handleBackToUnits}
