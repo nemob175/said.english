@@ -1,0 +1,232 @@
+{
+  "dualVoices": true,
+  "models": {
+    "nile": {
+      "audioPath": "/media/political-economy/practice-nile-full.mp3",
+      "totalDurationSec": 210.62,
+      "sections": {
+        "reading": {
+          "startSec": 0,
+          "endSec": 92.34,
+          "lines": [
+            {
+              "speaker": "الأستاذ",
+              "text": "Practical Model One. No compromise on Nile water. Doaa El-Bey, Tuesday twenty-ninth of September, twenty twenty-six.",
+              "startSec": 0,
+              "endSec": 8.33
+            },
+            {
+              "speaker": "الأستاذ",
+              "text": "Egypt is continuing its diplomatic campaign to highlight the importance of its water security and the danger of any unilateral approach on the Grand Ethiopian Renaissance Dam.",
+              "startSec": 8.33,
+              "endSec": 20.15
+            },
+            {
+              "speaker": "الأستاذة",
+              "text": "Prime Minister Mustafa Madbouli forcefully reiterated before the UN General Assembly last week that the Nile is an existential issue for the Egyptian people and one that allows no room for compromise, while calling for a binding agreement that protects the rights and interests of all the countries sharing the Nile’s water.",
+              "startSec": 20.15,
+              "endSec": 40.77
+            },
+            {
+              "speaker": "الأستاذ",
+              "text": "In his speech, he reiterated Egypt’s unwavering stand that shared water resources cannot be managed through unilateral measures or by imposing a fait accompli, but instead must be done via cooperation and binding agreements that conform to international law and protect the rights of all the parties sharing the Nile.",
+              "startSec": 40.77,
+              "endSec": 60.97
+            },
+            {
+              "speaker": "الأستاذة",
+              "text": "Madbouli was referring to the fifteen-year dispute with Ethiopia over the Grand Ethiopian Renaissance Dam, GERD, in order to reach an agreement on the filling and operation of the dam.",
+              "startSec": 60.97,
+              "endSec": 73.32
+            },
+            {
+              "speaker": "الأستاذ",
+              "text": "Egypt does not oppose Ethiopia’s right to establish development projects or utilise its resources, explained Abbas Sharaki, a professor of geology and water resources at Cairo University, but it draws a line between the right to development and the rights of downstream countries sharing the Nile.",
+              "startSec": 73.32,
+              "endSec": 92.34
+            }
+          ]
+        },
+        "explanation": {
+          "startSec": 94.79,
+          "endSec": 210.57,
+          "lines": [
+            {
+              "speaker": "الأستاذة",
+              "text": "يلا نشرح مقال مياه النيل جملة بجملة ونركّز على فخاخ الترجمة الحرفية. في العنوان No compromise on Nile water: فخ الترجمة الحرفية هو إنك تقول لا تسوية، لكن الصح صحفياً: لا مساومة أو لا تفريط في مياه النيل. وفي الفقرة الأولى: diplomatic campaign حملة دبلوماسية، water security الأمن المائي، وunilateral approach نهج أحادي الجانب — مش طريقة من جانب واحد وبس.",
+              "startSec": 94.79,
+              "endSec": 126.2
+            },
+            {
+              "speaker": "الأستاذ",
+              "text": "الفقرة التانية فيها تراكيب تقيلة جداً ومهمة: forcefully reiterated أكد بشدة وبحزم. existential issue قضية وجودية مش قضية موجودة! allows no room for compromise لا تقبل أي مجال للمساومة أو التهاون — مش لا تسمح بغرفة! وbinding agreement اتفاق قانوني مُلزم، وsharing the Nile’s water الدول المتشاطئة أو المشتركة في مياه النيل.",
+              "startSec": 126.2,
+              "endSec": 154.96
+            },
+            {
+              "speaker": "الأستاذة",
+              "text": "الفقرة التالتة: unwavering stand موقف ثابت لا يتزعزع. shared water resources الموارد المائية المشتركة. وخد بالك من المصطلح الفرنسي في قلب الإنجليزي: imposing a fait accompli يعني فرض الأمر الواقع، ونطقه فِيت آكوم-بلي، مش تترجمه عمل منجز حرفياً! وconform to international law تتفق أو تتماشى مع القانون الدولي — ولاحظ حرف الجر to.",
+              "startSec": 154.96,
+              "endSec": 184.21
+            },
+            {
+              "speaker": "الأستاذ",
+              "text": "الفقرة الرابعة والخامسة: fifteen-year dispute النزاع الممتد لخمسة عشر عاماً حول ملء السد وتشغيله، filling and operation. وأخيراً فخ ترجمة رائع في draws a line: مش بيرسم خط بالقلم! معناها يضع حداً فاصلاً بين حق التنمية وحقوق دول المصب downstream countries، وعكسها دول المنبع upstream countries.",
+              "startSec": 184.21,
+              "endSec": 210.57
+            }
+          ]
+        }
+      }
+    },
+    "riyadh": {
+      "audioPath": "/media/political-economy/practice-riyadh-full.mp3",
+      "totalDurationSec": 316.66,
+      "sections": {
+        "reading": {
+          "startSec": 0,
+          "endSec": 65.15,
+          "lines": [
+            {
+              "speaker": "الأستاذة",
+              "text": "Practical Model Two. One dead, eleven wounded in Sunday attack on Riyadh airport: Saudi authorities.",
+              "startSec": 0,
+              "endSec": 6.32
+            },
+            {
+              "speaker": "الأستاذة",
+              "text": "A fresh Houthi strike hit Riyadh’s international airport on Sunday, killing one person and wounding eleven others, a day after another deadly attack claimed by the Yemeni group forced authorities to suspend operations there.",
+              "startSec": 6.32,
+              "endSec": 18.92
+            },
+            {
+              "speaker": "الأستاذ",
+              "text": "Saturday’s attack, the deadliest on Saudi soil in more than a decade, was a sharp escalation in the Yemen war, where Riyadh has long militarily supported the internationally recognized government against the Houthis.",
+              "startSec": 18.92,
+              "endSec": 31.11
+            },
+            {
+              "speaker": "الأستاذة",
+              "text": "The rebel group on Sunday claimed multiple attacks over the last twenty-four hours, including on the airport, and threatened to keep targeting the kingdom’s transit hubs, calling them a theatre of operations for our forces.",
+              "startSec": 31.11,
+              "endSec": 43.65
+            },
+            {
+              "speaker": "الأستاذ",
+              "text": "Hours later, the Saudi-led coalition fighting the group reported that a projectile struck King Khalid International Airport, sparking a fire.",
+              "startSec": 43.65,
+              "endSec": 52.05
+            },
+            {
+              "speaker": "الأستاذة",
+              "text": "Air defenses also intercepted a missile nearby, it added.",
+              "startSec": 52.05,
+              "endSec": 56.2
+            },
+            {
+              "speaker": "الأستاذ",
+              "text": "The fresh attack on the airport killed one person — a Pakistani resident — and wounded eleven others, Saudi Arabia’s civil aviation authority said on X.",
+              "startSec": 56.2,
+              "endSec": 65.15
+            }
+          ]
+        },
+        "explanation": {
+          "startSec": 67.6,
+          "endSec": 153.71,
+          "lines": [
+            {
+              "speaker": "الأستاذ",
+              "text": "نفسّر الآن مقال هجوم مطار الرياض وفخاخ الترجمة الحرفية! في الفقرة الأولى: fresh Houthi strike مش ضربة طازجة! معناها ضربة أو غارة حوثية جديدة. وclaimed by the Yemeni group تبنّتها الجماعة اليمنية أو أعلنت مسؤوليتها عنها، مش ادّعتها حرفياً! وsuspend operations تعليق العمليات أو حركة الملاحة.",
+              "startSec": 67.6,
+              "endSec": 92.69
+            },
+            {
+              "speaker": "الأستاذة",
+              "text": "الفقرة التانية: on Saudi soil على الأراضي السعودية — مش على التربة السعودية! in more than a decade خلال أكثر من عقد أي عشر سنوات. وsharp escalation تصعيد حاد، وinternationally recognized government الحكومة المعترف بها دولياً.",
+              "startSec": 92.69,
+              "endSec": 112.6
+            },
+            {
+              "speaker": "الأستاذ",
+              "text": "الفقرة التالتة فيها فخين مشهورين: transit hubs معناها مراكز العبور أو مطارات ومنافذ النقل الدولية. وa theatre of operations أوعى تترجمها مسرح تمثيل! صحفياً معناها ساحة عمليات عسكرية، والتهجئة البريطانية theatre بننطقها ثِي-أَتَر.",
+              "startSec": 112.6,
+              "endSec": 132.84
+            },
+            {
+              "speaker": "الأستاذة",
+              "text": "الفقرات الأخيرة: projectile مقذوف، sparking a fire ما تترجمهاش شرارة نار بس، معناها مما أدى إلى اندلاع حريق. intercepted a missile اعترضت صاروخاً. وa Pakistani resident مقيم باكستاني، مش مقيم بمعنى بيت في سكن — يعني وافد مقيم في المملكة.",
+              "startSec": 132.84,
+              "endSec": 153.71
+            }
+          ]
+        },
+        "qa": {
+          "startSec": 156.51,
+          "endSec": 316.59,
+          "questionStartsSec": [
+            163.46,
+            177.46,
+            197.46,
+            211.46,
+            230.46,
+            247.46,
+            265.46,
+            280.46,
+            295.46
+          ],
+          "lines": [
+            {
+              "speaker": "الأستاذ",
+              "text": "يلا نحل الأسئلة التسعة بشكل نموذجي ونتعلم إزاي نفهم السؤال ونستخرج الدليل من المقال. Question one: Where did the attack take place? Jeddah, King Khalid, or Cairo International Airport? أداة السؤال Where بتسأل عن المكان، وفي الفقرة الرابعة مكتوب نصاً: struck King Khalid International Airport. الإجابة b.",
+              "startSec": 156.51,
+              "endSec": 179.13
+            },
+            {
+              "speaker": "الأستاذة",
+              "text": "Question two: When did the latest attack occur? Friday, Saturday, or Sunday? خد بالك من كلمة latest يعني الأحدث، لأن المقال ذكر يومين: السبت والأحد. في العنوان والفقرة الأولى الهجوم الجديد كان يوم Sunday. الإجابة c.",
+              "startSec": 179.13,
+              "endSec": 195.68
+            },
+            {
+              "speaker": "الأستاذ",
+              "text": "Question three: What was the nationality of the person killed? Saudi, Egyptian, or Pakistani? لاحظ في الورقة الحرف مكتوب d. في الفقرة الأخيرة بين الشرطتين مكتوب: a Pakistani resident. الإجابة d، Pakistani.",
+              "startSec": 195.68,
+              "endSec": 211.54
+            },
+            {
+              "speaker": "الأستاذة",
+              "text": "Question four: Who claimed responsibility for the attacks? Saudi government, Yemeni Houthi group, or international coalition? الفعل المفتاحي claimed responsibility يساوي claimed في الفقرتين الأولى والتالتة. الإجابة b، The Yemeni Houthi group.",
+              "startSec": 211.54,
+              "endSec": 229.96
+            },
+            {
+              "speaker": "الأستاذ",
+              "text": "Question five: What happened after Saturday’s attack? Expanded, suspended, or permanently closed? في الفقرة الأولى بعد another deadly attack: forced authorities to suspend operations there. وبنستبعد permanently closed لأنها كلمة مبالغة غير موجودة في النص. الإجابة b.",
+              "startSec": 229.96,
+              "endSec": 250.03
+            },
+            {
+              "speaker": "الأستاذة",
+              "text": "Question six: What did the Houthis threaten to continue targeting? Schools, hospitals, or the kingdom’s transit hubs? نبحث عن الفعل threatened to keep targeting في الفقرة التالتة، هنلاقي النص الحرفي: the kingdom’s transit hubs. الإجابة c.",
+              "startSec": 250.03,
+              "endSec": 268.17
+            },
+            {
+              "speaker": "الأستاذ",
+              "text": "Question seven: The word wounded means injured, arrested, or missing? سؤال مفردات، ومعنى wounded في سياق الهجوم والقتل هو مصاب أو جريح يعني Injured. الإجابة a. Question eight: escalation refers to a reduction in tension, an increase in intensity or severity, or a peaceful agreement? من السياق وصف الهجوم بـ deadliest فالكلمة تعني تصعيد وزيادة الحدة. الإجابة b.",
+              "startSec": 268.17,
+              "endSec": 294.79
+            },
+            {
+              "speaker": "الأستاذة",
+              "text": "Question nine: What was the immediate result of the projectile striking the airport? A fire broke out, expanded, or conflict ended? ندور على projectile struck في الفقرة الرابعة، بعدها فوراً sparking a fire يعني اندلاع حريق. الإجابة a، A fire broke out. بالتوفيق في كل نماذج القراءة والترجمة!",
+              "startSec": 294.79,
+              "endSec": 316.59
+            }
+          ]
+        }
+      }
+    }
+  }
+}

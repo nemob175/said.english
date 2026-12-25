@@ -52,11 +52,19 @@ import {
   POL_ECON_U5_TERMS,
   POL_ECON_U5_TOTAL_DURATION,
 } from '../data/politicalEconomyUnit5Data';
+import {
+  POL_ECON_U6_AUDIO_PATH,
+  POL_ECON_U6_PRESS_TEMPLATES,
+  POL_ECON_U6_TERMS,
+  POL_ECON_U6_TOTAL_DURATION,
+} from '../data/politicalEconomyUnit6Data';
 import { downloadAudioAtSpeed } from '../lib/audioSpeedExport';
 import { computeWordRanges, findActiveLineIndex } from '../lib/scriptSync';
 import { PanoramicTermViewer } from './PanoramicTermViewer';
+import { PoliticalEconomyPracticeView } from './PoliticalEconomyPracticeView';
+import { POL_ECON_PRACTICE_MODELS, type PracticeModelId } from '../data/politicalEconomyPracticeData';
 
-type PolEconUnitId = 'unit1' | 'unit2' | 'unit3' | 'unit4' | 'unit5';
+type PolEconUnitId = 'unit1' | 'unit2' | 'unit3' | 'unit4' | 'unit5' | 'unit6';
 
 interface PolEconUnitConfig {
   id: PolEconUnitId;
@@ -171,6 +179,25 @@ const POL_ECON_UNITS: Record<PolEconUnitId, PolEconUnitConfig> = {
     terms: POL_ECON_U5_TERMS,
     pressTemplates: POL_ECON_U5_PRESS_TEMPLATES,
   },
+  unit6: {
+    id: 'unit6',
+    badgeAr: 'الوحدة السادسة',
+    rangeAr: 'المصطلحات 30 – 35',
+    titleAr: 'مكافحة الفساد والحدود والحكومة التكنوقراطية والتعافي المبكر',
+    subtitleAr: '6 مصطلحات من الصفحة الثانية',
+    overviewDescAr:
+      'ضمانات مكافحة الفساد، الحدود والترتيبات الأمنية، بعثة مراقبة وقف إطلاق النار، حكومة تكنوقراطية، تأهيل البنية التحتية، والتعافي المبكر — مقطع صوتي واحد مجمّع يبدأ بنص الصفحة ثم الشرح والترجمات.',
+    audioLabelAr: 'المقطع الرئيسي المجمّع — الوحدة السادسة (المصطلحات 30 – 35)',
+    exportName: 'political-economy-unit6',
+    quizId: 'political-economy-unit6',
+    quizDescAr:
+      'اختبار سريع بـ 5 نماذج متجددة حول مصطلحات الوحدة السادسة (من 30 إلى 35) ختام الصفحة الثانية.',
+    audioPath: POL_ECON_U6_AUDIO_PATH,
+    totalDuration: POL_ECON_U6_TOTAL_DURATION,
+    supportsPanorama: false,
+    terms: POL_ECON_U6_TERMS,
+    pressTemplates: POL_ECON_U6_PRESS_TEMPLATES,
+  },
 };
 
 const UNIT1_TERM_IDS = new Set(POL_ECON_TERMS.map((t) => t.id));
@@ -178,6 +205,7 @@ const UNIT2_TERM_IDS = new Set(POL_ECON_U2_TERMS.map((t) => t.id));
 const UNIT3_TERM_IDS = new Set(POL_ECON_U3_TERMS.map((t) => t.id));
 const UNIT4_TERM_IDS = new Set(POL_ECON_U4_TERMS.map((t) => t.id));
 const UNIT5_TERM_IDS = new Set(POL_ECON_U5_TERMS.map((t) => t.id));
+const UNIT6_TERM_IDS = new Set(POL_ECON_U6_TERMS.map((t) => t.id));
 
 interface PoliticalEconomyCourseViewProps {
   activeTermSlug: string | null;
@@ -205,6 +233,8 @@ function resolveUnitFromSlug(slug: string | null): PolEconUnitId | null {
   if (slug === 'unit3') return 'unit3';
   if (slug === 'unit4') return 'unit4';
   if (slug === 'unit5') return 'unit5';
+  if (slug === 'unit6') return 'unit6';
+  if (UNIT6_TERM_IDS.has(slug)) return 'unit6';
   if (UNIT5_TERM_IDS.has(slug)) return 'unit5';
   if (UNIT4_TERM_IDS.has(slug)) return 'unit4';
   if (UNIT3_TERM_IDS.has(slug)) return 'unit3';
@@ -220,7 +250,8 @@ function isTermSlug(slug: string | null): boolean {
     UNIT2_TERM_IDS.has(slug) ||
     UNIT3_TERM_IDS.has(slug) ||
     UNIT4_TERM_IDS.has(slug) ||
-    UNIT5_TERM_IDS.has(slug)
+    UNIT5_TERM_IDS.has(slug) ||
+    UNIT6_TERM_IDS.has(slug)
   );
 }
 
@@ -488,6 +519,19 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
   };
 
   // ================= OVERVIEW PAGE: UNITS ONLY =================
+  // Practical Application Models view (Nile water & Riyadh airport + 9 Q&A)
+  if (activeTermSlug === 'practice-nile' || activeTermSlug === 'practice-riyadh') {
+    return (
+      <PoliticalEconomyPracticeView
+        modelId={activeTermSlug}
+        onNavigateHome={onNavigateHome}
+        onNavigateCourses={onNavigateCourses}
+        onNavigatePolEcon={() => onSelectTermSlug(null)}
+        onTrackClick={onTrackClick}
+      />
+    );
+  }
+
   if (!activeUnit) {
     return (
       <div className="max-w-6xl mx-auto px-6 lg:px-10 py-10 lg:py-14">
@@ -529,7 +573,7 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
                 Political &amp; Economic Terminology
               </p>
               <p className="text-xs text-slate-200">
-                5 وحدات متاحة · المصطلحات 1 – 29
+                6 وحدات متاحة · المصطلحات 1 – 35
               </p>
             </div>
           </div>
@@ -573,7 +617,7 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {(['unit1', 'unit2', 'unit3', 'unit4', 'unit5'] as PolEconUnitId[]).map((uid) => {
+            {(['unit1', 'unit2', 'unit3', 'unit4', 'unit5', 'unit6'] as PolEconUnitId[]).map((uid) => {
               const unit = POL_ECON_UNITS[uid];
               const score = quizBestScores?.[unit.quizId];
               return (
@@ -625,8 +669,62 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
           </div>
         </section>
 
+        {/* Practical Application Models (2 News Articles + Dual Reading + Traps + 9 Q&A) */}
+        <section aria-label="نماذج التطبيق العملي" className="mt-12">
+          <div className="mb-5">
+            <h2 className="text-xl font-extrabold text-slate-900">نماذج التطبيق العملي</h2>
+            <p className="text-sm text-slate-500 mt-1">
+              مقالان صحفيان بقراءة ثنائية متأنية بالتبادل، وشرح فخاخ الترجمة الحرفية، وحل نموذجي للأسئلة.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {(['practice-nile', 'practice-riyadh'] as PracticeModelId[]).map((pid) => {
+              const pm = POL_ECON_PRACTICE_MODELS[pid];
+              return (
+                <button
+                  key={pid}
+                  type="button"
+                  onClick={() => onSelectTermSlug(pid)}
+                  className="group text-right bg-white border border-slate-200 hover:border-teal-500 rounded-2xl p-6 lg:p-7 flex flex-col justify-between transition-all hover:shadow-sm cursor-pointer"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3 mb-3">
+                      <span className="text-xs font-extrabold text-teal-800">{pm.badgeAr}</span>
+                      <span className="text-xs font-mono-num font-bold text-slate-500">
+                        {formatTime(pm.totalDurationSec)} د
+                      </span>
+                    </div>
+                    <h3 className="text-xl font-extrabold text-slate-900 group-hover:text-teal-900 transition-colors leading-snug mb-1.5">
+                      {pm.titleAr}
+                    </h3>
+                    <p dir="ltr" className="text-xs font-display-en text-slate-500 text-left mb-3">
+                      {pm.titleEn}
+                    </p>
+                    <p className="text-sm text-slate-600 leading-relaxed mb-5">{pm.summaryAr}</p>
+                  </div>
+                  <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
+                    <div className="flex flex-wrap items-center gap-3 text-slate-500 font-semibold">
+                      <span>{pm.traps.length} فخاخ ترجمة</span>
+                      {pm.questions && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span>{pm.questions.length} أسئلة محلولة</span>
+                        </>
+                      )}
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 font-extrabold text-teal-800 group-hover:text-teal-950">
+                      فتح النموذج
+                      <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" />
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
         <div className="mt-10 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
-          <p>قريباً: الوحدة السادسة (المصطلحات 30 – 35 من الصفحة الثانية).</p>
+          <p>تم إكمال جميع مصطلحات الصفحتين المرجعيتين (1 – 35) عبر 6 وحدات صوتية متكاملة.</p>
           <button
             type="button"
             onClick={onNavigateCourses}

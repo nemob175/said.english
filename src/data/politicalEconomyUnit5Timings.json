@@ -1,6 +1,6 @@
 {
   "audioPath": "/media/political-economy/unit5-full.mp3",
-  "totalDurationSec": 514.13,
+  "totalDurationSec": 555.77,
   "terms": {
     "fiscal-deficit": {
       "startSec": 0,
@@ -459,12 +459,12 @@
     },
     "transparency": {
       "startSec": 486.59,
-      "endSec": 514.07,
+      "endSec": 555.72,
       "readingStartSec": 486.59,
       "readingEndSec": 506.82,
-      "dialogueStartSec": 511.27,
-      "dialogueEndSec": 511.27,
-      "questionTriggerSec": 514.07,
+      "dialogueStartSec": 509.27,
+      "dialogueEndSec": 552.92,
+      "questionTriggerSec": 555.72,
       "lines": [
         {
           "speaker": "نص الورقة",
@@ -497,12 +497,32 @@
           "phase": "reading"
         },
         {
+          "speaker": "الشرح",
+          "text": "الأنشطة والقرارات تتم بشكل علني وواضح (openly) مع إتاحة الوصول للمعلومات (information access) والمساءلة (accountability).",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 509.27,
+          "endSec": 533.28,
+          "termId": "transparency",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "المشتقات والنطق",
+          "text": "transparent / transparently / accountable · الاستريس: trans-PAR-en-cy · Greater transparency builds public trust.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 533.28,
+          "endSec": 552.92,
+          "termId": "transparency",
+          "phase": "dialogue"
+        },
+        {
           "speaker": "تدريب الترديد",
           "text": "ردّد: Greater transparency builds public trust and accountability.",
           "isRepeatCue": true,
           "repeatPauseSec": 2.8,
-          "startSec": 511.27,
-          "endSec": 514.07,
+          "startSec": 552.92,
+          "endSec": 555.72,
           "termId": "transparency",
           "phase": "repeat"
         }
@@ -941,12 +961,32 @@
       "phase": "reading"
     },
     {
+      "speaker": "الشرح",
+      "text": "الأنشطة والقرارات تتم بشكل علني وواضح (openly) مع إتاحة الوصول للمعلومات (information access) والمساءلة (accountability).",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 509.27,
+      "endSec": 533.28,
+      "termId": "transparency",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "المشتقات والنطق",
+      "text": "transparent / transparently / accountable · الاستريس: trans-PAR-en-cy · Greater transparency builds public trust.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 533.28,
+      "endSec": 552.92,
+      "termId": "transparency",
+      "phase": "dialogue"
+    },
+    {
       "speaker": "تدريب الترديد",
       "text": "ردّد: Greater transparency builds public trust and accountability.",
       "isRepeatCue": true,
       "repeatPauseSec": 2.8,
-      "startSec": 511.27,
-      "endSec": 514.07,
+      "startSec": 552.92,
+      "endSec": 555.72,
       "termId": "transparency",
       "phase": "repeat"
     }

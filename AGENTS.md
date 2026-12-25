@@ -52,7 +52,7 @@ The old scripts (`scripts/generate_pol_econ_unit2_audio.mjs` through `unit5_audi
 
 ---
 
-## 4. Current Course Status (5 Units / 29 Terms)
+## 4. Current Course Status (6 Units / 35 Terms)
 
 | Unit | Terms | Source | Audio File | Panorama | Status |
 | --- | --- | --- | --- | --- | --- |
@@ -60,20 +60,10 @@ The old scripts (`scripts/generate_pol_econ_unit2_audio.mjs` through `unit5_audi
 | Unit 2 (`unit2`) | 6–11 | Page 1 | `unit2-full.mp3` | Deferred (`false`) | Complete |
 | Unit 3 (`unit3`) | 12–17 | Page 1 | `unit3-full.mp3` | Deferred (`false`) | Complete |
 | Unit 4 (`unit4`) | 18–23 | Page 2 | `unit4-full.mp3` | Deferred (`false`) | Complete |
-| Unit 5 (`unit5`) | 24–29 | Page 2 | `unit5-full.mp3` | Deferred (`false`) | **Partial** — missing dialogue for term 29 (`transparency`) only |
+| Unit 5 (`unit5`) | 24–29 | Page 2 | `unit5-full.mp3` | Deferred (`false`) | Complete (`555.77s`, includes `transparency` explanation) |
+| Unit 6 (`unit6`) | 30–35 | Page 2 | `unit6-full.mp3` | Deferred (`false`) | Complete (`350.04s`, generated in 1 single TTS request) |
 
-### Pending Task on Unit 5
-- Terms 24–28 (`fiscal-deficit`, `remittances`, `aid-conditionality`, `public-private-partnership`, `procurement`) have complete reading + dialogue audio.
-- Term 29 (`transparency`) currently has its **English verbatim reading only** inside `public/media/political-economy/unit5-full.mp3` (`514.13s`, `3.92 MB`). Its dialogue hit the Free Tier daily limit (10 req/day on both `gemini-3.8-flash-tts` and `gemini-3.8-flash-lite-tts`).
-- Once quota resets (or billing is upgraded in **Settings > Secrets**), generate **only** the missing `transparency` dialogue (1 API call), splice it into `unit5-full.mp3`, update `src/data/politicalEconomyUnit5Timings.json`, and re-sync `pe5-ls-6` in `src/data/quizzesData.ts`.
-
-### Remaining Terms on Page 2 for Unit 6 (Terms 30–35)
-1. **30.** `Anti-corruption safeguards`
-2. **31.** `Borders & security arrangements`
-3. **32.** `Ceasefire monitoring mission`
-4. **33.** `Technocratic government`
-5. **34.** `Infrastructure rehabilitation`
-6. **35.** `Early recovery`
+All 35 terms across both photographed glossary sheets (Page 1 & Page 2) are now complete with offline MP3 audio, timings JSON, unit data modules, routes, and quizzes.
 
 ---
 

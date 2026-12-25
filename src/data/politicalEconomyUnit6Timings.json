@@ -1,0 +1,674 @@
+{
+  "audioPath": "/media/political-economy/unit6-full.mp3",
+  "totalDurationSec": 350.04,
+  "terms": {
+    "anti-corruption-safeguards": {
+      "startSec": 0,
+      "endSec": 51.98,
+      "readingStartSec": 0,
+      "readingEndSec": 10.78,
+      "dialogueStartSec": 10.78,
+      "dialogueEndSec": 49.18,
+      "questionTriggerSec": 51.98,
+      "lines": [
+        {
+          "speaker": "المصطلح",
+          "text": "Anti-corruption safeguards — ضمانات مكافحة الفساد.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 0,
+          "endSec": 3.02,
+          "termId": "anti-corruption-safeguards",
+          "phase": "reading"
+        },
+        {
+          "speaker": "نص الورقة",
+          "text": "Laws, procedures, and oversight mechanisms designed to prevent the misuse of funds or abuse of power.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 3.02,
+          "endSec": 10.78,
+          "termId": "anti-corruption-safeguards",
+          "phase": "reading"
+        },
+        {
+          "speaker": "الشرح",
+          "text": "يعني قوانين وإجراءات وآليات رقابة تمنع إساءة استخدام الأموال العامة (misuse of funds) أو استغلال السلطة (abuse of power).",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 10.78,
+          "endSec": 29.98,
+          "termId": "anti-corruption-safeguards",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "المشتقات والنطق",
+          "text": "corrupt / corruption / safeguard / oversight · الاستريس: an-ti-cor-RUP-tion SAFE-guards.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 29.98,
+          "endSec": 49.18,
+          "termId": "anti-corruption-safeguards",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "تدريب الترديد",
+          "text": "ردّد: Strong anti-corruption safeguards prevent the abuse of power.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.8,
+          "startSec": 49.18,
+          "endSec": 51.98,
+          "termId": "anti-corruption-safeguards",
+          "phase": "repeat"
+        }
+      ]
+    },
+    "borders-security-arrangements": {
+      "startSec": 54.18,
+      "endSec": 114.75,
+      "readingStartSec": 54.18,
+      "readingEndSec": 68.52,
+      "dialogueStartSec": 68.52,
+      "dialogueEndSec": 111.95,
+      "questionTriggerSec": 114.75,
+      "lines": [
+        {
+          "speaker": "المصطلح",
+          "text": "Borders & security arrangements — الحدود والترتيبات الأمنية.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 54.18,
+          "endSec": 57.58,
+          "termId": "borders-security-arrangements",
+          "phase": "reading"
+        },
+        {
+          "speaker": "نص الورقة",
+          "text": "Agreed policies and mechanisms to control the movement of people and goods across borders, ensuring safety and sovereignty.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 57.58,
+          "endSec": 68.52,
+          "termId": "borders-security-arrangements",
+          "phase": "reading"
+        },
+        {
+          "speaker": "الشرح",
+          "text": "سياسات وآليات متفق عليها لتنظيم حركة الأفراد والبضائع عبر الحدود بما يضمن الأمن (safety) والسيادة (sovereignty).",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 68.52,
+          "endSec": 90.23,
+          "termId": "borders-security-arrangements",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "المشتقات والنطق",
+          "text": "border / cross-border / sovereign / sovereignty · حرف g صامت في SOV-ren-ty.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 90.23,
+          "endSec": 111.95,
+          "termId": "borders-security-arrangements",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "تدريب الترديد",
+          "text": "ردّد: Agreed borders and security arrangements protect national sovereignty.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.8,
+          "startSec": 111.95,
+          "endSec": 114.75,
+          "termId": "borders-security-arrangements",
+          "phase": "repeat"
+        }
+      ]
+    },
+    "ceasefire-monitoring-mission": {
+      "startSec": 116.95,
+      "endSec": 175.88,
+      "readingStartSec": 116.95,
+      "readingEndSec": 129.08,
+      "dialogueStartSec": 129.08,
+      "dialogueEndSec": 173.08,
+      "questionTriggerSec": 175.88,
+      "lines": [
+        {
+          "speaker": "المصطلح",
+          "text": "Ceasefire monitoring mission — بعثة لمراقبة وقف إطلاق النار.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 116.95,
+          "endSec": 120.35,
+          "termId": "ceasefire-monitoring-mission",
+          "phase": "reading"
+        },
+        {
+          "speaker": "نص الورقة",
+          "text": "A formal international or regional mission tasked with ensuring compliance with a ceasefire agreement.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 120.35,
+          "endSec": 129.08,
+          "termId": "ceasefire-monitoring-mission",
+          "phase": "reading"
+        },
+        {
+          "speaker": "الشرح",
+          "text": "بعثة رسمية دولية أو إقليمية مكلّفة بضمان الالتزام باتفاق وقف إطلاق النار (tasked with ensuring compliance with).",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 129.08,
+          "endSec": 151.08,
+          "termId": "ceasefire-monitoring-mission",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "المشتقات والنطق",
+          "text": "monitor / monitoring / comply with / compliance · دائماً compliance with وليس to.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 151.08,
+          "endSec": 173.08,
+          "termId": "ceasefire-monitoring-mission",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "تدريب الترديد",
+          "text": "ردّد: The ceasefire monitoring mission ensured full compliance with the agreement.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.8,
+          "startSec": 173.08,
+          "endSec": 175.88,
+          "termId": "ceasefire-monitoring-mission",
+          "phase": "repeat"
+        }
+      ]
+    },
+    "technocratic-government": {
+      "startSec": 178.08,
+      "endSec": 235.52,
+      "readingStartSec": 178.08,
+      "readingEndSec": 191.55,
+      "dialogueStartSec": 191.55,
+      "dialogueEndSec": 232.72,
+      "questionTriggerSec": 235.52,
+      "lines": [
+        {
+          "speaker": "المصطلح",
+          "text": "Technocratic government — حكومة تكنوقراطية.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 178.08,
+          "endSec": 181.48,
+          "termId": "technocratic-government",
+          "phase": "reading"
+        },
+        {
+          "speaker": "نص الورقة",
+          "text": "A government led primarily by experts or specialists rather than elected politicians, often formed during crises.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 181.48,
+          "endSec": 191.55,
+          "termId": "technocratic-government",
+          "phase": "reading"
+        },
+        {
+          "speaker": "الشرح",
+          "text": "حكومة يقودها خبراء ومتخصصون (experts or specialists) بدلاً من سياسيين منتخبين (elected politicians) وغالباً تُشكّل وقت الأزمات.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 191.55,
+          "endSec": 212.13,
+          "termId": "technocratic-government",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "المشتقات والنطق",
+          "text": "technocrat / technocratic / crisis – crises · النطق tek-no-KRAT-ik (ch = k).",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 212.13,
+          "endSec": 232.72,
+          "termId": "technocratic-government",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "تدريب الترديد",
+          "text": "ردّد: A technocratic government was formed to manage the economic crisis.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.8,
+          "startSec": 232.72,
+          "endSec": 235.52,
+          "termId": "technocratic-government",
+          "phase": "repeat"
+        }
+      ]
+    },
+    "infrastructure-rehabilitation": {
+      "startSec": 237.72,
+      "endSec": 288.98,
+      "readingStartSec": 237.72,
+      "readingEndSec": 251.4,
+      "dialogueStartSec": 251.4,
+      "dialogueEndSec": 286.18,
+      "questionTriggerSec": 288.98,
+      "lines": [
+        {
+          "speaker": "المصطلح",
+          "text": "Infrastructure rehabilitation — تأهيل البنية التحتية.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 237.72,
+          "endSec": 241.12,
+          "termId": "infrastructure-rehabilitation",
+          "phase": "reading"
+        },
+        {
+          "speaker": "نص الورقة",
+          "text": "The restoration and upgrading of essential facilities such as roads, power, and water systems after conflict or disasters.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 241.12,
+          "endSec": 251.4,
+          "termId": "infrastructure-rehabilitation",
+          "phase": "reading"
+        },
+        {
+          "speaker": "الشرح",
+          "text": "إعادة ترميم وتطوير المرافق الأساسية (essential facilities) مثل الطرق والكهرباء والمياه بعد النزاعات أو الكوارث.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 251.4,
+          "endSec": 268.79,
+          "termId": "infrastructure-rehabilitation",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "المشتقات والنطق",
+          "text": "rehabilitate / rehabilitation / restore / restoration / upgrade · IN-fra-struc-ture re-ha-bil-i-TA-tion.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 268.79,
+          "endSec": 286.18,
+          "termId": "infrastructure-rehabilitation",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "تدريب الترديد",
+          "text": "ردّد: Donors pledged funds for infrastructure rehabilitation after the disaster.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.8,
+          "startSec": 286.18,
+          "endSec": 288.98,
+          "termId": "infrastructure-rehabilitation",
+          "phase": "repeat"
+        }
+      ]
+    },
+    "early-recovery": {
+      "startSec": 291.18,
+      "endSec": 349.99,
+      "readingStartSec": 291.18,
+      "readingEndSec": 302.43,
+      "dialogueStartSec": 302.43,
+      "dialogueEndSec": 347.19,
+      "questionTriggerSec": 349.99,
+      "lines": [
+        {
+          "speaker": "المصطلح",
+          "text": "Early recovery — التعافي المبكر.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 291.18,
+          "endSec": 294.33,
+          "termId": "early-recovery",
+          "phase": "reading"
+        },
+        {
+          "speaker": "نص الورقة",
+          "text": "The phase bridging humanitarian relief and long-term reconstruction, focusing on restoring basic services and livelihoods.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 294.33,
+          "endSec": 302.43,
+          "termId": "early-recovery",
+          "phase": "reading"
+        },
+        {
+          "speaker": "الشرح",
+          "text": "المرحلة الواصلة بين الإغاثة الإنسانية العاجلة (humanitarian relief) وإعادة الإعمار طويلة الأمد مع استعادة الخدمات الأساسية وسبل العيش (livelihoods).",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 302.43,
+          "endSec": 324.81,
+          "termId": "early-recovery",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "المشتقات والنطق",
+          "text": "recover / recovery / bridge / livelihood · EAR-ly re-COV-e-ry · LIVE-li-hoods.",
+          "isRepeatCue": false,
+          "repeatPauseSec": 0,
+          "startSec": 324.81,
+          "endSec": 347.19,
+          "termId": "early-recovery",
+          "phase": "dialogue"
+        },
+        {
+          "speaker": "تدريب الترديد",
+          "text": "ردّد: Early recovery projects help restore basic services and livelihoods.",
+          "isRepeatCue": true,
+          "repeatPauseSec": 2.8,
+          "startSec": 347.19,
+          "endSec": 349.99,
+          "termId": "early-recovery",
+          "phase": "repeat"
+        }
+      ]
+    }
+  },
+  "allLines": [
+    {
+      "speaker": "المصطلح",
+      "text": "Anti-corruption safeguards — ضمانات مكافحة الفساد.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 0,
+      "endSec": 3.02,
+      "termId": "anti-corruption-safeguards",
+      "phase": "reading"
+    },
+    {
+      "speaker": "نص الورقة",
+      "text": "Laws, procedures, and oversight mechanisms designed to prevent the misuse of funds or abuse of power.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 3.02,
+      "endSec": 10.78,
+      "termId": "anti-corruption-safeguards",
+      "phase": "reading"
+    },
+    {
+      "speaker": "الشرح",
+      "text": "يعني قوانين وإجراءات وآليات رقابة تمنع إساءة استخدام الأموال العامة (misuse of funds) أو استغلال السلطة (abuse of power).",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 10.78,
+      "endSec": 29.98,
+      "termId": "anti-corruption-safeguards",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "المشتقات والنطق",
+      "text": "corrupt / corruption / safeguard / oversight · الاستريس: an-ti-cor-RUP-tion SAFE-guards.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 29.98,
+      "endSec": 49.18,
+      "termId": "anti-corruption-safeguards",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "تدريب الترديد",
+      "text": "ردّد: Strong anti-corruption safeguards prevent the abuse of power.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.8,
+      "startSec": 49.18,
+      "endSec": 51.98,
+      "termId": "anti-corruption-safeguards",
+      "phase": "repeat"
+    },
+    {
+      "speaker": "المصطلح",
+      "text": "Borders & security arrangements — الحدود والترتيبات الأمنية.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 54.18,
+      "endSec": 57.58,
+      "termId": "borders-security-arrangements",
+      "phase": "reading"
+    },
+    {
+      "speaker": "نص الورقة",
+      "text": "Agreed policies and mechanisms to control the movement of people and goods across borders, ensuring safety and sovereignty.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 57.58,
+      "endSec": 68.52,
+      "termId": "borders-security-arrangements",
+      "phase": "reading"
+    },
+    {
+      "speaker": "الشرح",
+      "text": "سياسات وآليات متفق عليها لتنظيم حركة الأفراد والبضائع عبر الحدود بما يضمن الأمن (safety) والسيادة (sovereignty).",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 68.52,
+      "endSec": 90.23,
+      "termId": "borders-security-arrangements",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "المشتقات والنطق",
+      "text": "border / cross-border / sovereign / sovereignty · حرف g صامت في SOV-ren-ty.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 90.23,
+      "endSec": 111.95,
+      "termId": "borders-security-arrangements",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "تدريب الترديد",
+      "text": "ردّد: Agreed borders and security arrangements protect national sovereignty.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.8,
+      "startSec": 111.95,
+      "endSec": 114.75,
+      "termId": "borders-security-arrangements",
+      "phase": "repeat"
+    },
+    {
+      "speaker": "المصطلح",
+      "text": "Ceasefire monitoring mission — بعثة لمراقبة وقف إطلاق النار.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 116.95,
+      "endSec": 120.35,
+      "termId": "ceasefire-monitoring-mission",
+      "phase": "reading"
+    },
+    {
+      "speaker": "نص الورقة",
+      "text": "A formal international or regional mission tasked with ensuring compliance with a ceasefire agreement.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 120.35,
+      "endSec": 129.08,
+      "termId": "ceasefire-monitoring-mission",
+      "phase": "reading"
+    },
+    {
+      "speaker": "الشرح",
+      "text": "بعثة رسمية دولية أو إقليمية مكلّفة بضمان الالتزام باتفاق وقف إطلاق النار (tasked with ensuring compliance with).",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 129.08,
+      "endSec": 151.08,
+      "termId": "ceasefire-monitoring-mission",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "المشتقات والنطق",
+      "text": "monitor / monitoring / comply with / compliance · دائماً compliance with وليس to.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 151.08,
+      "endSec": 173.08,
+      "termId": "ceasefire-monitoring-mission",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "تدريب الترديد",
+      "text": "ردّد: The ceasefire monitoring mission ensured full compliance with the agreement.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.8,
+      "startSec": 173.08,
+      "endSec": 175.88,
+      "termId": "ceasefire-monitoring-mission",
+      "phase": "repeat"
+    },
+    {
+      "speaker": "المصطلح",
+      "text": "Technocratic government — حكومة تكنوقراطية.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 178.08,
+      "endSec": 181.48,
+      "termId": "technocratic-government",
+      "phase": "reading"
+    },
+    {
+      "speaker": "نص الورقة",
+      "text": "A government led primarily by experts or specialists rather than elected politicians, often formed during crises.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 181.48,
+      "endSec": 191.55,
+      "termId": "technocratic-government",
+      "phase": "reading"
+    },
+    {
+      "speaker": "الشرح",
+      "text": "حكومة يقودها خبراء ومتخصصون (experts or specialists) بدلاً من سياسيين منتخبين (elected politicians) وغالباً تُشكّل وقت الأزمات.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 191.55,
+      "endSec": 212.13,
+      "termId": "technocratic-government",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "المشتقات والنطق",
+      "text": "technocrat / technocratic / crisis – crises · النطق tek-no-KRAT-ik (ch = k).",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 212.13,
+      "endSec": 232.72,
+      "termId": "technocratic-government",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "تدريب الترديد",
+      "text": "ردّد: A technocratic government was formed to manage the economic crisis.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.8,
+      "startSec": 232.72,
+      "endSec": 235.52,
+      "termId": "technocratic-government",
+      "phase": "repeat"
+    },
+    {
+      "speaker": "المصطلح",
+      "text": "Infrastructure rehabilitation — تأهيل البنية التحتية.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 237.72,
+      "endSec": 241.12,
+      "termId": "infrastructure-rehabilitation",
+      "phase": "reading"
+    },
+    {
+      "speaker": "نص الورقة",
+      "text": "The restoration and upgrading of essential facilities such as roads, power, and water systems after conflict or disasters.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 241.12,
+      "endSec": 251.4,
+      "termId": "infrastructure-rehabilitation",
+      "phase": "reading"
+    },
+    {
+      "speaker": "الشرح",
+      "text": "إعادة ترميم وتطوير المرافق الأساسية (essential facilities) مثل الطرق والكهرباء والمياه بعد النزاعات أو الكوارث.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 251.4,
+      "endSec": 268.79,
+      "termId": "infrastructure-rehabilitation",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "المشتقات والنطق",
+      "text": "rehabilitate / rehabilitation / restore / restoration / upgrade · IN-fra-struc-ture re-ha-bil-i-TA-tion.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 268.79,
+      "endSec": 286.18,
+      "termId": "infrastructure-rehabilitation",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "تدريب الترديد",
+      "text": "ردّد: Donors pledged funds for infrastructure rehabilitation after the disaster.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.8,
+      "startSec": 286.18,
+      "endSec": 288.98,
+      "termId": "infrastructure-rehabilitation",
+      "phase": "repeat"
+    },
+    {
+      "speaker": "المصطلح",
+      "text": "Early recovery — التعافي المبكر.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 291.18,
+      "endSec": 294.33,
+      "termId": "early-recovery",
+      "phase": "reading"
+    },
+    {
+      "speaker": "نص الورقة",
+      "text": "The phase bridging humanitarian relief and long-term reconstruction, focusing on restoring basic services and livelihoods.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 294.33,
+      "endSec": 302.43,
+      "termId": "early-recovery",
+      "phase": "reading"
+    },
+    {
+      "speaker": "الشرح",
+      "text": "المرحلة الواصلة بين الإغاثة الإنسانية العاجلة (humanitarian relief) وإعادة الإعمار طويلة الأمد مع استعادة الخدمات الأساسية وسبل العيش (livelihoods).",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 302.43,
+      "endSec": 324.81,
+      "termId": "early-recovery",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "المشتقات والنطق",
+      "text": "recover / recovery / bridge / livelihood · EAR-ly re-COV-e-ry · LIVE-li-hoods.",
+      "isRepeatCue": false,
+      "repeatPauseSec": 0,
+      "startSec": 324.81,
+      "endSec": 347.19,
+      "termId": "early-recovery",
+      "phase": "dialogue"
+    },
+    {
+      "speaker": "تدريب الترديد",
+      "text": "ردّد: Early recovery projects help restore basic services and livelihoods.",
+      "isRepeatCue": true,
+      "repeatPauseSec": 2.8,
+      "startSec": 347.19,
+      "endSec": 349.99,
+      "termId": "early-recovery",
+      "phase": "repeat"
+    }
+  ]
+}
