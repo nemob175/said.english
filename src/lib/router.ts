@@ -70,6 +70,8 @@ const VALID_POL_ECON_TERMS = new Set<string>([
   'practice-riyadh',
   'writing-paragraph',
   'writing-errors',
+  'grammar-sentence-structure',
+  'grammar-sva',
 ]);
 
 export function routeToPath(route: PageRoute, hash?: string): string {
@@ -201,6 +203,8 @@ export function getRouteDocumentTitle(route: PageRoute): string {
       if (route.termId === 'practice-riyadh') return `النموذج التطبيقي الثاني: هجوم مطار الرياض والأسئلة | ${base}`;
       if (route.termId === 'writing-paragraph') return `درس الكتابة ١: هيكل الفقرة الأكاديمية | ${base}`;
       if (route.termId === 'writing-errors') return `درس الكتابة ٢: الأخطاء الشائعة في الجملة | ${base}`;
+      if (route.termId === 'grammar-sentence-structure') return `درس القواعد ١: تركيب وبناء الجملة | ${base}`;
+      if (route.termId === 'grammar-sva') return `درس القواعد ٢: توافق الفعل مع الفاعل | ${base}`;
       return route.termId
         ? `المصطلحات السياسية والاقتصادية (${route.termId}) | ${base}`
         : `دورة المصطلحات السياسية والاقتصادية | ${base}`;

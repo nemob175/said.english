@@ -63,10 +63,12 @@ import { computeWordRanges, findActiveLineIndex } from '../lib/scriptSync';
 import { PanoramicTermViewer } from './PanoramicTermViewer';
 import { PoliticalEconomyPracticeView } from './PoliticalEconomyPracticeView';
 import { PoliticalEconomyWritingView } from './PoliticalEconomyWritingView';
+import { PoliticalEconomyGrammarView } from './PoliticalEconomyGrammarView';
 import { CourseAudioBundleButton } from './CourseAudioBundleButton';
 import type { CourseAudioBundleItem } from '../lib/courseAudioBundle';
 import { POL_ECON_PRACTICE_MODELS, type PracticeModelId } from '../data/politicalEconomyPracticeData';
 import { POL_ECON_WRITING_LESSONS, POL_ECON_WRITING_ORDER } from '../data/politicalEconomyWritingData';
+import { POL_ECON_GRAMMAR_LESSONS, POL_ECON_GRAMMAR_ORDER } from '../data/politicalEconomyGrammarData';
 
 type PolEconUnitId = 'unit1' | 'unit2' | 'unit3' | 'unit4' | 'unit5' | 'unit6';
 
@@ -250,6 +252,20 @@ const POL_ECON_BUNDLE_ITEMS: CourseAudioBundleItem[] = [
       fileName: `${num}-${wl.id}-${wl.badgeAr}.mp3`,
       audioPath: wl.audioPath,
       durationSec: wl.totalDurationSec,
+    };
+  }),
+  ...POL_ECON_GRAMMAR_ORDER.map((gid, idx) => {
+    const gl = POL_ECON_GRAMMAR_LESSONS[gid];
+    const num = String(
+      POL_ECON_UNIT_ORDER.length + POL_ECON_PRACTICE_ORDER.length + POL_ECON_WRITING_ORDER.length + idx + 1
+    ).padStart(2, '0');
+    return {
+      id: `pol-econ-${gl.id}`,
+      label: `${gl.badgeAr}: ${gl.titleAr}`,
+      groupLabel: 'دروس القواعد وبناء الجملة',
+      fileName: `${num}-${gl.id}-${gl.badgeAr}.mp3`,
+      audioPath: gl.audioPath,
+      durationSec: gl.totalDurationSec,
     };
   }),
 ];
@@ -605,6 +621,19 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
     );
   }
 
+  if (activeTermSlug === 'grammar-sentence-structure' || activeTermSlug === 'grammar-sva') {
+    return (
+      <PoliticalEconomyGrammarView
+        lessonId={activeTermSlug}
+        onNavigateHome={onNavigateHome}
+        onNavigateCourses={onNavigateCourses}
+        onNavigatePolEcon={() => onSelectTermSlug(null)}
+        onSelectSlug={(slug) => onSelectTermSlug(slug)}
+        onTrackClick={onTrackClick}
+      />
+    );
+  }
+
   if (!activeUnit) {
     return (
       <div className="max-w-6xl mx-auto px-6 lg:px-10 py-10 lg:py-14">
@@ -843,6 +872,54 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
                   <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
                     <div className="flex flex-wrap items-center gap-3 text-slate-500 font-semibold">
                       <span>{wl.contentSections.length} أقسام شرح وتطبيق</span>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 font-extrabold text-teal-800 group-hover:text-teal-950">
+                      فتح الدرس
+                      <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" />
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Final Two Grammar Lessons (Sentence Structure & Subject-Verb Agreement) */}
+        <section aria-label="دروس القواعد وبناء الجملة" className="mt-12">
+          <div className="mb-5">
+            <h2 className="text-xl font-extrabold text-slate-900">دروس القواعد وبناء الجملة (ختام الكورس)</h2>
+            <p className="text-sm text-slate-500 mt-1">
+              آخر درسين مع ترجمة النصوص والأمثلة والروابط وإبراز الاستعمالات الخاصة المهمة لكل رابط.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {POL_ECON_GRAMMAR_ORDER.map((gid) => {
+              const gl = POL_ECON_GRAMMAR_LESSONS[gid];
+              return (
+                <button
+                  key={gid}
+                  type="button"
+                  onClick={() => onSelectTermSlug(gid)}
+                  className="group text-right bg-white border border-slate-200 hover:border-teal-500 rounded-2xl p-6 lg:p-7 flex flex-col justify-between transition-all hover:shadow-sm cursor-pointer"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3 mb-3">
+                      <span className="text-xs font-extrabold text-teal-800">{gl.badgeAr}</span>
+                      <span className="text-xs font-mono-num font-bold text-slate-500">
+                        {formatTime(gl.totalDurationSec)} د
+                      </span>
+                    </div>
+                    <h3 className="text-xl font-extrabold text-slate-900 group-hover:text-teal-900 transition-colors leading-snug mb-1.5">
+                      {gl.titleAr}
+                    </h3>
+                    <p dir="ltr" className="text-xs font-display-en text-slate-500 text-left mb-3">
+                      {gl.titleEn}
+                    </p>
+                    <p className="text-sm text-slate-600 leading-relaxed mb-5">{gl.summaryAr}</p>
+                  </div>
+                  <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
+                    <div className="flex flex-wrap items-center gap-3 text-slate-500 font-semibold">
+                      <span>{gl.contentSections.length} أقسام شرح وترجمة وتطبيق</span>
                     </div>
                     <span className="inline-flex items-center gap-1.5 font-extrabold text-teal-800 group-hover:text-teal-950">
                       فتح الدرس

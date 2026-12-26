@@ -1,0 +1,78 @@
+{
+  "sourceMasterDurationSec": 1300.81,
+  "ttsRequestsUsed": 1,
+  "lessons": {
+    "structure": {
+      "audioPath": "/media/political-economy/grammar-sentence-structure-full.mp3",
+      "totalDurationSec": 813.77,
+      "sections": [
+        {
+          "key": "ss-intro",
+          "titleAr": "مقدمة بناء الجملة والعناصر الأساسية وأنواع الجمل",
+          "startSec": 0,
+          "endSec": 153.79
+        },
+        {
+          "key": "ss-simple",
+          "titleAr": "النوع الأول: الجملة البسيطة (Simple Sentence) وقوالبها الثلاثة",
+          "startSec": 154.38,
+          "endSec": 216
+        },
+        {
+          "key": "ss-compound-fanboys",
+          "titleAr": "الجملة المركّبة (Compound) وحروف العطف FANBOYS واستعمالاتها المهمة",
+          "startSec": 216.74,
+          "endSec": 383.17
+        },
+        {
+          "key": "ss-compound-adverbs",
+          "titleAr": "ظروف الربط (Conjunctive Adverbs) والفاصلة المنقوطة (Semicolons)",
+          "startSec": 384,
+          "endSec": 482.65
+        },
+        {
+          "key": "ss-complex",
+          "titleAr": "الجملة المعقّدة (Complex) وأدوات الربط التابعة واستعمالاتها الخاصة",
+          "startSec": 483.3,
+          "endSec": 625.82
+        },
+        {
+          "key": "ss-compound-complex",
+          "titleAr": "الجملة المركّبة المعقّدة (Compound-Complex) وحل تمارين الدرس الأول",
+          "startSec": 626.58,
+          "endSec": 813.77
+        }
+      ]
+    },
+    "sva": {
+      "audioPath": "/media/political-economy/grammar-sva-full.mp3",
+      "totalDurationSec": 486.96,
+      "sections": [
+        {
+          "key": "sva-rules-1-3",
+          "titleAr": "القواعد 1 إلى 3: تطابق العدد وعبارات الجر والضمائر المفردة دائماً",
+          "startSec": 0,
+          "endSec": 123.92
+        },
+        {
+          "key": "sva-rules-4-5",
+          "titleAr": "القواعد 4 و5: كلمات some/any/all/most والربط بـ and وor/nor",
+          "startSec": 124.65,
+          "endSec": 233.32
+        },
+        {
+          "key": "sva-rules-6-8",
+          "titleAr": "القواعد 6 إلى 8: الجمل بـ There/Here، الأسماء الجماعية، ومقادير الوقت والمال",
+          "startSec": 234.1,
+          "endSec": 373.03
+        },
+        {
+          "key": "sva-rules-9-10",
+          "titleAr": "القواعد 9 و10: الأسماء الجمعية شكلاً والمفردة معنى، وقاعدة Don't / Doesn't",
+          "startSec": 374.04,
+          "endSec": 486.96
+        }
+      ]
+    }
+  }
+}

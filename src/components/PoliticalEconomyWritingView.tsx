@@ -140,7 +140,7 @@ export const PoliticalEconomyWritingView: React.FC<PoliticalEconomyWritingViewPr
   const nextNav =
     lessonId === 'writing-paragraph'
       ? { label: 'الأخطاء الشائعة في الجملة', target: 'writing-errors' }
-      : null;
+      : { label: 'تركيب وبناء الجملة', target: 'grammar-sentence-structure' };
 
   const renderPager = (className: string) => (
     <nav
