@@ -15,6 +15,8 @@ import {
 import courseQuranImg from '../assets/images/course_quran_teachers_1797272979843.jpg';
 import { FullModulePodcastPlayer } from './FullModulePodcastPlayer';
 import { PodcastSnippetPlayer } from './PodcastSnippetPlayer';
+import { CourseAudioBundleButton } from './CourseAudioBundleButton';
+import type { CourseAudioBundleItem } from '../lib/courseAudioBundle';
 import {
   FULL_MODULE_PLAYLISTS,
   GUIDANCE_SECTIONS,
@@ -399,6 +401,19 @@ export const QuranTeachersCourseView: React.FC<QuranTeachersCourseViewProps> = (
                   ابدأ بالمحور الأول
                   <ArrowLeft className="w-4 h-4" />
                 </a>
+                <CourseAudioBundleButton
+                  folderName="حقيبة معلمي القرآن"
+                  items={Object.values(FULL_MODULE_PLAYLISTS)
+                    .filter((p): p is NonNullable<typeof p> => Boolean(p?.fullAudioPath))
+                    .map((p, idx): CourseAudioBundleItem => ({
+                      id: `quran-${p.id}`,
+                      label: p.title,
+                      groupLabel: 'الحلقات المجمّعة للمحاور',
+                      fileName: `${String(idx + 1).padStart(2, '0')}-${p.id}.mp3`,
+                      audioPath: p.fullAudioPath,
+                    }))}
+                  onTrackClick={onTrackClick}
+                />
               </div>
             </div>
           </div>

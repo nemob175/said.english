@@ -1,0 +1,72 @@
+{
+  "sourceMasterDurationSec": 751.62,
+  "ttsRequestsUsed": 1,
+  "lessons": {
+    "paragraph": {
+      "audioPath": "/media/political-economy/writing-paragraph-full.mp3",
+      "totalDurationSec": 469.61,
+      "sections": [
+        {
+          "key": "p-intro",
+          "titleAr": "تعريف الفقرة والمقارنة بين فقرة ضعيفة ومطوّرة",
+          "startSec": 0,
+          "endSec": 128.49
+        },
+        {
+          "key": "p-parts-topic",
+          "titleAr": "الأجزاء الثلاثة للفقرة وجملة الموضوع (Topic Sentence)",
+          "startSec": 129.21,
+          "endSec": 248.51
+        },
+        {
+          "key": "p-support",
+          "titleAr": "الجمل الداعمة (Supporting Sentences) وشرط الارتباط",
+          "startSec": 249.38,
+          "endSec": 282.8
+        },
+        {
+          "key": "p-conclude",
+          "titleAr": "جملة الخاتمة (Concluding Sentence) وطرق كتابتها الثلاث",
+          "startSec": 283.64,
+          "endSec": 366.96
+        },
+        {
+          "key": "p-model",
+          "titleAr": "تحليل الفقرة النموذجية: أهمية تنظيم الوقت لطلاب الجامعة",
+          "startSec": 368.01,
+          "endSec": 469.61
+        }
+      ]
+    },
+    "errors": {
+      "audioPath": "/media/political-economy/writing-errors-full.mp3",
+      "totalDurationSec": 282.24,
+      "sections": [
+        {
+          "key": "e-fragments",
+          "titleAr": "الخطأ الأول: الجمل الناقصة (Fragments)",
+          "startSec": 0,
+          "endSec": 73.4
+        },
+        {
+          "key": "e-runon",
+          "titleAr": "الخطأ الثاني: الجمل المتلاحقة بلا ترقيم (Run-on Sentences)",
+          "startSec": 74.47,
+          "endSec": 142.83
+        },
+        {
+          "key": "e-comma",
+          "titleAr": "الخطأ الثالث: وصل الجمل بفاصلة فقط (Comma Splices)",
+          "startSec": 144.03,
+          "endSec": 206.67
+        },
+        {
+          "key": "e-parallel",
+          "titleAr": "الخطأ الرابع: التوازي النحوي (Parallelism)",
+          "startSec": 207.41,
+          "endSec": 282.24
+        }
+      ]
+    }
+  }
+}

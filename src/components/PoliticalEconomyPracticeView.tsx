@@ -148,7 +148,7 @@ export const PoliticalEconomyPracticeView: React.FC<PoliticalEconomyPracticeView
   const nextNav =
     modelId === 'practice-nile'
       ? { label: 'النموذج التطبيقي الثاني: هجوم مطار الرياض', target: 'practice-riyadh' }
-      : null;
+      : { label: 'درس الكتابة ١: هيكل الفقرة الأكاديمية', target: 'writing-paragraph' };
 
   const renderPracticePager = (className: string) => (
     <nav

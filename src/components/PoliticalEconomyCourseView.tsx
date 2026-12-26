@@ -62,7 +62,11 @@ import { downloadAudioAtSpeed, triggerDirectMp3Download } from '../lib/audioSpee
 import { computeWordRanges, findActiveLineIndex } from '../lib/scriptSync';
 import { PanoramicTermViewer } from './PanoramicTermViewer';
 import { PoliticalEconomyPracticeView } from './PoliticalEconomyPracticeView';
+import { PoliticalEconomyWritingView } from './PoliticalEconomyWritingView';
+import { CourseAudioBundleButton } from './CourseAudioBundleButton';
+import type { CourseAudioBundleItem } from '../lib/courseAudioBundle';
 import { POL_ECON_PRACTICE_MODELS, type PracticeModelId } from '../data/politicalEconomyPracticeData';
+import { POL_ECON_WRITING_LESSONS, POL_ECON_WRITING_ORDER } from '../data/politicalEconomyWritingData';
 
 type PolEconUnitId = 'unit1' | 'unit2' | 'unit3' | 'unit4' | 'unit5' | 'unit6';
 
@@ -200,12 +204,55 @@ const POL_ECON_UNITS: Record<PolEconUnitId, PolEconUnitConfig> = {
   },
 };
 
-const UNIT1_TERM_IDS = new Set(POL_ECON_TERMS.map((t) => t.id));
-const UNIT2_TERM_IDS = new Set(POL_ECON_U2_TERMS.map((t) => t.id));
-const UNIT3_TERM_IDS = new Set(POL_ECON_U3_TERMS.map((t) => t.id));
-const UNIT4_TERM_IDS = new Set(POL_ECON_U4_TERMS.map((t) => t.id));
-const UNIT5_TERM_IDS = new Set(POL_ECON_U5_TERMS.map((t) => t.id));
-const UNIT6_TERM_IDS = new Set(POL_ECON_U6_TERMS.map((t) => t.id));
+const POL_ECON_UNIT_ORDER = Object.keys(POL_ECON_UNITS) as PolEconUnitId[];
+const POL_ECON_PRACTICE_ORDER = Object.keys(POL_ECON_PRACTICE_MODELS) as PracticeModelId[];
+
+const POL_ECON_UNIT_TERM_IDS = new Map<PolEconUnitId, Set<string>>(
+  POL_ECON_UNIT_ORDER.map((uid) => [uid, new Set(POL_ECON_UNITS[uid].terms.map((t) => t.id))])
+);
+
+const POL_ECON_ALL_TERM_IDS = new Set<string>(
+  POL_ECON_UNIT_ORDER.flatMap((uid) => POL_ECON_UNITS[uid].terms.map((t) => t.id))
+);
+
+const POL_ECON_BUNDLE_ITEMS: CourseAudioBundleItem[] = [
+  ...POL_ECON_UNIT_ORDER.map((uid, idx) => {
+    const unit = POL_ECON_UNITS[uid];
+    const num = String(idx + 1).padStart(2, '0');
+    return {
+      id: `pol-econ-${unit.id}`,
+      label: `${unit.badgeAr}: ${unit.titleAr}`,
+      groupLabel: 'الوحدات الأساسية',
+      fileName: `${num}-${unit.id}-${unit.badgeAr}.mp3`,
+      audioPath: unit.audioPath,
+      durationSec: unit.totalDuration,
+    };
+  }),
+  ...POL_ECON_PRACTICE_ORDER.map((pid, idx) => {
+    const pm = POL_ECON_PRACTICE_MODELS[pid];
+    const num = String(POL_ECON_UNIT_ORDER.length + idx + 1).padStart(2, '0');
+    return {
+      id: `pol-econ-${pm.id}`,
+      label: `${pm.badgeAr}: ${pm.titleAr}`,
+      groupLabel: 'نماذج التطبيق العملي',
+      fileName: `${num}-${pm.id}-${pm.badgeAr}.mp3`,
+      audioPath: pm.audioPath,
+      durationSec: pm.totalDurationSec,
+    };
+  }),
+  ...POL_ECON_WRITING_ORDER.map((wid, idx) => {
+    const wl = POL_ECON_WRITING_LESSONS[wid];
+    const num = String(POL_ECON_UNIT_ORDER.length + POL_ECON_PRACTICE_ORDER.length + idx + 1).padStart(2, '0');
+    return {
+      id: `pol-econ-${wl.id}`,
+      label: `${wl.badgeAr}: ${wl.titleAr}`,
+      groupLabel: 'دروس الكتابة الأكاديمية',
+      fileName: `${num}-${wl.id}-${wl.badgeAr}.mp3`,
+      audioPath: wl.audioPath,
+      durationSec: wl.totalDurationSec,
+    };
+  }),
+];
 
 interface PoliticalEconomyCourseViewProps {
   activeTermSlug: string | null;
@@ -228,31 +275,16 @@ function formatTime(sec: number): string {
 
 function resolveUnitFromSlug(slug: string | null): PolEconUnitId | null {
   if (!slug) return null;
-  if (slug === 'unit1') return 'unit1';
-  if (slug === 'unit2') return 'unit2';
-  if (slug === 'unit3') return 'unit3';
-  if (slug === 'unit4') return 'unit4';
-  if (slug === 'unit5') return 'unit5';
-  if (slug === 'unit6') return 'unit6';
-  if (UNIT6_TERM_IDS.has(slug)) return 'unit6';
-  if (UNIT5_TERM_IDS.has(slug)) return 'unit5';
-  if (UNIT4_TERM_IDS.has(slug)) return 'unit4';
-  if (UNIT3_TERM_IDS.has(slug)) return 'unit3';
-  if (UNIT2_TERM_IDS.has(slug)) return 'unit2';
-  if (UNIT1_TERM_IDS.has(slug)) return 'unit1';
+  if (slug in POL_ECON_UNITS) return slug as PolEconUnitId;
+  for (const uid of POL_ECON_UNIT_ORDER) {
+    if (POL_ECON_UNIT_TERM_IDS.get(uid)?.has(slug)) return uid;
+  }
   return null;
 }
 
 function isTermSlug(slug: string | null): boolean {
   if (!slug) return false;
-  return (
-    UNIT1_TERM_IDS.has(slug) ||
-    UNIT2_TERM_IDS.has(slug) ||
-    UNIT3_TERM_IDS.has(slug) ||
-    UNIT4_TERM_IDS.has(slug) ||
-    UNIT5_TERM_IDS.has(slug) ||
-    UNIT6_TERM_IDS.has(slug)
-  );
+  return POL_ECON_ALL_TERM_IDS.has(slug);
 }
 
 export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProps> = ({
@@ -560,6 +592,19 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
     );
   }
 
+  if (activeTermSlug === 'writing-paragraph' || activeTermSlug === 'writing-errors') {
+    return (
+      <PoliticalEconomyWritingView
+        lessonId={activeTermSlug}
+        onNavigateHome={onNavigateHome}
+        onNavigateCourses={onNavigateCourses}
+        onNavigatePolEcon={() => onSelectTermSlug(null)}
+        onSelectSlug={(slug) => onSelectTermSlug(slug)}
+        onTrackClick={onTrackClick}
+      />
+    );
+  }
+
   if (!activeUnit) {
     return (
       <div className="max-w-6xl mx-auto px-6 lg:px-10 py-10 lg:py-14">
@@ -601,7 +646,8 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
                 Political &amp; Economic Terminology
               </p>
               <p className="text-xs text-slate-200">
-                6 وحدات متاحة · المصطلحات 1 – 35
+                {POL_ECON_UNIT_ORDER.length} وحدات متاحة · المصطلحات 1 –{' '}
+                {POL_ECON_UNIT_ORDER.reduce((acc, uid) => acc + POL_ECON_UNITS[uid].terms.length, 0)}
               </p>
             </div>
           </div>
@@ -622,15 +668,25 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
               </p>
             </div>
 
-            <div className="mt-6 pt-4 border-t border-slate-200 flex flex-wrap items-center gap-5 text-xs text-slate-600">
-              <span className="inline-flex items-center gap-1.5 font-semibold text-slate-800">
-                <Headphones className="w-4 h-4 text-teal-700" />
-                مقطع صوتي مجمّع لكل وحدة
-              </span>
-              <span className="inline-flex items-center gap-1.5 font-semibold text-slate-800">
-                <BookOpen className="w-4 h-4 text-teal-700" />
-                فهرس وتفاصيل داخل كل وحدة
-              </span>
+            <div className="mt-6 pt-4 border-t border-slate-200 flex flex-col gap-4">
+              <div className="flex flex-wrap items-center gap-5 text-xs text-slate-600">
+                <span className="inline-flex items-center gap-1.5 font-semibold text-slate-800">
+                  <Headphones className="w-4 h-4 text-teal-700" />
+                  مقطع صوتي مجمّع لكل وحدة
+                </span>
+                <span className="inline-flex items-center gap-1.5 font-semibold text-slate-800">
+                  <BookOpen className="w-4 h-4 text-teal-700" />
+                  فهرس وتفاصيل داخل كل وحدة
+                </span>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <CourseAudioBundleButton
+                  folderName="دورة المصطلحات السياسية والاقتصادية"
+                  items={POL_ECON_BUNDLE_ITEMS}
+                  onTrackClick={onTrackClick}
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -645,7 +701,7 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {(['unit1', 'unit2', 'unit3', 'unit4', 'unit5', 'unit6'] as PolEconUnitId[]).map((uid) => {
+            {POL_ECON_UNIT_ORDER.map((uid) => {
               const unit = POL_ECON_UNITS[uid];
               const score = quizBestScores?.[unit.quizId];
               return (
@@ -706,7 +762,7 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {(['practice-nile', 'practice-riyadh'] as PracticeModelId[]).map((pid) => {
+            {POL_ECON_PRACTICE_ORDER.map((pid) => {
               const pm = POL_ECON_PRACTICE_MODELS[pid];
               return (
                 <button
@@ -751,6 +807,54 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
           </div>
         </section>
 
+        {/* Academic Writing Lessons (Paragraph Structure & Common Sentence Errors) */}
+        <section aria-label="دروس الكتابة الأكاديمية" className="mt-12">
+          <div className="mb-5">
+            <h2 className="text-xl font-extrabold text-slate-900">دروس الكتابة الأكاديمية</h2>
+            <p className="text-sm text-slate-500 mt-1">
+              قراءة النص والأمثلة مع الترجمة وشرح تطبيق كل قاعدة بهدوء وبأسلوب تفاعلي مباشر.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {POL_ECON_WRITING_ORDER.map((wid) => {
+              const wl = POL_ECON_WRITING_LESSONS[wid];
+              return (
+                <button
+                  key={wid}
+                  type="button"
+                  onClick={() => onSelectTermSlug(wid)}
+                  className="group text-right bg-white border border-slate-200 hover:border-teal-500 rounded-2xl p-6 lg:p-7 flex flex-col justify-between transition-all hover:shadow-sm cursor-pointer"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3 mb-3">
+                      <span className="text-xs font-extrabold text-teal-800">{wl.badgeAr}</span>
+                      <span className="text-xs font-mono-num font-bold text-slate-500">
+                        {formatTime(wl.totalDurationSec)} د
+                      </span>
+                    </div>
+                    <h3 className="text-xl font-extrabold text-slate-900 group-hover:text-teal-900 transition-colors leading-snug mb-1.5">
+                      {wl.titleAr}
+                    </h3>
+                    <p dir="ltr" className="text-xs font-display-en text-slate-500 text-left mb-3">
+                      {wl.titleEn}
+                    </p>
+                    <p className="text-sm text-slate-600 leading-relaxed mb-5">{wl.summaryAr}</p>
+                  </div>
+                  <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
+                    <div className="flex flex-wrap items-center gap-3 text-slate-500 font-semibold">
+                      <span>{wl.contentSections.length} أقسام شرح وتطبيق</span>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 font-extrabold text-teal-800 group-hover:text-teal-950">
+                      فتح الدرس
+                      <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" />
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
         <div className="mt-10 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
           <p>تم إكمال جميع مصطلحات الصفحتين المرجعيتين (1 – 35) عبر 6 وحدات صوتية متكاملة.</p>
           <button
@@ -771,7 +875,7 @@ export const PoliticalEconomyCourseView: React.FC<PoliticalEconomyCourseViewProp
   const effectiveDuration = duration || activeUnit.totalDuration || 1;
   const progressPct = Math.min(100, (currentTime / effectiveDuration) * 100);
 
-  const UNIT_ORDER: PolEconUnitId[] = ['unit1', 'unit2', 'unit3', 'unit4', 'unit5', 'unit6'];
+  const UNIT_ORDER = POL_ECON_UNIT_ORDER;
   const currentUnitIdx = UNIT_ORDER.indexOf(activeUnit.id);
   const prevUnit = currentUnitIdx > 0 ? POL_ECON_UNITS[UNIT_ORDER[currentUnitIdx - 1]] : null;
   const nextUnit =

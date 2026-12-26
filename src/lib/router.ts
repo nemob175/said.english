@@ -68,6 +68,8 @@ const VALID_POL_ECON_TERMS = new Set<string>([
   'early-recovery',
   'practice-nile',
   'practice-riyadh',
+  'writing-paragraph',
+  'writing-errors',
 ]);
 
 export function routeToPath(route: PageRoute, hash?: string): string {
@@ -197,6 +199,8 @@ export function getRouteDocumentTitle(route: PageRoute): string {
       if (route.termId === 'unit6') return `الوحدة السادسة — المصطلحات السياسية والاقتصادية | ${base}`;
       if (route.termId === 'practice-nile') return `النموذج التطبيقي الأول: مياه النيل | ${base}`;
       if (route.termId === 'practice-riyadh') return `النموذج التطبيقي الثاني: هجوم مطار الرياض والأسئلة | ${base}`;
+      if (route.termId === 'writing-paragraph') return `درس الكتابة ١: هيكل الفقرة الأكاديمية | ${base}`;
+      if (route.termId === 'writing-errors') return `درس الكتابة ٢: الأخطاء الشائعة في الجملة | ${base}`;
       return route.termId
         ? `المصطلحات السياسية والاقتصادية (${route.termId}) | ${base}`
         : `دورة المصطلحات السياسية والاقتصادية | ${base}`;

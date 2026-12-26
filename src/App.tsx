@@ -16,6 +16,7 @@ import courseQuranImg from './assets/images/course_quran_teachers_1797272979843.
 import coursePolEconImg from './assets/images/pol_econ_hero_1798114046239.jpg';
 import { AudioConversationPlayer } from './components/AudioConversationPlayer';
 import { CommunityContributionsSection } from './components/CommunityContributionsSection';
+import { CourseAudioBundleButton } from './components/CourseAudioBundleButton';
 import { FloatingSideMenu } from './components/FloatingSideMenu';
 import { AboutPage, ContactPage, MethodologyPage, RegisterPage } from './components/PlatformPages';
 import { PoliticalEconomyCourseView } from './components/PoliticalEconomyCourseView';
@@ -1246,6 +1247,21 @@ export default function App() {
                 <strong className="font-mono-num text-slate-900">5</strong> محادثات صوتية قصيرة مع التظليل اللحظي
                 والشرح التطبيقي.
               </p>
+              <div className="mt-5">
+                <CourseAudioBundleButton
+                  folderName="كورس الحياة اليومية - محور المطبخ"
+                  items={KITCHEN_LEVELS.flatMap((lvl) =>
+                    lvl.conversations.map((conv) => ({
+                      id: `kitchen-${conv.id}`,
+                      label: `${conv.num}: ${conv.title}`,
+                      groupLabel: `المستوى ${lvl.code}`,
+                      fileName: `${conv.id}-${conv.title}.mp3`,
+                      audioPath: conv.audioPath,
+                    }))
+                  )}
+                  onTrackClick={handleTrackClick}
+                />
+              </div>
             </header>
 
             {/* 6 CEFR Level Cards */}
